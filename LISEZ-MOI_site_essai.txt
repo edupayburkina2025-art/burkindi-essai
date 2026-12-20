@@ -1,0 +1,4 @@
+Site d'essai de Burkindi 2.0.0 essai 4 (20/12/2026)
+Mettre TOUT le contenu de ce dossier dans le dossier « burkindi-essai » du site (remplacer les fichiers de même nom).
+Après la mise en ligne, Chrome propose « Installer » (comme la 1.13). Données fictives seulement pendant les essais.
+Pas vérifié : l'installation depuis le vrai site.
