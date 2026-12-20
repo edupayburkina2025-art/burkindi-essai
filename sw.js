@@ -1,7 +1,7 @@
 /* Burkindi 2.0 — version d'essai en ligne (/burkindi-essai/) : fonctionnement hors ligne. Point 469 (essai 4).
    Propre à ce dossier : il ne touche pas au site de la 1.13 (/burkindi-web/), qui a son propre service worker.
    Réseau d'abord pour la page (la nouvelle version arrive dès qu'internet est là), sinon la copie gardée. */
-const VERSION="2.0.0-essai4";
+const VERSION="2.0.0-essai5";
 const CACHE="burkindi2-essai-"+VERSION;
 const FICHIERS=["./","index.html","manifest.webmanifest","icone-192.png","icone-512.png","icone-masquable-512.png","icone-apple-180.png"];
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FICHIERS.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())); });

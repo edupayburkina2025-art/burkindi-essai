@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Burkindi 2.0.0 essai 4</title>
+<title>Burkindi 2.0.0 essai 5</title>
 <meta name="theme-color" content="#0F5A45">
 <script>/* aperçu 15.3 — thème choisi sur cet appareil (comme la 1.13.2), posé avant l'affichage pour éviter un éclair blanc */
 (function(){ var t="auto"; try{ t=localStorage.getItem("burkindi_theme")||"auto"; }catch(e){}
@@ -3010,8 +3010,7 @@ table.bt.vf.vf4 td{padding:.1mm .8mm;line-height:1.08}
 table.bt.vf.vf4 td.ga{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table.bt.vf.vf4 th.nm{text-align:left}
 .bfic.vf4 .bpied{margin-top:1.5mm}.bfic.vf4 .bpied .sp{height:9mm!important}
-.bfeuille.por.un4{padding:7mm 9mm;box-sizing:border-box;overflow:hidden;position:relative}
-.bfeuille.por.un4>.bul{zoom:1.3;width:auto}
+/* essai 5 : « un bulletin par page » = même mise en page que la 1.13.8 (bulletins1 : .bfeuille.por, règles .por .bul) ; l'agrandissement de l'essai 4 est retiré */
 .pf-seg.st4{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 
 /* points 464-465 : barre latérale */
@@ -3042,6 +3041,38 @@ html.sombre #barreLat{background:#16201B;border-color:#2A3730}html.sombre #barre
 html.sombre #barreLat .bl-e:hover{background:#22302A}html.sombre #barreLat .bl-e i{background:#2A3730;color:#CFE8DA}
 @media print{#barreLat{display:none!important}body.bl4{padding-left:0!important}}
 html.sombre #barreLat .bl-q{color:#9FD3B8;border-color:#3A4A42}
+</style>
+<style id="stylesEssai5">/* 2.0.0 essai 5 — lot 1 : import d'élèves, retirer et remettre à zéro */
+.ie-resume{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.ie-dfl{max-height:52vh}
+table.ie-t{font-size:.9em}table.ie-t td{vertical-align:top}table.ie-t td.ie-rq{font-size:.88em;color:var(--doux,#555);max-width:300px}
+table.ie-t tr.ie-ign td{opacity:.55}table.ie-t tr.ie-ign td:last-child{opacity:1}
+.ie-r{color:#B3261E}
+.nt-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 12px;margin:4px 0 8px}
+.nt-liste .coche.off{opacity:.6}
+html.sombre .ie-r{color:#F2B8B5}
+@media (max-width:600px){ table.ie-t th:nth-child(3),table.ie-t td:nth-child(3),table.ie-t th:nth-child(4),table.ie-t td:nth-child(4){display:none} }
+/* 487 */
+.ctl-cl.on{outline:2px solid var(--vert)}
+tr.ctl-cible td{background:#FFF3C4}
+html.sombre tr.ctl-cible td{background:#4A3F12}
+/* 491 : mise en route */
+.mer5{margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;padding:6px 12px 10px;background:var(--card)}
+.mer5 .nv-h{display:flex;align-items:center;gap:8px}.mer5 .nv-h h2{margin:6px 0}
+.mer5 .pbar{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin:2px 0 6px}.mer5 .pbar i{display:block;height:100%;background:var(--vert)}
+.mer5-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 10px}
+.mer5-l button{display:flex;align-items:center;gap:8px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 2px;color:var(--ink);cursor:pointer;font:inherit}
+.mer5-l button .tx{flex:1;display:flex;flex-direction:column}.mer5-l button .tx span{font-size:12.5px;color:var(--doux,#666)}
+.mer5-l button.fait .tx b{color:var(--doux,#666);font-weight:600}.mer5-l .fl{opacity:.5}
+.mer5-m{font-size:13px;margin-top:6px}
+/* R117 c : ligne « Non effectué » de la fiche de notes papier */
+.fnp tr.ne5 th{font-weight:normal;font-size:.85em;background:#fafafa}.fnp tr.ne5 th.ne5l{text-align:left;font-style:italic}
+/* R117 c : téléphone de l'enseignant */
+.e2-tab tr.e2-ne td{font-size:12px;padding-top:2px;padding-bottom:2px}.e2-tab tr.e2-ne label{display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.m2-ne{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0 4px;font-size:13.5px}.m2-ne label{display:inline-flex;gap:4px;align-items:center}
+/* bulletin : la marque de la colonne Composition (« note manquante », Abs, Abs-J, NE, Non évalué) tient dans sa case */
+.bul table.bt td i{font-size:.8em;line-height:1.05;display:inline-block;white-space:normal;word-break:normal;hyphens:none}
+.e2-tab td.nm-ne{min-width:96px;font-size:12px;color:var(--ink-soft)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6B45"><link rel="apple-touch-icon" href="icone-apple-180.png"></head>
 <body class="nv sans-session">
@@ -4100,6 +4131,10 @@ function colonneVide(M,cid,t,lib,ch){
   });
 }
 function colNE(M,cid,t,lib,ch){ return neCoche(M,cid,t,lib,ch)||colonneVide(M,cid,t,lib,ch); }
+/* essais seulement : règle d'avant l'essai 4 (une case vide ne compte pas), pour comparer aux références enregistrées
+   avec la 1.12.2 et la 1.13.6. Jamais utilisée par les écrans. */
+let CASE_VIDE_AVANT_E4=false;
+function regleCaseVideAvantE4(oui){ CASE_VIDE_AVANT_E4=!!oui; }
 /* la note telle qu'elle compte */
 function lectureNote(n){
   const c=n&&n.__c; if(!c) return null;
@@ -4111,10 +4146,12 @@ function lectureNote(n){
   CH_EVAL_E4.forEach(function(ch){
     if(colNE(M,cid,t,lib,ch)){ out.ne[ch]=true; return; }
     const b=brutNote(n,ch), m=marqueLue(b);
+    if(CASE_VIDE_AVANT_E4&&/^nf$/i.test(b)) return;   /* essais seulement : NF ne comptait pas avant l'essai 4 (R118 a : NF → Abs) */
     let v=null;
     if(m==="Abs"){ v=0; out.marques[ch]="Abs"; }
     else if(m==="Abs-J"){ aJ++; out.marques[ch]="Abs-J"; return; }
     else if(b===""){
+      if(CASE_VIDE_AVANT_E4) return;   /* essais de concordance avec les références 1.12.2 / 1.13.6 seulement */
       if(ch!=="compo"&&brutNote(n,"md")!==""&&brutNote(n,"d1")===""&&brutNote(n,"d2")==="") return;
       v=0; out.vides.push(ch);
     }
@@ -4170,6 +4207,116 @@ function reglerConduite(M,J,ctx,R){
   if(R){ const p=nbr(R.plafond); if(R.plafond!==undefined&&(p===null||p<0||p>20)) return refus("Plafond impossible : « "+R.plafond+" »."); }
   const op=enregistrer(M,J,ctx,{type:"etab",genre:"pose",chemin:["etab","conduiteNote"],val:R?copie(R):undefined});
   return {ok:!!op,op:op};
+}
+/* ======================================================================
+   2.0.0 essai 5 — 30c_controles.js : points 487 et 488 (comme la 1.13.6)
+   487 Contrôle des notes : Burkindi relit les notes et signale ce qui
+       ressemble à une erreur de saisie ; il ne corrige rien lui-même
+       (« Corriger » mène à la case, « C'est juste » est noté).
+       Règles de l'essai 4 : une case vide d'une colonne commencée compte 0.
+   488 Contrôle des données : élèves sans classe, doublons, sexe, dates de
+       naissance, notes d'élèves disparus, emplois du temps et services liés
+       à une classe ou un enseignant supprimés, numéros de reçus ou de pièces
+       en double. Réparations sûres d'un bouton (copie proposée avant).
+   ====================================================================== */
+/* droits « notes.controler » et « donnees.controler » : déclarés dans 99zz2_export_essai5.js (après 52_droits.js) */
+const CHAMPS_CTRL={d1:"devoir 1",d2:"devoir 2",md:"moyenne des devoirs",compo:"composition"};
+const LIB_TYPE_CTRL={ecart:"Écart suspect",sanscompo:"Composition manquante",identique:"Colonne identique",d1d2:"Colonnes recopiées",inhabituel:"Moyenne inhabituelle",aucune:"Aucune note"};
+function ctrlOkM(M){ return (M.ctrlOk&&typeof M.ctrlOk==="object")?M.ctrlOk:{}; }
+function n2c(x){ return n2(x).replace(",00",""); }
+function controlesNotes(M,cid,t){
+  const c=classeDe(M,cid), L=[]; if(!c) return L;
+  return memo(M,"ctrlN|"+cid+"|"+t,function(){
+    const els=inscriptionsDe(M,cid,t), ms=matieresActives(M,c), vus=ctrlOkM(M);
+    const add=x=>{ x.k=[cid,t,x.type,x.insId||"",x.lib||"",x.ch||""].join("|"); x.vu=!!vus[x.k]; L.push(x); };
+    ms.forEach(function(m){
+      if(francais2Parties(M,c,m.lib,t)) return;
+      const att=els.filter(i=>!exempteM(M,i,t,m.lib)), N=att.map(i=>({i:i,n:noteDe(M,i,t,m.lib)}));
+      const avecCompo=N.filter(x=>nbr(x.n.compo)!==null).length;
+      N.forEach(function(x){
+        const n=x.n, v=[["d1",nbr(n.d1)],["d2",nbr(n.d2)],["compo",nbr(n.compo)]].filter(y=>y[1]!==null);
+        if(v.length>=2){ const hi=v.reduce((a,b)=>b[1]>a[1]?b:a), lo=v.reduce((a,b)=>b[1]<a[1]?b:a);
+          if(hi[1]-lo[1]>=10) add({g:"verif",type:"ecart",insId:x.i.id,lib:m.lib,ch:lo[0],
+            msg:"Écart de "+n2c(hi[1]-lo[1])+" points entre le "+CHAMPS_CTRL[hi[0]]+" ("+n2(hi[1])+") et le "+CHAMPS_CTRL[lo[0]]+" ("+n2(lo[1])+")"
+              +(lo[1]<2.5&&lo[1]*10<=20&&Math.abs(lo[1]*10-hi[1])<6?" : peut-être "+n2c(lo[1]*10)+" (virgule en trop) ?":" : vérifiez la fiche du professeur.")}); }
+        const R=lectureNote(n), dv=moyDevoirs(n)!==null, cp=nbr(n.compo)!==null, marque=R&&(R.marques.compo||R.ne.compo);
+        if(dv&&!cp&&!marque&&avecCompo>=Math.max(3,att.length/2)) add({g:"verif",type:"sanscompo",insId:x.i.id,lib:m.lib,ch:"compo",
+          msg:"Composition non saisie alors que "+avecCompo+" élèves l'ont : la case vide compte 0 (écrivez Abs, Abs-J ou la note)."});
+      });
+      if(N.length>=5){
+        ["d1","d2","compo"].forEach(function(ch){ const vals=N.map(x=>nbr(x.n[ch])).filter(y=>y!==null);
+          if(vals.length>=5&&vals.length>=N.length*0.8&&vals.every(y=>y===vals[0])) add({g:"verif",type:"identique",lib:m.lib,ch:ch,msg:"Même note ("+n2(vals[0])+") pour les "+vals.length+" élèves au "+CHAMPS_CTRL[ch]+" : colonne recopiée ?"}); });
+        const paires=N.filter(x=>nbr(x.n.d1)!==null&&nbr(x.n.d2)!==null);
+        if(paires.length>=5&&paires.length>=N.length*0.8&&paires.every(x=>nbr(x.n.d1)===nbr(x.n.d2))&&!paires.every(x=>nbr(x.n.d1)===nbr(paires[0].n.d1)))
+          add({g:"verif",type:"d1d2",lib:m.lib,ch:"d2",msg:"Le devoir 2 est identique au devoir 1 pour toute la classe : même colonne saisie deux fois ?"});
+      }
+    });
+    /* moyenne très éloignée des autres matières du même élève */
+    els.forEach(function(i){ const b=bulletin(M,i,t); if(!b||b.gen===null||b.gen===undefined) return;
+      const ok=b.lignes.filter(l=>l.moy!==null&&!l.cond&&!l.dispense); if(ok.length<5) return;
+      ok.forEach(function(l){ let s=0,n=0; ok.forEach(o=>{ if(o!==l){ s+=o.moy; n++; } }); const autre=s/n;
+        if(Math.abs(l.moy-autre)>=9) add({g:"info",type:"inhabituel",insId:i.id,lib:l.lib,msg:"Moyenne de "+n2(l.moy)+" alors que l'élève a "+n2(autre)+" en moyenne dans ses autres matières."}); }); });
+    /* élève présent sans aucune note */
+    els.forEach(function(i){ if(ms.every(m=>exempteM(M,i,t,m.lib)||!Object.keys(noteDe(M,i,t,m.lib)||{}).some(k=>/^(d1|d2|md|compo)$/.test(k)&&String(noteDe(M,i,t,m.lib)[k]||"").trim()!=="")))
+      add({g:"verif",type:"aucune",insId:i.id,msg:"Aucune note ce trimestre : l'élève est-il toujours en classe ? (départ à signaler dans sa fiche)"}); });
+    return L;
+  });
+}
+function resumeControleNotes(M,t,cids){ let n=0; (cids||Object.keys(M.classes)).forEach(cid=>{ try{ n+=controlesNotes(M,cid,t).filter(x=>!x.vu).length; }catch(e){} }); return n; }
+function marquerControle(M,J,ctx,k,oui){
+  const d=peut(ctx,"notes.controler"); if(!d.ok) return refus(d.raison);
+  const op=enregistrer(M,J,ctx,{type:"controle.notes",genre:"pose",chemin:["ctrlOk",k],val:oui?{le:(ctx.maintenant||new Date()).toISOString(),par:(ctx.par||{}).nom||""}:undefined});
+  modifieM(M); return {ok:!!op,op:op};
+}
+/* --- 488 : contrôle des données ------------------------------------------------- */
+function anneeRentreeM(M){ const m=String((M.annee||{}).lib||"").match(/(\d{4})/); return m?Number(m[1]):new Date().getFullYear(); }
+function controlesDonnees(M){
+  return memo(M,"ctrlD",function(){
+    const R=[], ins=Object.keys(M.inscriptions).map(k=>M.inscriptions[k]).filter(i=>i.annee===M.annee.lib&&!i.depart&&!i.provisoire);
+    const el=i=>M.eleves[i.eleveId]||{}, nomCl=i=>(el(i).nom||"?")+(M.classes[i.classeId]?" ("+M.classes[i.classeId].code+")":"");
+    const sc=ins.filter(i=>!M.classes[i.classeId]);
+    if(sc.length) R.push({k:"sansClasse",g:1,t:sc.length+" élève(s) sans classe",d:"Ils n'apparaissent dans aucune liste, aucun bulletin.",l:sc.map(i=>el(i).nom||"?"),ids:sc.map(i=>i.id),btn:"Placer dans une classe",act:"placer"});
+    const vu={}, dbl=[]; ins.forEach(i=>{ const k=i.classeId+"|"+normNomEl(el(i).nom); if(vu[k]) dbl.push(i); else vu[k]=i; });
+    if(dbl.length) R.push({k:"doublons",t:dbl.length+" élève(s) inscrit(s) deux fois dans la même classe (même nom)",d:"Vérifiez s'il s'agit de deux élèves différents ou d'une double inscription.",l:dbl.map(nomCl),cid:dbl[0].classeId,btn:"Voir la classe",act:"classe"});
+    const sx=ins.filter(i=>M.classes[i.classeId]&&el(i).sexe!=="M"&&el(i).sexe!=="F");
+    if(sx.length) R.push({k:"sexe",t:sx.length+" élève(s) sans sexe indiqué",d:"Les effectifs par genre et les statistiques des bulletins en dépendent.",l:sx.map(nomCl),cid:sx[0].classeId,ins:sx[0].id,btn:"Corriger",act:"fiche"});
+    const an=anneeRentreeM(M), dn=[];
+    ins.filter(i=>M.classes[i.classeId]&&el(i).naiss).forEach(function(i){ const d=versDate(String(el(i).naiss).trim());
+      if(!d) dn.push({i:i,m:"date illisible « "+el(i).naiss+" »"}); else { const a=an-d.getFullYear(); if(a<8||a>30) dn.push({i:i,m:"âge improbable ("+a+" ans à la rentrée)"}); } });
+    if(dn.length) R.push({k:"naiss",t:dn.length+" date(s) de naissance à vérifier",d:"Écrite jj/mm/aaaa, et vraisemblable pour un élève du secondaire.",l:dn.map(x=>nomCl(x.i)+" : "+x.m),cid:dn[0].i.classeId,ins:dn[0].i.id,btn:"Corriger",act:"fiche"});
+    const orph=Object.keys(M.notes||{}).filter(k=>!M.inscriptions[k.split("|")[0]]);
+    if(orph.length) R.push({k:"notes",t:orph.length+" note(s) d'élèves qui n'existent plus",d:"Restes d'élèves retirés : elles ne servent à rien et alourdissent les données. Elles seront mises de côté (récupérables), pas effacées.",l:[],btn:"Mettre de côté",act:"reparer",rep:1});
+    const P=M.personnes||{}, se=(M.seances||[]).filter(s=>!M.classes[s.classeId]||(s.ensId&&!P[s.ensId]));
+    if(se.length) R.push({k:"seances",t:se.length+" séance(s) d'emploi du temps liée(s) à une classe ou un enseignant supprimé",d:"Celles d'une classe supprimée sont retirées ; celles d'un enseignant supprimé restent placées, sans enseignant.",l:[],btn:"Réparer",act:"reparer",rep:1});
+    const sv=(M.services||[]).filter(s=>s.ensId&&!P[s.ensId]);
+    if(sv.length) R.push({k:"services",t:sv.length+" discipline(s) attribuée(s) à un enseignant supprimé",d:"Elles redeviendront « enseignant à désigner » dans la répartition des services.",l:sv.map(s=>((M.classes[s.classeId]||{}).code||"?")+" — "+s.disc),btn:"Réparer",act:"reparer",rep:1});
+    const dblNo=(l,f)=>{ const v={}, d=[]; l.forEach(x=>{ const n=f(x); if(!n) return; if(v[n]) d.push(n); else v[n]=1; }); return [...new Set(d)]; };
+    const nr=dblNo(((M.intendance&&M.intendance.recus)||[]),r=>r.no);
+    if(nr.length) R.push({k:"recus",g:1,t:nr.length+" numéro(s) de reçu en double",d:"Deux reçus ne doivent jamais porter le même numéro : signalez-le au chef d'établissement avant d'imprimer un état.",l:nr,btn:"Voir les reçus",act:"recus"});
+    const nd=dblNo(((M.pieces&&M.pieces.liste)||[]),x=>x.no);
+    if(nd.length) R.push({k:"docs",g:1,t:nd.length+" numéro(s) de pièce délivrée en double",d:"Vérifiez le registre des pièces délivrées.",l:nd,btn:"Voir le registre",act:"pieces"});
+    return R;
+  });
+}
+function reparerControle(M,J,ctx,k){
+  const d=peut(ctx,"donnees.controler"); if(!d.ok) return refus(d.raison);
+  const ops=[], pose=(ch,val)=>{ const o=enregistrer(M,J,ctx,{type:"controle.donnees",genre:"pose",chemin:ch,val:val}); if(o) ops.push(o); };
+  let msg="";
+  if(k==="notes"){ const orph=Object.keys(M.notes||{}).filter(x=>!M.inscriptions[x.split("|")[0]]);
+    orph.forEach(x=>{ pose(["autres","notesOrphelines",x],copie(M.notes[x])); pose(["notes",x],undefined); }); msg=orph.length+" note(s) mise(s) de côté."; }
+  else if(k==="seances"){ const P=M.personnes||{}, av=(M.seances||[]).length; let n=0;
+    const l=(M.seances||[]).filter(s=>M.classes[s.classeId]).map(s=>{ if(s.ensId&&!P[s.ensId]){ n++; return Object.assign({},s,{ensId:""}); } return s; });
+    pose(["seances"],l); msg=(av-l.length)+" séance(s) retirée(s), "+n+" séance(s) laissée(s) sans enseignant."; }
+  else if(k==="services"){ const P=M.personnes||{}; let n=0; const l=(M.services||[]).map(s=>{ if(s.ensId&&!P[s.ensId]){ n++; return Object.assign({},s,{ensId:""}); } return s; });
+    pose(["services"],l); msg=n+" discipline(s) remise(s) « à désigner »."; }
+  else return refus("Réparation inconnue.");
+  modifieM(M); return {ok:true,ops:ops,message:msg};
+}
+function placerEleves(M,J,ctx,choix){
+  const d=peut(ctx,"donnees.controler"); if(!d.ok) return refus(d.raison);
+  const ops=[]; Object.keys(choix||{}).forEach(function(id){ const ins=M.inscriptions[id], cid=choix[id]; if(!ins||!M.classes[cid]) return;
+    const x=copie(ins); x.classeId=cid; const o=enregistrer(M,J,ctx,{type:"inscription",genre:"pose",chemin:["inscriptions",id],val:x}); if(o) ops.push(o); });
+  modifieM(M); return {ok:true,ops:ops,n:ops.length};
 }
 /* ======================================================================
    Burkindi 2.0 — 31_vie.js : totaux d'absences et conduite du trimestre
@@ -4597,6 +4744,40 @@ function planPassage(M,ins){
 }
 
 /* ======================================================================
+   2.0.0 essai 5 — 34c_mise_en_route.js : point 491 (comme la 1.13.6,
+   « Parcours de rentrée ») : les étapes de départ sur l'accueil du chef et du
+   secrétariat, tant que tout n'est pas fait. Les étapes se cochent d'elles-
+   mêmes ; le chef peut masquer l'encadré (noté dans meta.miseEnRoute).
+   env = {licenceOk, joursSauv} fourni par l'écran.
+   ====================================================================== */
+function etapesMiseEnRoute(M,env){
+  env=env||{}; const E=M.etab||{}, ex=!!(M.meta&&M.meta.exemple);
+  const ins=Object.keys(M.inscriptions).map(k=>M.inscriptions[k]).filter(i=>i.annee===M.annee.lib&&!i.depart);
+  const pers=Object.keys(M.personnes||{}).length, ncl=Object.keys(M.classes).length;
+  let ed=null; try{ ed=etatEdt(M,"courante"); }catch(e){}
+  const du=ed?ed.dues:0, pl=ed?ed.placees:0, sans=ed?ed.sansEns:0, j=env.joursSauv;
+  return [
+    {k:"etab",v:"admEtab",t:"Fiche de l'établissement",ok:!!(E.nom&&E.province&&E.commune&&(E.annee||M.annee.lib))},
+    {k:"classes",v:"admClasses",t:"Classes",ok:ncl>0,d:ncl?ncl+" classe(s)":""},
+    {k:"pers",v:"admPers",t:"Personnel",ok:pers>0,d:pers?pers+" agent(s)":""},
+    {k:"eleves",v:"eleves",t:"Élèves",ok:ins.length>0,d:ins.length?ins.length+" élève(s)":""},
+    {k:"services",v:"edtRep",t:"Répartition des services",ok:du>0&&sans===0,d:du&&sans?sans+" discipline(s) sans enseignant":""},
+    {k:"edt",v:"edt",t:"Emplois du temps",ok:du>0&&pl>=du,d:du&&pl<du?pl+" h placées sur "+du:""},
+    {k:"licence",v:"admLic",t:"Licence",ok:ex||!!env.licenceOk,d:ex||env.licenceOk?"":(env.licenceEssai?"licence d'essai":"à enregistrer")},
+    {k:"sauvegarde",v:"admSauv",t:"Sauvegarde",ok:ex||(j!==null&&j!==undefined&&j<=7),d:ex?"":(j===null||j===undefined?"jamais faite":(j>7?"il y a "+j+" jours":""))}
+  ];
+}
+function miseEnRouteVisible(M,ctx){
+  if(!M||M.secondaire||ctx.mode==="archive"||ctx.mode==="exemple") return false;
+  if(["chef","secretariat"].indexOf(ctx.profil||"chef")<0) return false;
+  const m=(M.meta&&M.meta.miseEnRoute)||{}; return !m.masque;
+}
+function masquerMiseEnRoute(M,J,ctx){
+  if((ctx.profil||"chef")!=="chef") return refus("Seul le chef d'établissement masque la mise en route.");
+  const op=enregistrer(M,J,ctx,{type:"miseEnRoute",genre:"pose",chemin:["meta","miseEnRoute"],val:{masque:(ctx.maintenant||new Date()).toISOString(),par:(ctx.par||{}).nom||""}});
+  return {ok:!!op,op:op};
+}
+/* ======================================================================
    Burkindi 2.0 — 35_alertes.js : parents à prévenir, élèves à suivre
    Catalogue des règles, chapitre 2 : V8 à V11 et V13 à V17.
    ====================================================================== */
@@ -4671,7 +4852,7 @@ function signaux(M,ins,auj,voitPaiements){
     if(s10.length>=R.sous10) sig.push({k:"sous10",n:s10.length,t:tD});                                         /* NOUVEAU */
   }
   { const par={}; let n=0; matieresActives(M,c||{}).forEach(function(m){ const x=M.notes[cleNote(ins.id,tCal,m.lib)]; if(!x) return;   /* NOUVEAU : marques NF du trimestre */
-      const k=(x.m1==="NF"?1:0)+(x.m2==="NF"?1:0); if(k){ par[m.lib]=k; n+=k; } });
+      const k=(/^(NF|Abs)$/.test(x.m1||"")?1:0)+(/^(NF|Abs)$/.test(x.m2||"")?1:0);   /* essai 5 : NF n'existe plus (R116 b) : devoirs manqués sans justification (Abs) */ if(k){ par[m.lib]=k; n+=k; } });
     if(n>=R.nf) sig.push({k:"nf",n:n,par:par,t:tCal}); }
   { let sc="", ts=0; [tCal,tCal-1,tCal-2].filter(t=>t>=1).some(t=>{ const v=vie(M,ins,t); if(v&&/Avertissement|Blâme|Exclusion/i.test(v.sanc||"")){ sc=v.sanc; ts=t; return true; } return false; });   /* NOUVEAU : sanctions saisies */
     if(sc) sig.push({k:"sanc",lib:sc,t:ts,lourd:/Blâme|Exclusion/i.test(sc)}); }
@@ -4693,7 +4874,7 @@ function elevesASuivre(M,auj,voitPaiements){
   }).filter(Boolean).sort((a,b)=>b.niveau-a.niveau||b.pts-a.pts||COLL_FR.compare(nomIns(M,a.ins),nomIns(M,b.ins)));
 }
 /* point 203 : tableau de bord (nombres par niveau, classes, raisons) */
-const LIB_RAISON={abs:"Absences",prol:"Absence sans nouvelle",moy:"Moyenne basse",chute:"Baisse générale",disc:"Baisse (discipline)",sous10:"Disciplines sous 10",ret:"Retards",nf:"Devoirs non faits",sanc:"Sanctions",red:"Redoublant",pay:"Paiement"};
+const LIB_RAISON={abs:"Absences",prol:"Absence sans nouvelle",moy:"Moyenne basse",chute:"Baisse générale",disc:"Baisse (discipline)",sous10:"Disciplines sous 10",ret:"Retards",nf:"Devoirs manqués",sanc:"Sanctions",red:"Redoublant",pay:"Paiement"};
 function tableauSuivi(M,L){
   const nv={1:0,2:0,3:0}, cl={}, rs={}; L.forEach(function(x){ nv[x.niveau]++; const c=classeDe(M,x.ins.classeId); cl[c.code]=(cl[c.code]||0)+1; x.s.forEach(s=>{ if(s.k!=="pay"&&s.k!=="red") rs[s.k]=(rs[s.k]||0)+1; }); });
   const tri=o=>Object.keys(o).map(k=>({k:k,n:o[k]})).sort((a,b)=>b.n-a.n||String(a.k).localeCompare(String(b.k),"fr"));
@@ -4805,7 +4986,7 @@ function closEtCache(M,x){ const e=etatSuivi(M,x.ins.id); if(!e||!e.clos) return
 function raisonsDiscipline(M,x,libs){
   const R=[];
   x.s.forEach(function(s){
-    if(s.k==="nf") libs.forEach(l=>{ if(s.par[l]) R.push(s.par[l]+" devoir"+(s.par[l]>1?"s":"")+" non fait"+(s.par[l]>1?"s":"")+" (NF) en "+nomDisc(M,l)+" ce trimestre"); });
+    if(s.k==="nf") libs.forEach(l=>{ if(s.par[l]) R.push(s.par[l]+" devoir"+(s.par[l]>1?"s":"")+" manqué"+(s.par[l]>1?"s":"")+" (Abs) en "+nomDisc(M,l)+" ce trimestre"); });
     if(s.k==="disc") s.l.filter(y=>libs.some(l=>memeDisc(l,y.lib))).forEach(y=>R.push(nomDisc(M,y.lib)+" : "+n2(y.de)+" → "+n2(y.a)+" (−"+n2(y.de-y.a)+" points)"));
   });
   return R;
@@ -6191,6 +6372,41 @@ async function ouvrirSauvegarde1x(d,qui,code){
 }
 
 /* ======================================================================
+   2.0.0 essai 5 — 41c_photos1x.js : point 490 (comme la 1.13.6,
+   « Importer les photos d'une sauvegarde ») : les photos prises sur un
+   téléphone (sauvegarde 1.12 / 1.13 enregistrée sur le téléphone) sont posées
+   sur les élèves correspondants ; rien d'autre n'est modifié. Rapprochement :
+   même identifiant, sinon même matricule, sinon même nom et même date de
+   naissance (si un seul élève correspond). Les photos sont rangées à part,
+   chiffrées, comme les autres (51_stockage.js).
+   ====================================================================== */
+function rapprocherPhotos(M,eleves1x){
+  const parId={}, parMat={}, parNom={}, dbl={}, cle=e=>normNomEl(e.nom)+"|"+String(e.naiss||"").trim();
+  Object.keys(M.eleves).forEach(function(id){ const e=M.eleves[id]; parId[id]=e; if(e.matricule) parMat[String(e.matricule).trim().toUpperCase()]=e;
+    if(e.nom&&e.naiss){ const k=cle(e); if(parNom[k]) dbl[k]=1; parNom[k]=e; } });
+  const R={poser:[],introuvables:0,identiques:0};
+  (eleves1x||[]).forEach(function(x){ if(!x||typeof x.photo!=="string"||x.photo.length<64) return;
+    let e=parId[x.id]||(x.matricule&&parMat[String(x.matricule).trim().toUpperCase()])||null;
+    if(!e&&x.nom&&x.naiss){ const k=cle(x); if(parNom[k]&&!dbl[k]) e=parNom[k]; }
+    if(!e){ R.introuvables++; return; }
+    R.poser.push({eid:e.id,photo:x.photo,avait:!!e.photo}); });
+  return R;
+}
+async function importerPhotos1x(C,M,J,ctx,d,qui,code){
+  const dr=peut(ctx,"eleve.modifier"); if(!dr.ok) return refus(dr.raison);
+  if(ctx.mode==="exemple"||ctx.mode==="archive") return refus("Pas dans l'exemple ni dans les archives.");
+  const o=await ouvrirSauvegarde1x(d,qui,code); if(!o.ok) return refus(o.motif);
+  const R=rapprocherPhotos(M,o.c.donnees.eleves); let nouv=0, rempl=0, pareil=0; const ops=[];
+  for(const p of R.poser){
+    const anc=await C.photo(p.eid); if(anc===p.photo){ pareil++; continue; }
+    await C.magasin.put("photo:"+p.eid,await chiffrer(C.cle,{p:p.photo}));
+    if(anc||p.avait) rempl++; else nouv++;
+    if(M.eleves[p.eid].photo!=="#apart"){ const op=enregistrer(M,J,ctx,{type:"eleve.photo",genre:"pose",chemin:["eleves",p.eid,"photo"],val:"#apart"}); if(op) ops.push(op); }
+  }
+  return {ok:true,ops:ops,nouvelles:nouv,remplacees:rempl,identiques:pareil,introuvables:R.introuvables,
+    message:nouv+" photo(s) ajoutée(s), "+rempl+" photo(s) remplacée(s)."+(R.introuvables?" "+R.introuvables+" photo(s) d'élèves introuvables ici n'ont pas été reprises.":"")};
+}
+/* ======================================================================
    Burkindi 2.0 — 50_journal.js : le journal d'opérations
    Architecture (validée le 21/10/2026) : chaque geste est une opération
    datée, signée par son auteur et son poste ; le modèle est le résultat de
@@ -7149,6 +7365,313 @@ function notesEPSDispense(M,ins,mode,trims){ const c=classeDe(M,ins.classeId); i
   T.forEach(t=>libs.forEach(lib=>{ const n=M.notes[cleNote(ins.id,t,lib)]; if(n&&["d1","d2","md","compo","m1","m2","mc"].some(k=>n[k])) out.push(t); }));
   return out.filter((v,i,a)=>a.indexOf(v)===i); }
 /* ======================================================================
+   Burkindi 2.0.0 essai 5 — 61c_eleves_lot.js : points 482 à 485
+   (maquette 464-492 v1 validée le 19/12/2026, R123 a : comme la 1.13.6).
+   482 Importer des élèves depuis Excel (.xlsx ou .csv) : colonnes devinées
+       puis corrigées, une classe pour tout le fichier ou la colonne « Classe »,
+       élèves déjà présents (même matricule ou même nom) : « ignorer » par
+       défaut ou « mettre à jour » (une case vide n'efface rien).
+   483 Ajouter plusieurs élèves d'un coup : liste collée (Excel, Word, texte ;
+       tabulation ou « ; »), même aperçu que l'import.
+   484 Exporter (déjà dans Listes : xlsxListeEleves) : le fichier exporté se
+       réimporte tel quel (mêmes titres de colonnes).
+   485 Retirer et remettre à zéro (chef, poste principal) : annuler un import,
+       retirer des élèves cochés (sauf reçus ou pièces délivrées : « Départ »),
+       changer de classe, remettre à zéro les notes ou la vie scolaire d'un
+       trimestre, tout recommencer. Chaque geste passe par le journal.
+   ====================================================================== */
+GESTES["eleves.nettoyer"]=[[],"","",true];   /* chef seulement, au poste principal (comme la 1.13 : peutNettoyer) */
+/* --- lecture -------------------------------------------------------------- */
+function champDeTitreEl(t){
+  const k=cleNomP(t); if(!k) return "";
+  if(/^(n|no|n°|numero|num|ordre|n d ordre)$/.test(k)) return "_no";
+  if(/^(nom et prenoms?|noms? et prenoms?|nom prenoms?|nom complet|nom s et prenom s|identite|eleves?|nom de l eleve)$/.test(k)) return "nomComplet";
+  if(/^noms?$/.test(k)) return "nom"; if(/^prenoms?$/.test(k)) return "prenoms";
+  if(/matricule|^mle$/.test(k)) return "matricule";
+  if(/^(sexe|genre|s)$/.test(k)) return "sexe";
+  if(/lieu/.test(k)) return "lieu";
+  if(/naiss|^ne le|^nee? le|^ne e le$/.test(k)) return "naiss";
+  if(/redoubl|classe s redoublee|^red$|^redt$/.test(k)) return "redouble";
+  if(/affecte|^statut$|^rce$|regime de l eleve/.test(k)) return "statut";
+  if(/^classe|^cl$/.test(k)) return "classe";
+  if(/prevenir|parent|tuteur/.test(k)) return "prevNom";
+  if(/tel|contact|portable/.test(k)) return "prevTel";
+  return "";
+}
+const CHAMPS_EL=[["nomComplet","Nom et prénoms"],["nom","Nom"],["prenoms","Prénoms"],["sexe","Sexe"],["naiss","Date de naissance"],["lieu","Lieu de naissance"],
+  ["matricule","Matricule"],["redouble","Classe(s) redoublée(s)"],["statut","Affecté / Ancien / RCE"],["classe","Classe"],["prevNom","À prévenir"],["prevTel","Téléphone"]];
+function proposerColonnesEl(g){
+  let best=-1, sc=0;
+  for(let r=0;r<Math.min(25,g.length);r++){ const ch=new Set((g[r]||[]).map(v=>typeof v==="string"?champDeTitreEl(v):"").filter(x=>x&&x!=="_no"));
+    if(ch.size>sc&&(ch.has("nomComplet")||ch.has("nom"))){ sc=ch.size; best=r; } }
+  const map={};
+  if(best>=0){ (g[best]||[]).forEach(function(v,c){ const k=typeof v==="string"?champDeTitreEl(v):""; if(k&&k!=="_no"&&map[k]===undefined) map[k]=c; });
+    if(map.nom!==undefined&&map.prenoms===undefined&&map.nomComplet===undefined){ map.nomComplet=map.nom; delete map.nom; } }
+  else { const d=colonnesDevinees(g); Object.keys(d).forEach(k=>{ map[k==="nom"?"nomComplet":k]=d[k]; }); }
+  return {entete:best,map:map};
+}
+/* liste sans titres (collée) : la colonne du nom est la première colonne de texte ; sexe = M/F ; date ; le reste dans l'ordre de la 1.13 */
+function colonnesDevinees(g){
+  const L=g.filter(l=>l&&l.some(v=>txtCase(v)!=="")).slice(0,30), n=Math.max(0,...L.map(l=>l.length)), map={};
+  const part=(c,f)=>L.filter(l=>f(txtCase(l[c]))).length/Math.max(1,L.length);
+  let c0=0; while(c0<n&&part(c0,v=>/^\d+$/.test(v))>.6) c0++;   /* colonne « N° » */
+  map.nom=c0; let suite=[];
+  for(let c=c0+1;c<n;c++){ if(map.sexe===undefined&&part(c,v=>/^(m|f|g|garcon|fille|masculin|feminin)$/i.test(sansAccents(v)))>.6){ map.sexe=c; continue; }
+    if(map.naiss===undefined&&part(c,v=>/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}$|^\d{5}$/.test(v))>.6){ map.naiss=c; continue; }
+    suite.push(c); }
+  if(suite.length) map.lieu=suite.shift(); if(suite.length) map.redouble=suite.shift();
+  return map;
+}
+async function lireElevesXL(M,ctx,octets,nomFichier){
+  const d=peut(ctx,"eleve.inscrire"); if(!d.ok) return refus(d.raison);
+  if(/\.xls$/i.test(nomFichier||"")) return refus("Ce fichier est au format .xls (Excel 97-2003) : ouvrez-le dans Excel ou WPS Office et enregistrez-le en .xlsx (« Enregistrer sous », type « Classeur Excel »).");
+  let c;
+  if(/\.csv$/i.test(nomFichier||"")) c={"Liste":lireCSVEl(new TextDecoder().decode(octets))};
+  else { try{ c=await lireClasseurF(octets); }catch(e){ return refus("Ce n'est pas un fichier Excel lisible (.xlsx). S'il est au format .xls, enregistrez-le en .xlsx."); } }
+  const ins=c["_insc"];
+  if(ins&&ins[0]&&String(ins[0][1]||"")===FORMAT_INSC){
+    const deb=ins.findIndex(r=>r&&r[0]==="onglet"), og={}; ins.slice(deb+1).forEach(r=>{ if(r&&r[0]) og[String(r[0])]={cid:String(r[1]||""),code:String(r[2]||"")}; });
+    const ec=[]; Object.keys(og).forEach(n=>{ if(!M.classes[og[n].cid]) ec.push("Onglet « "+n+" » : la classe "+og[n].code+" n'existe plus dans Burkindi."); });
+    const nomsC=Object.keys(og).filter(n=>c[n]&&M.classes[og[n].cid]);
+    if(!nomsC.length) return refus(ec.join(" ")||"Aucune classe de cette fiche n'existe dans Burkindi.");
+    return {ok:true,canevas:true,fichier:nomFichier||"",feuilles:c,noms:nomsC,feuille:nomsC[0],entete:INSC_H-1,map:Object.assign({},INSC_MAP),onglets:og,ecarts:ec,parFeuille:true,
+      annee:String(ins[1]&&ins[1][1]||""),etab:String(ins[2]&&ins[2][1]||"")}; }
+  const noms=Object.keys(c).filter(n=>!/^_/.test(n)&&(c[n]||[]).some(l=>l&&l.some(v=>txtCase(v)!=="")));
+  if(!noms.length) return refus("Le fichier ne contient aucune ligne lisible.");
+  /* plusieurs feuilles « Élèves <classe> » (export de Burkindi) : la classe vient du nom de la feuille */
+  const parFeuille=noms.length>1&&noms.every(n=>classeDeTexte(M,n.replace(/^[ÉéEe]l[eè]ves\s+/,"")));
+  const g0=Array.from(c[noms[0]],l=>l||[]), prop=proposerColonnesEl(g0);
+  return {ok:true,fichier:nomFichier||"",feuilles:c,noms:noms,feuille:noms[0],entete:prop.entete,map:prop.map,parFeuille:parFeuille};
+}
+/* .csv : le séparateur est cherché sur les premières lignes (un titre seul en ligne 1 ne le cache pas) */
+function lireCSVEl(t){ t=String(t).replace(/^\uFEFF/,""); const deb=t.split(/\r?\n/).slice(0,10).join("\n");
+  const n=c=>deb.split(c).length; const sep=[";","\t",","].sort((a,b)=>n(b)-n(a))[0];
+  return lireCSVP(sep+"\n"+t).slice(1); }
+function grilleCollee(texte){
+  const t=String(texte||"").replace(/\r/g,""); const sep=t.indexOf("\t")>=0?"\t":(t.indexOf(";")>=0?";":null);
+  return t.split("\n").filter(l=>l.trim()!=="").map(l=>sep?l.split(sep).map(x=>x.trim()):[l.trim()]);
+}
+function lireListeCollee(M,ctx,texte){
+  const d=peut(ctx,"eleve.inscrire"); if(!d.ok) return refus(d.raison);
+  const g=grilleCollee(texte); if(!g.length) return refus("Collez au moins une ligne (un élève par ligne).");
+  const p=proposerColonnesEl(g); return {ok:true,fichier:"Liste collée",feuilles:{"Liste":g},noms:["Liste"],feuille:"Liste",entete:p.entete,map:p.map,colle:true};
+}
+/* --- 482 : fiche d'inscription (canevas), même format que la 1.13.6 (BURKINDI-FICHE-INSCRIPTION-v1) ------------------
+   Un onglet par classe ; lignes remplies = élèves enregistrés (à corriger), lignes vides = nouveaux ; colonne grise = référence.
+   La 2.0 accepte « Ancien » dans la colonne Statut (essai 4, R135 b) ; la 1.13 lit Affecté / RCE. */
+const FORMAT_INSC="BURKINDI-FICHE-INSCRIPTION-v1", INSC_H=6, INSC_MARGE=15;
+const INSC_COLS=["N°","Matricule","Nom et prénoms","Sexe (M/F)","Né(e) le (jj/mm/aaaa)","à","Classe(s) redoublée(s)","Statut (Affecté/Ancien/RCE)","Personne à prévenir","Téléphone","Réf. Burkindi — ne pas modifier"];
+const INSC_MAP={matricule:1,nomComplet:2,sexe:3,naiss:4,lieu:5,redouble:6,statut:7,prevNom:8,prevTel:9,_ref:10};
+function libStatutIns(ins){ return ins.rce?"RCE":(ins.tarif==="anc"?"Ancien":"Affecté"); }
+function insDeClasseTri(M,cid){ return insActivesM(M).filter(i=>i.classeId===cid&&!i.depart).sort((a,b)=>String((M.eleves[a.eleveId]||{}).nom||"").localeCompare(String((M.eleves[b.eleveId]||{}).nom||""),"fr")); }
+function canevasInscriptionXL(M,ctx,cid){
+  const d=peut(ctx,"eleve.inscrire"); if(!d.ok) return refus(d.raison);
+  const cls=cid?[M.classes[cid]].filter(Boolean):(M.ordreClasses||Object.keys(M.classes)).map(k=>M.classes[k]).filter(Boolean);
+  if(!cls.length) return refus("Aucune classe.");
+  const deja=[], ong=cls.map(function(c){
+    const els=insDeClasseTri(M,c.id), n=Math.max(Number(c.effectif)||0,els.length)+INSC_MARGE, l=[];
+    l[0]=[{v:"FICHE D'INSCRIPTION DES ÉLÈVES — "+c.code+(M.annee.lib?" — "+M.annee.lib:""),s:2}];
+    l[1]=[{v:"Établissement : "+(M.etab.nom||""),s:1}];
+    l[2]=[{v:"Effectif déclaré : "+(Number(c.effectif)||"—")+" · élèves enregistrés : "+els.length+" · lignes préparées : "+n+" (écrivez en dessous s'il en faut plus)",s:1}];
+    l[3]=[{v:"Corrigez les lignes déjà remplies et ajoutez les nouveaux élèves sur les lignes vides. Une case laissée vide n'efface rien. Sexe : M ou F. Date : jj/mm/aaaa. Statut : Affecté (6e et 2nde), Ancien ou RCE. Ne modifiez pas la colonne grise. Renvoyez ensuite le fichier.",s:8}];
+    l[INSC_H-1]=INSC_COLS.map(x=>({v:x,s:3}));
+    for(let i=0;i<n;i++){ const ins=els[i], e=ins?M.eleves[ins.eleveId]||{}:null;
+      l[INSC_H+i]=[{v:i+1,s:5},{v:e?e.matricule||"":"",s:12},{v:e?e.nom||"":"",s:12},{v:e?e.sexe||"":"",s:12},{v:e?e.naiss||"":"",s:12},{v:e?e.lieu||"":"",s:12},
+        {v:e?e.redouble||"":"",s:12},{v:ins?libStatutIns(ins):"",s:12},{v:e?e.prevNom||"":"",s:12},{v:e?e.prevTel||"":"",s:12},{v:e?e.id:"",s:14}]; }
+    const fin=INSC_H+n+200;
+    return {nom:c.code,lignes:l,cols:[5,13,32,9,14,15,15,14,24,14,18],gel:[3,INSC_H],paysage:true,hauteurs:{0:24,3:40,[INSC_H-1]:32},
+      fusions:["A1:K1","A2:K2","A3:K3","A4:K4"],_cid:c.id,
+      valids:[{t:"list",sqref:"D"+(INSC_H+1)+":D"+fin,f1:'"M,F"',titre:"Sexe",msg:"Écrivez M ou F."},{t:"list",sqref:"H"+(INSC_H+1)+":H"+fin,f1:'"Affecté,Ancien,RCE"',titre:"Statut",msg:"Choisissez Affecté, Ancien ou RCE."}]};
+  });
+  ong.forEach(o=>{ o.nom=nomOngletF(o.nom,deja); });
+  const id={nom:"_insc",etat:"veryHidden",lignes:[["format",FORMAT_INSC],["annee",M.annee.lib||""],["etablissement",M.etab.nom||""],["onglet","classeId","classe"]].concat(ong.map(o=>[o.nom,o._cid,(M.classes[o._cid]||{}).code||""]))};
+  const oct=zipOctets(classeurCanevas(ong.concat([id])));
+  return {ok:true,octets:oct,nom:"Inscriptions_"+(cid?String(cls[0].code).replace(/[^A-Za-z0-9]+/g,"_"):"toutes-classes")+".xlsx",classes:cls.length};
+}
+/* --- valeurs ---------------------------------------------------------------- */
+function sexeEl(v){ const k=cleNomP(v); if(!k) return ""; if(/^(m|g|h|masculin|masc|garcon|homme)$/.test(k)) return "M"; if(/^(f|feminin|fem|fille|femme)$/.test(k)) return "F"; return null; }
+function redoubleEl(v,c){ const x=cleNomP(v);
+  if(!x||/^(n|nr|non|neant|nouveau|nouvelle|passant|p|0)$/.test(x)) return "Néant";
+  if(/^(r|o|oui|x|1|redoublant|redoublante|red|double)$/.test(x)) return (c&&c.niveau)||"Oui";
+  return txtCase(v); }
+function statutEl(v){ const k=cleNomP(v); if(!k) return ""; if(/^(rce|non affecte e?|na|prive|recrute)/.test(k)) return "rce";
+  if(/^(ancien|ancienne|anc|a)$/.test(k)) return "anc"; if(/^(affecte|affectee|aff|af|etat)$/.test(k)) return "aff"; return null; }
+function classeDeTexte(M,v){ const k=cleNomP(v); if(!k) return null;
+  return Object.keys(M.classes).map(i=>M.classes[i]).find(c=>cleNomP(c.code)===k)||Object.keys(M.classes).map(i=>M.classes[i]).find(c=>cleNomP(c.code).replace(/ /g,"")===k.replace(/ /g,""))||null; }
+function insActivesM(M){ return Object.keys(M.inscriptions).map(k=>M.inscriptions[k]).filter(i=>i.annee===M.annee.lib&&!i.provisoire); }
+/* --- analyse (aperçu) : dest = id de classe, ou "col" (colonne Classe ou nom de feuille) ------------------ */
+function analyserEleves(M,ctx,L0,dest,choix){
+  const R={lignes:[],ignorees:[]}, map=L0.map||{}, vusN={}, vusM={}, choixAv=choix||{};
+  if(map.nomComplet===undefined&&map.nom===undefined) return refus("Indiquez la colonne du nom (« Nom et prénoms », ou « Nom » et « Prénoms »).");
+  const pris={}; for(const k of Object.keys(map)){ const c=map[k]; if(c===undefined||c===null||c==="") continue; if(pris[c]!==undefined) return refus("Une colonne ne peut servir qu'une fois."); pris[c]=k; }
+  if(L0.canevas) dest="col";
+  if(dest!=="col"&&!M.classes[dest]) return refus("Choisissez la classe des élèves, ou « la classe est dans le fichier ».");
+  const ins=insActivesM(M), parMat={}, parNom={};
+  ins.forEach(i=>{ const e=M.eleves[i.eleveId]||{}; if(e.matricule) parMat[String(e.matricule).trim().toUpperCase()]=i; parNom[normNomEl(e.nom)]=parNom[normNomEl(e.nom)]||i; });
+  const feuilles=L0.parFeuille&&dest==="col"?L0.noms:[L0.feuille];
+  feuilles.forEach(function(nf){
+    const g=Array.from(L0.feuilles[nf]||[],l=>l||[]), titres=L0.entete>=0?(g[L0.entete]||[]).map(v=>cleNomP(v)).join("|"):"";
+    const clF=L0.canevas?M.classes[(L0.onglets[nf]||{}).cid]:(L0.parFeuille&&dest==="col"?classeDeTexte(M,nf.replace(/^[ÉéEe]l[eè]ves\s+/,"")):null);
+    for(let r=L0.entete+1;r<g.length;r++){
+      const row=g[r], v=k=>map[k]===undefined?undefined:row[map[k]], tv=k=>txtCase(v(k));
+      if(!row.some(x=>txtCase(x)!=="")) continue;
+      let nom=map.nomComplet!==undefined?tv("nomComplet"):[tv("nom"),tv("prenoms")].filter(Boolean).join(" "); nom=nomPropre(nom);
+      if(!nom||(titres&&row.map(x=>cleNomP(x)).join("|")===titres)||/^(total|totaux|effectif|nombre|arrete|liste des eleves)/.test(cleNomP(nom))){ R.ignorees.push({ligne:r+1,feuille:nf,raison:!nom?"pas de nom":"ligne de titres ou de total"}); continue; }
+      const id=nf+"!"+(r+1), L={id:id,ligne:r+1,feuille:nf,prob:[],alertes:[]};
+      const c=dest==="col"?(clF||classeDeTexte(M,tv("classe"))):M.classes[dest];
+      if(!c) L.prob.push(dest==="col"?(tv("classe")?"classe « "+tv("classe")+" » inconnue":"classe manquante"):"classe manquante");
+      const o={nom:nom,lieu:nomPropre(tv("lieu")),matricule:tv("matricule").toUpperCase(),prevNom:nomPropre(tv("prevNom")),prevTel:telNetP(tv("prevTel"))};
+      if(tv("prevTel")&&o.prevTel.length!==8){ L.alertes.push("téléphone « "+tv("prevTel")+" » non repris (8 chiffres)"); o.prevTel=""; }
+      if(tv("sexe")){ const s=sexeEl(tv("sexe")); if(s) o.sexe=s; else L.alertes.push("sexe « "+tv("sexe")+" » non reconnu"); }
+      if(!o.sexe) L.alertes.push("sexe à compléter dans la fiche");
+      if(tv("naiss")){ let nv=v("naiss"), lieu="";
+        if(typeof nv==="string"){ const m=nv.match(/^(.*?)\s+(?:à|a)\s+(.+)$/); if(m){ nv=m[1]; lieu=m[2]; } }
+        const x=dateCaseP(nv); if(x.err||(x.d&&x.d>new Date())) L.alertes.push("date de naissance « "+tv("naiss")+" » non reprise (jj/mm/aaaa)"); else o.naiss=x.v;
+        if(lieu&&!o.lieu) o.lieu=nomPropre(lieu); }
+      o.redouble=redoubleEl(v("redouble"),c);
+      if(tv("statut")){ const s=statutEl(tv("statut")); if(s===null) L.alertes.push("statut « "+tv("statut")+" » non reconnu"); else o.statut=s; }
+      if(o.statut==="aff"&&c&&!/^(6|2nde)/i.test(String(c.niveau||""))){ o.statut="anc"; L.alertes.push("« Affecté » seulement en 6e et en 2nde : noté Ancien(ne)"); }
+      L.o=o; L.c=c?c.id:"";
+      const ref=map._ref!==undefined?tv("_ref"):"", parRef=ref?ins.find(i=>i.eleveId===ref)||null:null;
+      L.deja=parRef||(o.matricule&&parMat[o.matricule])||parNom[normNomEl(nom)]||null;
+      if(L.deja&&L0.canevas){ const e=M.eleves[L.deja.eleveId]||{}, D=[];
+        [["nom","nom"],["sexe","sexe"],["naiss","date de naissance"],["lieu","lieu de naissance"],["prevNom","personne à prévenir"],["prevTel","téléphone"]].forEach(x=>{ const nv=o[x[0]]; if(nv&&String(e[x[0]]||"")!==nv) D.push(x[1]+" : « "+(e[x[0]]||"—")+" » → « "+nv+" »"); });
+        if(o.redouble&&o.redouble!=="Néant"&&o.redouble!==e.redouble) D.push("classe(s) redoublée(s) : « "+(e.redouble||"—")+" » → « "+o.redouble+" »");
+        if(o.matricule&&!e.matricule) D.push("matricule : « — » → « "+o.matricule+" »");
+        if(o.statut&&o.statut!==(L.deja.rce?"rce":(L.deja.tarif==="anc"?"anc":"aff"))) D.push("statut : « "+libStatutIns(L.deja)+" » → « "+({rce:"RCE",anc:"Ancien",aff:"Affecté"})[o.statut]+" »");
+        if(L.deja.classeId!==(clF&&clF.id)) L.alertes.push("inscrit(e) en "+((M.classes[L.deja.classeId]||{}).code||"?")+" : la classe n'est pas changée par la fiche");
+        L.diff=D; }
+      if(L.deja){ const e=M.eleves[L.deja.eleveId]||{}; L.dejaTxt=(e.nom||"")+" ("+((M.classes[L.deja.classeId]||{}).code||"?")+")"; }
+      const kn=normNomEl(nom)+"|"+(L.c||""); L.double=!L.deja&&!!(vusN[kn]||(o.matricule&&vusM[o.matricule])); vusN[kn]=1; if(o.matricule) vusM[o.matricule]=1;
+      if(o.matricule&&!L.deja&&ins.some(i=>String((M.eleves[i.eleveId]||{}).matricule||"").trim().toUpperCase()===o.matricule)) L.alertes.push("matricule déjà porté : non repris");
+      if(!L.deja&&L0.canevas&&!o.sexe) L.prob.push("sexe manquant (M ou F)");   /* fiche d'inscription : comme la 1.13.6 */
+      L.choix=choixAv[id]||(L.prob.length?"ignorer":(L.deja?(L0.canevas&&L.diff&&L.diff.length?"maj":"ignorer"):(L.double?"ignorer":"ajouter")));
+      R.lignes.push(L);
+    }
+  });
+  R.compte={ajouter:R.lignes.filter(l=>l.choix==="ajouter").length,maj:R.lignes.filter(l=>l.choix==="maj").length,ignorer:R.lignes.filter(l=>l.choix==="ignorer").length,
+    deja:R.lignes.filter(l=>l.deja).length,prob:R.lignes.filter(l=>l.prob.length).length};
+  R.canevas=!!L0.canevas; R.ecarts=L0.ecarts||[];
+  return Object.assign({ok:true},R);
+}
+/* --- enregistrement ------------------------------------------------------------ */
+function appliquerImportEleves(M,J,ctx,R,source,fichier){
+  const d=peut(ctx,"eleve.inscrire"); if(!d.ok) return refus(d.raison);
+  if(!R||!R.lignes) return refus("Rien à enregistrer.");
+  let aj=0, mj=0, ig=0, sc=0; const ops=[], nouveaux=[], mats={};
+  insActivesM(M).forEach(i=>{ const m=String((M.eleves[i.eleveId]||{}).matricule||"").trim().toUpperCase(); if(m) mats[m]=1; });
+  R.lignes.forEach(function(L){
+    const o=L.o;
+    if(L.choix==="ignorer"){ ig++; return; }
+    if(L.choix==="maj"&&L.deja&&M.inscriptions[L.deja.id]){
+      const ins=M.inscriptions[L.deja.id], e0=M.eleves[ins.eleveId]||{}, e1=copie(e0);
+      if(R.canevas&&o.nom) e1.nom=o.nom; if(o.sexe) e1.sexe=o.sexe; if(o.naiss) e1.naiss=o.naiss; if(o.lieu) e1.lieu=o.lieu; if(o.prevNom) e1.prevNom=o.prevNom; if(o.prevTel) e1.prevTel=o.prevTel;
+      if(o.redouble&&(o.redouble!=="Néant"||!e1.redouble)) e1.redouble=o.redouble;
+      if(o.matricule&&!e1.matricule&&!mats[o.matricule]){ e1.matricule=o.matricule; mats[o.matricule]=1; }
+      if(JSON.stringify(e0)!==JSON.stringify(e1)) ops.push(enregistrer(M,J,ctx,{type:"eleve",genre:"pose",chemin:["eleves",ins.eleveId],val:e1}));
+      if(o.statut){ const i1=inscriptionDe({classeId:ins.classeId,rce:o.statut==="rce",statut:o.statut,arriveeT:ins.arriveeT},ins);
+        if(JSON.stringify(copie(ins))!==JSON.stringify(i1)) ops.push(enregistrer(M,J,ctx,{type:"inscription",genre:"pose",chemin:["inscriptions",ins.id],val:i1})); }
+      mj++; return;
+    }
+    if(!L.c||!M.classes[L.c]){ sc++; return; }
+    const eid="e2-"+idAleatoire(), insId=idInscription(eid,M.annee.lib);
+    const mat=o.matricule&&!mats[o.matricule]?o.matricule:""; if(mat) mats[mat]=1;
+    const el={id:eid,nom:o.nom,sexe:o.sexe||"",naiss:o.naiss||"",lieu:o.lieu||"",matricule:mat,redouble:o.redouble||"Néant",prevNom:o.prevNom||"",prevTel:o.prevTel||"",prevTel2:"",anEntree:"",photo:""};
+    const ins=Object.assign({id:insId,eleveId:eid,annee:M.annee.lib},inscriptionDe({classeId:L.c,rce:o.statut==="rce",statut:o.statut||""}));
+    ops.push(enregistrer(M,J,ctx,{type:"eleve",genre:"pose",chemin:["eleves",eid],val:el}));
+    ops.push(enregistrer(M,J,ctx,{type:"inscription",genre:"pose",chemin:["inscriptions",insId],val:ins}));
+    nouveaux.push(insId); aj++;
+  });
+  if(nouveaux.length){ opsLotsObjet(M,J,ctx).forEach(o=>ops.push(o)); const lot={id:"lot-"+idAleatoire(),quand:(ctx.maintenant||new Date()).toISOString(),source:source||"Fichier d'élèves",fichier:fichier||"",
+      par:(ctx.par&&ctx.par.nom)||"",ins:nouveaux,classes:[...new Set(nouveaux.map(i=>(M.classes[M.inscriptions[i].classeId]||{}).code||"?"))]};
+    ops.push(enregistrer(M,J,ctx,{type:"eleves.import",genre:"pose",chemin:["lotsImport",lot.id],val:lot})); }
+  modifieM(M);
+  return {ok:true,ops:ops.filter(Boolean),ajoutes:aj,maj:mj,ignores:ig,sansClasse:sc,
+    message:aj+" élève(s) ajouté(s)"+(mj?", "+mj+" mis à jour":"")+(ig?", "+ig+" ignoré(s)":"")+"."+(sc?" "+sc+" élève(s) non importé(s) faute de classe : reprenez l'import en choisissant leur classe.":"")};
+}
+/* --- 485 : retirer et remettre à zéro -------------------------------------------- */
+function refusNett(ctx){ const d=peut(ctx,"eleves.nettoyer"); if(!d.ok) return refus(d.raison==="Votre profil ne permet pas ce geste."?"Réservé au chef d'établissement.":d.raison);
+  if(ctx.mode==="exemple") return refus("Pas dans l'exemple."); return null; }
+/* lots venus de la 1.13 (tableau, identifiants d'élèves) : lus comme des lots de la 2.0 */
+function lotsObjet(M){ const L=M.lotsImport; if(!L) return {}; if(!Array.isArray(L)) return L;
+  const o={}; L.forEach(function(l,i){ if(!l) return; const id="lot113-"+(l.id||i); o[id]={id:id,quand:l.quand||"",source:l.source||"Import (1.13)",par:l.par||"",classes:l.classes||[],
+    ins:(l.ins||(l.ids||[]).map(e=>idInscription(e,M.annee.lib))).filter(Boolean)}; }); return o; }
+function opsLotsObjet(M,J,ctx){ return Array.isArray(M.lotsImport)||!M.lotsImport?[enregistrer(M,J,ctx,{type:"eleves.import",genre:"pose",chemin:["lotsImport"],val:lotsObjet(M)})]:[]; }
+function lotsImportM(M){ const L=lotsObjet(M);
+  return Object.keys(L).map(k=>L[k]).map(l=>Object.assign({},l,{reste:(l.ins||[]).filter(i=>M.inscriptions[i])})).filter(l=>l.reste.length).sort((a,b)=>String(b.quand).localeCompare(String(a.quand))); }
+function blocageRetrait(M,insId){
+  if(((M.pieces&&M.pieces.liste)||[]).some(p=>p.insId===insId&&!p.annule)) return "pièces délivrées";
+  if(((intendance(M).recus)||[]).some(r=>r.insId===insId&&!r.annule)) return "reçus de paiement";
+  return "";
+}
+/* ce qui disparaît avec un élève retiré (comme effacerEleves de la 1.13) */
+function opsEffacerEleves(M,J,ctx,ids){
+  const set=new Set(ids), ops=[], pose=(ch,val,type)=>{ const o=enregistrer(M,J,ctx,{type:type||"eleves.retirer",genre:"pose",chemin:ch,val:val}); if(o) ops.push(o); };
+  const pref=k=>set.has(k.split("|")[0]);
+  ["notes","conduites","appreciations"].forEach(n=>{ if(M[n]&&typeof M[n]==="object") Object.keys(M[n]).filter(pref).forEach(k=>pose([n,k],undefined)); });
+  if(M.suivi) ids.forEach(i=>{ if(M.suivi[i]) pose(["suivi",i],undefined); });
+  ["absences","billets","rachats"].forEach(n=>{ if(Array.isArray(M[n])&&M[n].some(x=>set.has(x.insId))) pose([n],M[n].filter(x=>!set.has(x.insId))); });
+  Object.keys(M.bulletinsImprimes||{}).filter(k=>k.indexOf("e|")===0&&set.has(k.split("|")[1])).forEach(k=>pose(["bulletinsImprimes",k],undefined));
+  ids.forEach(function(i){ const ins=M.inscriptions[i]; if(!ins) return; const eid=ins.eleveId;
+    pose(["inscriptions",i],undefined);
+    if(!Object.keys(M.inscriptions).some(k=>k!==i&&M.inscriptions[k]&&M.inscriptions[k].eleveId===eid)) pose(["eleves",eid],undefined); });
+  return ops;
+}
+function retirerEleves(M,J,ctx,ids,motif){
+  const r=refusNett(ctx); if(r) return r;
+  const ok=(ids||[]).filter(i=>M.inscriptions[i]&&!blocageRetrait(M,i)), bloq=(ids||[]).filter(i=>M.inscriptions[i]&&blocageRetrait(M,i));
+  if(!ok.length) return refus("Aucun de ces élèves ne peut être retiré (reçus ou pièces délivrées) : utilisez « Départ » dans leur fiche.");
+  if(!ctx.confirme) return {ok:false,avertir:"Retirer "+ok.length+" élève(s)"+(bloq.length?" ("+bloq.length+" autre(s) ne peuvent pas l'être : reçus ou pièces délivrées)":"")+" ? Leurs notes, absences, conduites et appréciations seront effacées.",n:ok.length,bloques:bloq.length};
+  const ops=opsEffacerEleves(M,J,ctx,ok);
+  modifieM(M); return {ok:true,ops:ops.filter(Boolean),retires:ok.length,bloques:bloq.length};
+}
+function annulerImport(M,J,ctx,lotId){
+  const r=refusNett(ctx); if(r) return r;
+  const l=lotsObjet(M)[lotId]; if(!l) return refus("Import introuvable.");
+  const res=retirerEleves(M,J,ctx,(l.ins||[]).filter(i=>M.inscriptions[i]),"Import annulé ("+(l.source||"")+")");
+  if(res.ok&&!(l.ins||[]).some(i=>M.inscriptions[i])){ opsLotsObjet(M,J,ctx).forEach(o=>res.ops.push(o)); res.ops.push(enregistrer(M,J,ctx,{type:"eleves.import",genre:"pose",chemin:["lotsImport",lotId],val:undefined})); modifieM(M); }
+  return res;
+}
+function deplacerEleves(M,J,ctx,ids,cid){
+  const r=refusNett(ctx); if(r) return r; if(!M.classes[cid]) return refus("Choisissez la classe de destination.");
+  const ops=[]; (ids||[]).forEach(i=>{ const ins=M.inscriptions[i]; if(!ins||ins.classeId===cid) return; const x=copie(ins); x.classeId=cid; ops.push(enregistrer(M,J,ctx,{type:"inscription",genre:"pose",chemin:["inscriptions",i],val:x})); });
+  modifieM(M); return {ok:true,ops:ops.filter(Boolean),deplaces:ops.length};
+}
+/* q = {cid, t, notes:bool, lib:"" (toutes) , vie:bool} */
+function compterRaz(M,q){
+  const r={notes:0,vie:0,cahier:0,total:0}, c=q&&M.classes[q.cid]; if(!c) return r;
+  const ids=new Set(insActivesM(M).filter(i=>i.classeId===c.id).map(i=>i.id)), t=Number(q.t)||1;
+  if(q.notes) Object.keys(M.notes).forEach(k=>{ const p=k.split("|"); if(ids.has(p[0])&&+p[1]===t&&(!q.lib||p.slice(2).join("|")===q.lib)) r.notes++; });
+  if(q.vie){ Object.keys(M.conduites||{}).forEach(k=>{ const p=k.split("|"); if(ids.has(p[0])&&+p[1]===t) r.vie++; });
+    r.cahier=(M.absences||[]).filter(x=>x.cid===c.id&&Number(x.t)===t).length; }
+  r.total=r.notes+r.vie+r.cahier; return r;
+}
+function remettreAZero(M,J,ctx,q){
+  const r=refusNett(ctx); if(r) return r;
+  const c=q&&M.classes[q.cid]; if(!c) return refus("Choisissez la classe."); const t=Number(q.t)||1, n=compterRaz(M,q);
+  if(!n.total) return refus("Rien à effacer pour ce choix.");
+  if(trimFerme(M,t,c.id,ctx.maintenant,ctx.mode)) return refus("Le "+libTrimN(t)+" est fermé pour la classe "+c.code+" : rouvrez-le d'abord.");
+  const quoi="Remettre à zéro "+c.code+", "+libTrimN(t)+" : "+[n.notes?n.notes+" note(s) d'élève"+(q.lib?" en "+q.lib:""):"",n.vie?n.vie+" conduite(s)":"",n.cahier?n.cahier+" absence(s) au cahier":""].filter(Boolean).join(", ")+".";
+  if(!ctx.confirme) return {ok:false,avertir:quoi+(M.bulletinsImprimes["c|"+c.id+"|"+t]?" Attention : des bulletins de ce trimestre ont déjà été imprimés.":""),compte:n};
+  const ids=new Set(insActivesM(M).filter(i=>i.classeId===c.id).map(i=>i.id)), ops=[], pose=(ch,val)=>{ const o=enregistrer(M,J,ctx,{type:"raz",genre:"pose",chemin:ch,val:val}); if(o) ops.push(o); };
+  if(q.notes) Object.keys(M.notes).forEach(k=>{ const p=k.split("|"); if(ids.has(p[0])&&+p[1]===t&&(!q.lib||p.slice(2).join("|")===q.lib)&&!(M.rachats||[]).some(x=>x.insId===p[0]&&x.lib===p.slice(2).join("|"))) pose(["notes",k],undefined); });
+  if(q.vie){ Object.keys(M.conduites||{}).forEach(k=>{ const p=k.split("|"); if(ids.has(p[0])&&+p[1]===t) pose(["conduites",k],undefined); });
+    if((M.absences||[]).some(x=>x.cid===c.id&&Number(x.t)===t)) pose(["absences"],M.absences.filter(x=>!(x.cid===c.id&&Number(x.t)===t))); }
+  Object.keys(M.appreciations||{}).forEach(k=>{ const p=k.split("|"); if(ids.has(p[0])&&+p[1]===t&&q.notes&&!q.lib) pose(["appreciations",k],undefined); });
+  modifieM(M); return {ok:true,ops:ops,message:quoi};
+}
+function toutRecommencer(M,J,ctx){
+  const r=refusNett(ctx); if(r) return r;
+  const ins=Object.keys(M.inscriptions); if(!ins.length) return refus("Aucun élève.");
+  if(!ctx.confirme) return {ok:false,avertir:"Tout recommencer : effacer les "+ins.length+" élève(s), leurs notes, absences, conduites, appréciations, suivis, rachats et conseils de l'année, avec les reçus et les pièces qui les concernent ? Sont gardés : la fiche de l'établissement, le personnel, les classes et matières, l'emploi du temps, les utilisateurs, la licence et les archives.",n:ins.length};
+  const ops=[], pose=(ch,val)=>{ const o=enregistrer(M,J,ctx,{type:"raz.tout",genre:"pose",chemin:ch,val:val}); if(o) ops.push(o); };
+  ["eleves","inscriptions","notes","conduites","appreciations","suivi","conseils","conseilsEtab","bulletinsImprimes","lotsImport"].forEach(n=>{ if(M[n]!==undefined) pose([n],{}); });
+  ["absences","billets","rachats"].forEach(n=>pose([n],[]));
+  const I=intendance(M); if((I.recus||[]).length) pose(["intendance","recus"],[]); if((I.remises||[]).length) pose(["intendance","remises"],[]);
+  if(M.pieces&&(M.pieces.liste||[]).length) pose(["pieces","liste"],[]);
+  modifieM(M); return {ok:true,ops:ops,retires:ins.length};
+}
+/* ======================================================================
    Burkindi 2.0 — 62_vie.js : les gestes de la vie scolaire (lot 1)
    Écrans de la 1.12 repris tels quels (maquette du 21/10/2026, choix A :
    pas d'appel par l'enseignant). Droits : « absence.saisir »,
@@ -7552,6 +8075,79 @@ function reglerSuivi(M,J,ctx,r){
   const op=enregistrer(M,J,ctx,{type:"suivi",genre:"pose",chemin:["annee","suivi"],val:v}); return {ok:!!op,op:op};
 }
 
+/* ======================================================================
+   2.0.0 essai 5 — 63b_messages_envoi.js : point 486 (comme la 1.13.6)
+   Les deux autres modes d'envoi sont branchés :
+   - « Par la puce de ce téléphone » : application Android, greffon SmsBurkindi
+     de la 1.12.2 (déjà copié dans l'application 2.0 par le script de
+     fabrication) ; Android limite à environ 30 SMS par demi-heure ;
+   - « Service d'envoi en masse » : prestataire réglé par le chef (adresse,
+     en-têtes, corps JSON avec {numero}, {texte}, {expediteur}), déclaration
+     CIL faite ; repli automatique service → puce → un par un si le service
+     ne répond pas au premier message.
+   Le cœur garde l'état de chaque message ; l'écran fait les envois.
+   ====================================================================== */
+const FENETRE_SMS_MS=30*60*1000, PAR_FENETRE_SMS=30;
+function serviceRegle(M){ const sv=reglMsg(M).service; return !!(sv.actif&&sv.url&&sv.cil); }
+modesDispo=function(M,env){
+  const R=reglMsg(M), android=!!(env&&env.android), plug=!!(env&&env.plugSms), svOk=serviceRegle(M), enLigne=!(env&&env.enLigne===false);
+  return [
+    {k:"service",t:"Service d'envoi en masse",ok:svOk,prefere:svOk&&enLigne,d:svOk?(R.service.nom||"Prestataire réglé")+(enLigne?"":" — cet appareil semble hors connexion"):"Pas de contrat réglé par le chef d'établissement"},
+    {k:"puce",t:"Par la puce de ce téléphone",ok:android&&R.puce&&plug,prefere:android&&R.puce&&plug&&!(svOk&&enLigne),
+     d:!android?"Seulement dans l'application Android":(!R.puce?"Désactivé par le chef d'établissement":(plug?"Environ 30 SMS par demi-heure (limite d'Android)":"Module d'envoi absent de cette application"))},
+    {k:"prep",t:"Préparés, un par un",ok:true,prefere:!(svOk&&enLigne)&&!(android&&R.puce&&plug),d:"SMS ou WhatsApp au choix, l'agent appuie sur Envoyer"}
+  ];
+};
+const creerLot_e5=creerLot;
+creerLot=function(M,J,ctx,P,auj){
+  if(!P||(P.mode!=="puce"&&P.mode!=="service")) return creerLot_e5.apply(this,arguments);
+  if(P.mode==="service"&&!serviceRegle(M)) return refus("Le service d'envoi n'est pas réglé.");
+  if(P.mode==="puce"&&!reglMsg(M).puce) return refus("L'envoi par la puce est désactivé par le chef d'établissement.");
+  const r=creerLot_e5.call(this,M,J,ctx,Object.assign({},P,{mode:"prep"}),auj); if(!r.ok) return r;
+  const o=enregistrer(M,J,ctx,{type:"message",genre:"maj",liste:"msgLots",idObj:r.lot,champs:{mode:P.mode}});
+  return Object.assign(r,{ops:[r.op,o]});
+};
+function changerModeLot(M,J,ctx,lotId,mode){
+  if(!peut(ctx,"message.envoyer").ok) return refus("Votre profil n'envoie pas de messages.");
+  const L=lotDe(M,lotId); if(!L) return refus("Envoi introuvable."); if(["prep","puce","service"].indexOf(mode)<0) return refus("Mode inconnu.");
+  if(L.mode===mode) return {ok:true,inchange:true};
+  const items=copie(L.items); items.forEach(i=>{ if(i.etat==="envoi") i.etat="afaire"; });
+  const op=enregistrer(M,J,ctx,{type:"message",genre:"maj",liste:"msgLots",idObj:lotId,champs:{mode:mode,items:items}}); return {ok:!!op,op:op};
+}
+/* état d'un message envoyé par la puce ou le service : envoi, envoye, recu, echec (code), afaire (remis) */
+function etatEnvoi(M,J,ctx,lotId,itemId,etat,code){
+  if(!peut(ctx,"message.envoyer").ok) return refus("Votre profil n'envoie pas de messages.");
+  const L=lotDe(M,lotId); if(!L) return refus("Envoi introuvable.");
+  const items=copie(L.items), it=items.find(x=>x.id===itemId); if(!it) return refus("Message introuvable.");
+  if(it.etat==="recu"&&etat!=="recu") return {ok:true,inchange:true};
+  it.etat=etat; if(etat==="envoye"||etat==="recu") it.quand=it.quand||new Date().toISOString(); if(etat==="echec") it.code=String(code||"");
+  it.canal=L.mode==="puce"?"sms":(L.mode==="service"?"service":it.canal);
+  const ops=[]; if(etat!=="envoi"&&etat!=="afaire"){ const o=journalDe(M,J,ctx,L,it,etat,it.canal); if(o) ops.push(o); }
+  ops.push(majItems(M,J,ctx,L,items)); return {ok:ops.every(Boolean),ops:ops};
+}
+/* --- service d'envoi : demande au prestataire ------------------------------------ */
+function entetesService(sv){
+  const h={"Content-Type":"application/json"};
+  String(sv.entetes||"").split(/\r?\n/).forEach(l=>{ const i=l.indexOf(":"); if(i>0) h[l.slice(0,i).trim()]=l.slice(i+1).trim(); });
+  return h;
+}
+function corpsService(sv,numero,texte){
+  const j=s=>JSON.stringify(String(s)).slice(1,-1);
+  return String(sv.corps||"").split("{numero}").join(j(numero)).split("{texte}").join(j(texte)).split("{expediteur}").join(j(sv.expediteur||""));
+}
+function demandeService(M,it){ const sv=reglMsg(M).service; return {url:sv.url,method:"POST",headers:entetesService(sv),data:corpsService(sv,telInt(it.tel),smsTexte(it.texte))}; }
+function repliService(M,env){ const R=reglMsg(M); if(R.repli===false) return ""; return (env&&env.android&&env.plugSms&&R.puce)?"puce":"prep"; }
+/* contrôles des réglages du service (comme la 1.13 : https, corps JSON valable une fois rempli) */
+const reglerMsg_e5=reglerMsg;
+reglerMsg=function(M,J,ctx,cle,val){
+  if(cle==="service"&&val){ const v=Object.assign({},SERVICE_DEFAUT,reglMsg(M).service,val);
+    if(v.url&&!/^https:\/\//i.test(v.url)) return refus("L'adresse doit commencer par https://");
+    if(v.corps){ try{ JSON.parse(corpsService({corps:v.corps,expediteur:"X"},"+22670000000","essai")); }catch(e){ return refus("Le corps de la demande n'est pas un JSON valable une fois rempli. Vérifiez les guillemets et les accolades."); } }
+    if(v.expediteur&&String(v.expediteur).length>11) return refus("Nom d'expéditeur : 11 caractères au plus.");
+    ["nom","url","entetes","corps","expediteur"].forEach(k=>{ v[k]=String(v[k]||"").trim(); });
+    return reglerMsg_e5.call(this,M,J,ctx,cle,v); }
+  return reglerMsg_e5.apply(this,arguments);
+};
 /* ======================================================================
    Burkindi 2.0 — 64_billets.js : registre et carnets de billets (lot 2)
    Décision du 22/10/2026 : le cahier d'absences reste la source des heures
@@ -11350,7 +11946,7 @@ function texteSignal(M,s){
   if(s.k==="disc"){ const x=s.l[0]; return nomDisc(M,x.lib)+" : "+n2(x.de)+" → "+n2(x.a)+" (−"+n2(x.de-x.a)+" points, coefficient "+x.coef+")"+(s.l.length>1?" ; et "+(s.l.length-1)+" autre(s) discipline(s) en baisse":""); }
   if(s.k==="sous10") return s.n+" disciplines sous 10 au "+libTrim(s.t);
   if(s.k==="ret") return s.n+" retards non justifiés depuis le "+String(s.depuis||"").slice(0,5);
-  if(s.k==="nf") return s.n+" devoirs non faits (NF) ce trimestre ("+Object.keys(s.par).map(k=>abregeMat(nomDisc(M,k))+" "+s.par[k]).join(", ")+")";
+  if(s.k==="nf") return s.n+" devoirs manqués (Abs) ce trimestre ("+Object.keys(s.par).map(k=>abregeMat(nomDisc(M,k))+" "+s.par[k]).join(", ")+")";
   if(s.k==="sanc") return s.lib+" au "+libTrim(s.t);
   if(s.k==="red") return "Redoublant(e) de la classe";
   return "";
@@ -11902,7 +12498,17 @@ const EDT_M=(function(){
   }
   /* --- ce que le reste du cœur utilise ; M et la version travaillée L d'abord --- */
   const avec=f=>function(M,L){ vue(M,L); return f.apply(null,Array.prototype.slice.call(arguments,2)); };
-  return {vue:vue,JOURS:JOURS,NOMS_JOURS:NOMS_JOURS,GRILLE:GRILLE,DISCIPLINES:DISCIPLINES,TYPES_SALLE:TYPES_SALLE,MENTION_DEMO:MENTION_DEMO,EPS_PRAT:EPS_PRAT,EPS_THEO:EPS_THEO,
+  /* 2.0.0 essai 5, point 492 : points signalés dans la grille horaire (comme la 1.13.6, ANOMALIES_GRILLE) */
+  const ANOMALIES=(function(){ const a=[];
+    COLS.forEach(function(col,i){ let s=0; LIGNES.forEach(l=>{ s+=l.vols[i]; });
+      if(col.total&&s!==col.total) a.push(col.lib+" : les disciplines totalisent "+s+" h alors que le tableau annonce "+col.total+" h.");
+      let cap=0; JOURS.forEach(j=>CRENEAUX.forEach(function(x){ if(x.p==="soir"&&!j.soir) return; if(x.tardif&&col.ordre==="Post-primaire"&&col.niveau!=="3e") return; cap+=x.h; }));
+      const reel=GRILLE.filter(g=>g.ordre===col.ordre&&g.niveau===col.niveau&&g.serie===col.serie&&!g.opt).reduce((x,g)=>x+g.vol,0);
+      if(reel>cap) a.push(col.lib+" : "+reel+" h à placer pour "+cap+" h ouvertes dans la semaine.");
+      else if(reel===cap) a.push(col.lib+" : "+reel+" h à placer pour "+cap+" h ouvertes, aucune marge de manoeuvre."); });
+    GRILLE.forEach(function(g){ const s=(g.dec||[]).reduce((x,y)=>x+y,0); if(s!==g.vol) a.push(g.niveau+" "+g.serie+" "+g.disc+" : découpage "+(g.dec||[]).join("-")+" incompatible avec "+g.vol+" h."); });
+    return a; })();
+  return {ANOMALIES:ANOMALIES,vue:vue,JOURS:JOURS,NOMS_JOURS:NOMS_JOURS,GRILLE:GRILLE,DISCIPLINES:DISCIPLINES,TYPES_SALLE:TYPES_SALLE,MENTION_DEMO:MENTION_DEMO,EPS_PRAT:EPS_PRAT,EPS_THEO:EPS_THEO,
     grilleDe:avec(c=>grilleDe(c)),grilleCompleteDe:avec(c=>grilleCompleteDe(c)),nonAssuree:avec((c,g)=>nonAssuree(c,g)),qualDisc:avec((c,d)=>qualDisc(c,d)),qualDe:qualDe,
     volumeClasse:avec(c=>volumeClasse(c)),capaciteClasse:avec(c=>capaciteClasse(c)),estDemo:avec(c=>estDemo(c)),classeModifiee:avec(c=>classeModifiee(c)),
     heuresPlacees:avec(heuresPlacees),heuresEns:avec(heuresEns),heuresEngagees:avec(heuresEngagees),creneauOuvert:avec(creneauOuvert),motifFerme:avec(motifFerme),
@@ -13936,7 +14542,7 @@ function chargePaquetEns(M,p,ctx){
   const fins={}; [1,2,3].forEach(t=>{ const f=finSaisie(M,t); fins[t]=f?f.toISOString():""; });
   return {etab:{nom:M.etab.nom||"",annee:M.annee.lib||M.etab.annee||"",code:M.etab.codeEtab||"",cree:(M.meta&&M.meta.cree)||""},
     ens:{id:p.ensId,nom:e?e.nom:""},prog:progEnsM(M,p.ensId)?{progs:progEnsM(M,p.ensId).progs||{},avanc:progEnsM(M,p.ensId).avanc||{},maj:progEnsM(M,p.ensId).maj||""}:undefined,   /* aperçu 43, point 337 */
-    repartition:partDevoirs(M)!==0.4?{d:Math.round(partDevoirs(M)*100)}:undefined,classes:classes,notes:notes,ferme:ferme,rouverts:rouverts,imprimes:imprimes,proteges:proteges,fins:fins,
+    repartition:partDevoirs(M)!==0.4?{d:Math.round(partDevoirs(M)*100)}:undefined,classes:classes,notes:notes,ferme:ferme,rouverts:rouverts,imprimes:imprimes,proteges:proteges,fins:fins,nonEff:(function(o){ return Object.keys(o).length?o:undefined; })(nonEffPourEns(M,classes)),   /* essai 5 : absent du paquet s'il n'y a rien (paquet identique à la 1.13 sinon) */
     noms:(function(){ const n={}; classes.forEach(cl=>cl.mats.forEach(m=>{ n[m]=nomDisc(M,m); })); return n; })(),   /* référentiel : le téléphone affiche le nom, garde le code */
     edt:edtPourEns(M,p.ensId,ctx),_nbEl:nbEl,
     anniv:annivPaquetEns(M,p.ensId,ctx).anniv,pp:annivPaquetEns(M,p.ensId,ctx).pp,   /* points 85 et 88 (aperçu 15.4) */
@@ -14203,7 +14809,7 @@ async function ensFichierNotes(D,i,quand){
   const env=copie(E.edits); Object.keys(env).forEach(function(k){ const x=k.split("|"), lib=x.slice(2).join("|"), cl=E.paquet.classes.find(c=>c.eleves.some(e=>e.id===x[0])&&ensFr2(c,lib,x[1])); if(!cl) return;
     const d=ensNoteFr(E,k); ["d1","d2","compo"].forEach(ch=>{ env[k][ch]=d[ch]; }); });
   const prog=E.progs&&Object.keys(E.progs).length?{progs:E.progs,avanc:E.avanc||{},situ:ensResumesProg(E,versTexte(quand||new Date())),maj:E.progMaj||""}:undefined;   /* aperçu 43, point 337 */
-  const f=await scellerEns("notes",E.poste,E.nEnvoi,E.cle,{ens:E.paquet.ens.id,etab:E.paquet.etab.code,notes:env,suivi:(E.suiviEdits||[]).slice(),prog:prog,apprec:ensNbApprecEnAttente(E)?copie(E.apprecEdits):undefined},{etab:E.paquet.etab.nom,ens:E.paquet.ens.nom},quand);
+  const f=await scellerEns("notes",E.poste,E.nEnvoi,E.cle,{ens:E.paquet.ens.id,etab:E.paquet.etab.code,notes:env,nonEff:E.neEdits&&Object.keys(E.neEdits).length?copie(E.neEdits):undefined,suivi:(E.suiviEdits||[]).slice(),prog:prog,apprec:ensNbApprecEnAttente(E)?copie(E.apprecEdits):undefined},{etab:E.paquet.etab.nom,ens:E.paquet.ens.nom},quand);
   const nA=ensNbEnAttente(E); if(prog) E.progEnvoye=E.progMaj;
   return {ok:true,fichier:f,texte:JSON.stringify(f),nom:nomFichierEns("notes",E.paquet.ens.nom,E.paquet.etab.nom,E.nEnvoi,quand),n:nA};
 }
@@ -14277,6 +14883,47 @@ function ensSonnerieDe(D){ return D&&SONS_NIV[D.sonnerie]!==undefined?D.sonnerie
 /* point 320 : au plus une sonnerie toutes les 10 minutes ; rend le volume (0 : pas de son) */
 function ensDoitSonner(D,maintenant){ const v=SONS_NIV[ensSonnerieDe(D)], t=(maintenant||new Date()).getTime();
   if(!v) return 0; if(D.derSon&&t-new Date(D.derSon).getTime()<AUTO_ENS_MIN*60000) return 0; D.derSon=new Date(t).toISOString(); return v; }
+/* ======================================================================
+   2.0.0 essai 5 — « Non effectué » sur le téléphone de l'enseignant (R117 c)
+   Le paquet porte les colonnes déjà cochées (nonEff, pour ses classes) ;
+   l'enseignant coche ou décoche une colonne ; l'envoi porte ses choix
+   (neEdits) ; la réception les applique comme au bureau (poserNonEffectue).
+   ====================================================================== */
+function nonEffPourEns(M,classes){ const o={}; (classes||[]).forEach(cl=>(cl.mats||[]).forEach(lib=>[1,2,3].forEach(t=>{ const v=(M.nonEff||{})[cleNE(cl.id,t,lib)]; if(v) o[cleNE(cl.id,t,lib)]=copie(v); }))); return o; }
+function ensNeCoche(E,cid,t,lib,ch){ const k=cleNE(cid,t,lib), e=(E.neEdits||{})[k];
+  if(e&&Object.prototype.hasOwnProperty.call(e,ch)) return !!e[ch]; const p=((E.paquet&&E.paquet.nonEff)||{})[k]; return !!(p&&p[ch]); }
+function ensPoserNE(D,i,cid,t,lib,ch,oui){
+  const E=D.etabs[i]; if(!E) return refus("Établissement introuvable.");
+  const cl=E.paquet.classes.find(x=>x.id===cid); if(!cl||cl.mats.indexOf(lib)<0) return refus("Classe ou matière absente de votre fichier.");
+  if(["d1","d2","compo"].indexOf(ch)<0) return refus("Colonne inconnue.");
+  if((E.paquet.ferme||{})[cid+"|"+t]&&!(E.paquet.rouverts||{})[cid+"|"+t]) return refus("Saisie fermée pour ce trimestre.");
+  const k=cleNE(cid,t,lib), p=((E.paquet.nonEff||{})[k]||{})[ch]?true:false;
+  E.neEdits=E.neEdits||{}; const e=Object.assign({},E.neEdits[k]||{});
+  if(!!oui===p) delete e[ch]; else e[ch]=!!oui;
+  if(Object.keys(e).length) E.neEdits[k]=e; else delete E.neEdits[k];
+  return {ok:true};
+}
+const ensNbEnAttente_e5=ensNbEnAttente;
+ensNbEnAttente=function(E){ return ensNbEnAttente_e5(E)+Object.keys(E.neEdits||{}).reduce((a,k)=>a+Object.keys(E.neEdits[k]).length,0); };
+const ensFusionner_e5=ensFusionner;
+ensFusionner=function(E,c){ const r=ensFusionner_e5.apply(this,arguments);
+  /* un nouveau paquet : on ne garde que les choix « Non effectué » qui diffèrent encore de l'établissement */
+  const N=E.neEdits||{}; Object.keys(N).forEach(k=>{ Object.keys(N[k]).forEach(ch=>{ const p=(((c.nonEff||{})[k])||{})[ch]?true:false; if(p===!!N[k][ch]) delete N[k][ch]; }); if(!Object.keys(N[k]).length) delete N[k]; });
+  return r; };
+/* réception au poste principal */
+function neDeEnvoi(M,R){
+  const c=R.c||{}, N=c.nonEff||{}, out=[], paires=pairesEnsM(M,R.p.ensId,{});
+  Object.keys(N).forEach(function(k){ const x=k.split("|"), cid=x[0], t=Number(x[1]), lib=codeDeLib(M,x.slice(2).join("|"))||x.slice(2).join("|");
+    if(!paires.some(p=>p.cid===cid&&p.lib===lib)||!M.classes[cid]) return;
+    Object.keys(N[k]).forEach(ch=>{ const oui=!!N[k][ch]; if(neCoche(M,cid,t,lib,ch)!==oui) out.push({cid:cid,classe:M.classes[cid].code,t:t,lib:lib,ch:ch,oui:oui}); }); });
+  return out;
+}
+const integrerNotesEns_e5=integrerNotesEns;
+integrerNotesEns=function(M,J,ctx,R){
+  const ne=neDeEnvoi(M,R), r=integrerNotesEns_e5.apply(this,arguments); if(!r||!r.ok) return r;
+  let n=0; ne.forEach(x=>{ if(trimFerme(M,x.t,x.cid,ctx.maintenant,ctx.mode)) return; const o=poserNonEffectue(M,J,ctx,x.cid,x.t,x.lib,x.ch,x.oui); if(o.ok&&o.op){ r.ops=(r.ops||[]).concat([o.op]); n++; } });
+  r.nonEff=n; return r;
+};
 /* ======================================================================
    Burkindi 2.0 — 83_fiches.js : fiches Excel des enseignants (aperçu n° 13)
    Reprise de la 1.12.2 à l'identique (onglets, formules, cases jaunes,
@@ -14394,7 +15041,9 @@ function ensDeCM(M,cid,lib){ const s=(M.services||[]).find(x=>x.classeId===cid&&
 function nombreNoteF(v){ const x=nbr(v); return x===null?"":x; }
 function noteOuMarqueF(n,ch){ const a=valAff(n,ch); return marqueNote(a)?a:nombreNoteF(n[ch]); }   /* point 202 */
 /* point 202 : règle de saisie Excel des devoirs : un nombre de 0 à max, ou Abs, ou NF (la 1.13 ne la connaît pas : coupée pour la concordance) */
-function validMarqueF(col,ligne,der,cols2,max,msg){ const c0=col+ligne; return {sqref:cols2.map(x=>x+ligne+":"+x+der).join(" "),f:'OR('+c0+'="Abs",'+c0+'="NF",AND(ISNUMBER('+c0+'),'+c0+'>=0,'+c0+'<='+max+'))',msg:msg}; }
+function validMarqueF(col,ligne,der,cols2,max,msg){ const c0=col+ligne; return {sqref:cols2.map(x=>x+ligne+":"+x+der).join(" "),f:'OR('+c0+'="Abs",'+c0+'="Abs-J",AND(ISNUMBER('+c0+'),'+c0+'>=0,'+c0+'<='+max+'))',msg:msg}; }   /* essai 5 : Abs ou Abs-J (NF supprimée, R116 b) */
+/* essai 5 (R117 c) : ligne « Non effectué » de la fiche Excel (ligne 8, au-dessus des titres) : NE sous une colonne = évaluation pas faite */
+const LIB_NE_FICHE="Non effectué ? Écrivez NE sous l'évaluation qui n'a pas eu lieu";
 /* point 139 : fiche du Français du premier cycle — Langue sur 40 et Expression sur 20, pour chaque devoir et la composition.
    La discipline est écrite « Français — Langue et Expression » : une 1.13 refuse cet onglet au lieu de mal le lire. */
 const DISC_FR2_FICHE="Français — Langue et Expression";
@@ -14417,7 +15066,7 @@ function ongletFicheFr(M,cid,lib,t){
   const lg=logoFicheXL(M);
   return {nom:c.code+" - "+abrPar(M,lib,abregeMat),lignes:l,cols:[5,30,9,9,9,9,9,9,11,14],masquees:[9],gel:[2,10],hauteurs:Object.assign({0:24,6:58,8:20,9:20},lignesEleves7mm(H,n)),image:lg?Object.assign(lg,{col:7,row:1,dx:4,dy:2}):null,
     fusions:["A1:I1"].concat(lg?["B2:G2","B3:G3","B4:G4","B5:G5","B6:G6"]:["B2:I2","B3:I3","B4:I4","B5:I5","B6:I6"]).concat(["A7:I7","C9:D9","E9:F9","G9:H9","A9:A10","B9:B10","I9:I10"]),protege:true,
-    validations:n?[validMarqueF("C",H+1,der,["C","E"],40,"Langue d'un devoir : de 0 à 40 (par exemple 26,5), ou Abs, ou NF."),validMarqueF("D",H+1,der,["D","F"],20,"Expression d'un devoir : de 0 à 20 (par exemple 12,5), ou Abs, ou NF."),
+    validations:n?[validMarqueF("C",H+1,der,["C","E"],40,"Langue d'un devoir : de 0 à 40 (par exemple 26,5), ou Abs, ou Abs-J."),validMarqueF("D",H+1,der,["D","F"],20,"Expression d'un devoir : de 0 à 20 (par exemple 12,5), ou Abs, ou Abs-J."),
                    {sqref:"G"+(H+1)+":G"+der,max:40,msg:"La note de Langue doit être un nombre compris entre 0 et 40, par exemple 26,5."},{sqref:"H"+(H+1)+":H"+der,max:20,msg:"La note d'Expression doit être un nombre compris entre 0 et 20, par exemple 12,5."}]:null,
     _id:{classeId:cid,classe:c.code,disc:DISC_FR2_FICHE,t:t,prem:H+1,der:der,fr2:true}};
 }
@@ -14429,19 +15078,21 @@ function ongletFiche(M,cid,lib,t){
   l[1]=[{v:"Établissement",s:1},M.etab.nom||""]; l[2]=[{v:"Classe",s:1},c.code]; l[3]=[{v:"Discipline",s:1},nomDisc(M,lib)];
   l[4]=[{v:"Trimestre",s:1},libTrimN(t)+(an?" — année "+an:"")]; l[5]=[{v:"Enseignant",s:1},e?e.nom:""];
   l[6]=[{v:"Saisissez vos notes uniquement dans les cases jaunes : Devoir 1, Devoir 2, Composition. "
-    +"Notes de 0 à 20, décimales avec une virgule, par exemple 12,5. Laissez vide si l'élève est absent. "
-    +"Les moyennes se calculent seules. "+(NOMS_113?"":"Dans un devoir, vous pouvez écrire Abs (absent) ou NF (devoir non fait) : ils ne comptent pas dans la moyenne. ")+"N'ajoutez ni ne supprimez de ligne, puis renvoyez le fichier au secrétariat.",s:8}];
+    +"Notes de 0 à 20, décimales avec une virgule, par exemple 12,5. "
+    +(NOMS_113?"Laissez vide si l'élève est absent. Les moyennes se calculent seules. ":"Élève absent : écrivez Abs (compte 0) ou Abs-J (absent justifié, ne compte pas). Une case laissée vide compte 0. Les moyennes se calculent seules (sans les marques). ")
+    +"N'ajoutez ni ne supprimez de ligne, puis renvoyez le fichier au secrétariat.",s:8}];
+  if(!NOMS_113) l[7]=[{v:"",s:4},{v:LIB_NE_FICHE,s:8}].concat(["d1","d2","compo"].map(ch=>({v:neCoche(M,cid,t,lib,ch)?"NE":"",s:6})));
   l[8]=["N°","Nom et prénoms","Devoir 1","Devoir 2","Composition","Moyenne des devoirs","Moyenne du trimestre","Identifiant"].map(x=>({v:x,s:3}));
   els.forEach(function(ins,i){ const r=H+1+i, el=eleveDe(M,ins), nt=M.notes[cleNote(ins.id,t,lib)]||{};
     if(exempteM(M,ins,t,lib)){ l[H+i]=[{v:i+1,s:5},{v:el.nom||"",s:4},{v:libDispense(M,ins,t,lib),s:4},{v:"—",s:4},{v:"—",s:4},{v:"—",s:4},{v:"—",s:4},{v:ins.eleveId,s:4}]; return; }
-    l[H+i]=[{v:i+1,s:5},{v:el.nom||"",s:4},{v:noteOuMarqueF(nt,"d1"),s:6},{v:noteOuMarqueF(nt,"d2"),s:6},{v:nombreNoteF(nt.compo),s:6},
+    l[H+i]=[{v:i+1,s:5},{v:el.nom||"",s:4},{v:noteOuMarqueF(nt,"d1"),s:6},{v:noteOuMarqueF(nt,"d2"),s:6},{v:NOMS_113?nombreNoteF(nt.compo):noteOuMarqueF(nt,"compo"),s:6},
       {f:'IF(COUNT(C'+r+':D'+r+')=0,"",ROUND(AVERAGE(C'+r+':D'+r+'),2))',s:7},
       {f:'IF(AND(F'+r+'="",E'+r+'=""),"",IF(E'+r+'="",F'+r+',IF(F'+r+'="",ROUND(E'+r+',2),ROUND(F'+r+'*'+pdS(M)+'+E'+r+'*'+pcS(M)+',2))))',s:7},
       {v:ins.eleveId,s:4}]; });
   l[der+1]=[{v:"Moyenne : "+libPart(M)+" ; sans composition, moyenne des devoirs.",s:8}];
   const lg=logoFicheXL(M);   /* point 196 : logo à droite des lignes 2 à 6 (colonnes F-G), les cases d'information s'arrêtent à E */
-  return {nom:c.code+" - "+abrPar(M,lib,abregeMat),lignes:l,cols:[5,34,10,10,13,13,13,14],masquees:[7],gel:[2,9],hauteurs:Object.assign({0:24,6:NOMS_113?44:58,8:30},lignesEleves7mm(H,n)),image:lg?Object.assign(lg,{col:5,row:1,dx:4,dy:2}):null,
-    fusions:["A1:G1"].concat(lg?["B2:E2","B3:E3","B4:E4","B5:E5","B6:E6"]:["B2:G2","B3:G3","B4:G4","B5:G5","B6:G6"]).concat(["A7:G7"]),validation:n&&NOMS_113?"C10:E"+der:null,validations:n&&!NOMS_113?[validMarqueF("C",10,der,["C","D"],20,"Un devoir : une note de 0 à 20 (par exemple 12,5), ou Abs, ou NF."),{sqref:"E10:E"+der,max:20,msg:"La composition : une note de 0 à 20, par exemple 12,5 (pas de Abs ni de NF)."}]:null,protege:true,
+  return {nom:c.code+" - "+abrPar(M,lib,abregeMat),lignes:l,cols:[5,34,10,10,13,13,13,14],masquees:[7],gel:[2,9],hauteurs:Object.assign({0:24,6:NOMS_113?44:58,7:NOMS_113?15:30,8:30},lignesEleves7mm(H,n)),image:lg?Object.assign(lg,{col:5,row:1,dx:4,dy:2}):null,
+    fusions:["A1:G1"].concat(lg?["B2:E2","B3:E3","B4:E4","B5:E5","B6:E6"]:["B2:G2","B3:G3","B4:G4","B5:G5","B6:G6"]).concat(["A7:G7"]),validation:n&&NOMS_113?"C10:E"+der:null,validations:n&&!NOMS_113?[validMarqueF("C",10,der,["C","D"],20,"Un devoir : une note de 0 à 20 (par exemple 12,5), ou Abs, ou Abs-J."),validMarqueF("E",10,der,["E"],20,"La composition : une note de 0 à 20 (par exemple 12,5), ou Abs, ou Abs-J.")]:null,protege:true,
     _id:{classeId:cid,classe:c.code,disc:nomPour113(M,lib,"bulletin"),t:t,prem:H+1,der:der}};
 }
 function feuilleIdentite(M,onglets){
@@ -14560,6 +15211,8 @@ async function lireFichesXL(M,ctx,fichiers){
       if(f2!==francais2Parties(M,c,lib,t)){ ong.erreur=f2?"fiche en Langue et Expression, mais cette classe n'est pas du premier cycle":"ancienne fiche : au premier cycle, le Français se note maintenant en Langue et Expression ; préparez une nouvelle fiche"; continue; }
       const CH=f2?{l1:2,e1:3,l2:4,e2:5,lc:6,ec:7}:{d1:2,d2:3,compo:4}, colId=f2?9:7, KS=Object.keys(CH);
       const parId={}; inscriptionsDe(M,cid).forEach(i=>{ parId[i.eleveId]=i; });
+      if(!f2){ const rNE=gr[+r[5]-3]; if(rNE&&String(rNE[1]||"").trim()===LIB_NE_FICHE) ["d1","d2","compo"].forEach(function(ch,j){ const v=String(rNE[2+j]==null?"":rNE[2+j]).trim().toUpperCase(), oui=v==="NE"||v==="X", av=neCoche(M,cid,t,lib,ch);
+        if(oui!==av) (rap.ne=rap.ne||[]).push({cid:cid,classe:c.code,lib:lib,t:t,ch:ch,oui:oui}); }); }
       for(let i=+r[5]-1;i<=+r[6]-1+5&&i<gr.length;i++){
         const row=gr[i]; if(!row) continue; const id=row[colId]; if(!id) continue;
         const ins=parId[String(id)], vals={}; KS.forEach(k=>{ vals[k]=row[CH[k]]; });
@@ -14591,13 +15244,14 @@ function appliquerFichesXL(M,J,ctx,rap,prendre){
     if(trimFerme(M,x.t,ins.classeId,ctx.maintenant,ctx.mode)){ refuses.push([x,"trimestre fermé"]); return; }
     if(M.bulletinsImprimes["c|"+ins.classeId+"|"+x.t]||M.bulletinsImprimes["e|"+ins.id+"|"+x.t]){ refuses.push([x,"bulletin déjà imprimé"]); return; }
     const k=cleNote(ins.id,x.t,x.lib); (parNote[k]=parNote[k]||{})[x.ch]=typeof x.val==="string"?x.val:String(a2(x.val)).replace(".",","); n++; });
-  const ops=Object.keys(parNote).map(function(k){ const v=Object.assign({d1:"",d2:"",md:"",compo:""},M.notes[k]||{}); Object.keys(parNote[k]).forEach(ch=>poserValeurNote(v,ch,parNote[k][ch]));
+  const ops0=[], ops=Object.keys(parNote).map(function(k){ const v=Object.assign({d1:"",d2:"",md:"",compo:""},M.notes[k]||{}); Object.keys(parNote[k]).forEach(ch=>poserValeurNote(v,ch,parNote[k][ch]));
     if(Object.keys(parNote[k]).some(ch=>CHAMPS_FR[ch])){ const q=k.split("|"); if(!v.frOk) delete v.frOk; deriverFrGarde(M,q[0],q[1],q.slice(2).join("|"),v); }
     return enregistrer(M,J,ctx,{type:"note",genre:"pose",chemin:["notes",k],val:v,origine:"fiche"}); });
+  (rap.ne||[]).forEach(function(x){ if(trimFerme(M,x.t,x.cid,ctx.maintenant,ctx.mode)){ refuses.push([x,"trimestre fermé"]); return; } const r=poserNonEffectue(M,J,ctx,x.cid,x.t,x.lib,x.ch,x.oui); if(r.ok&&r.op) ops0.push(r.op); });
   const nouv=rap.items.filter(x=>x.etat==="nouvelle").length, conf=rap.items.filter(x=>x.etat==="conflit").length;
   const L=(M.journalFiches||[]).concat([{quand:(ctx.maintenant||new Date()).toISOString(),fichiers:rap.fichiers,nouvelles:nouv,conflits:conf,pris:prendre?conf:0,enregistrees:n,refusees:refuses.length,par:(ctx.par||{}).nom||""}]);
   ops.push(enregistrer(M,J,ctx,{type:"fiches",genre:"pose",chemin:["journalFiches"],val:L}));
-  return {ok:true,ops:ops,enregistrees:n,refusees:refuses.length};
+  return {ok:true,ops:ops.concat(ops0),enregistrees:n,refusees:refuses.length,ne:(rap.ne||[]).length};
 }
 /* suivi des notes d'un trimestre : classe × matière, enseignant, élèves notés, d'où viennent les notes */
 function suiviFiches(M,t,J){
@@ -14628,13 +15282,14 @@ function ficheNotesPapier(M,cid,lib,t,rempli,ens,quand){
     const mo=moyMatiere(n,M);
     const nbm=k=>{ const a=valAff(n,k); return marqueNote(a)?a:nb(a); };   /* point 202 : Abs, NF */
     if(fr) return deb+["l1","e1","l2","e2","lc","ec"].map(k=>td(nbm(k))).join("")+'<td class="c"><b>'+(mo===null?"":n2(mo))+'</b></td></tr>';
-    return deb+td(nbm("d1"))+td(nbm("d2"))+td(nb(n.compo))+'<td class="c"><b>'+(mo===null?"":n2(mo))+'</b></td></tr>'; }).join("");
+    return deb+td(nbm("d1"))+td(nbm("d2"))+td(nbm("compo"))+'<td class="c"><b>'+(mo===null?"":n2(mo))+'</b></td></tr>'; }).join("");
   const th=fr?'<tr><th rowspan="2">N°</th><th rowspan="2">Nom et prénoms</th><th class="c" colspan="2">Devoir 1</th><th class="c" colspan="2">Devoir 2</th><th class="c" colspan="2">Composition</th><th class="c" rowspan="2">Français /20</th></tr><tr>'+'<th class="c">Langue /40</th><th class="c">Expr. /20</th>'.repeat(3)+'</tr>'
-     :'<tr><th>N°</th><th>Nom et prénoms</th><th class="c">Devoir 1</th><th class="c">Devoir 2</th><th class="c">Composition</th><th class="c">Moyenne</th></tr>';
+     :'<tr><th>N°</th><th>Nom et prénoms</th><th class="c">Devoir 1</th><th class="c">Devoir 2</th><th class="c">Composition</th><th class="c">Moyenne</th></tr>'
+       +'<tr class="ne5"><th></th><th class="ne5l">Non effectué (évaluation pas faite)</th>'+["d1","d2","compo"].map(ch=>'<th class="c">'+(neCoche(M,cid,t,lib,ch)?'☒ NE':'☐')+'</th>').join("")+'<th></th></tr>';   /* essai 5, R117 c */
   const cons=fr?"Français du premier cycle : Langue sur 40, Expression sur 20 ; Français d'une évaluation = (Langue + Expression) ÷ 3 ; moyenne : "+libPart(M)+"."
-     :"Notes de 0 à 20, décimales avec une virgule. Moyenne : "+libPart(M)+" ; sans composition, moyenne des devoirs.";
+     :"Notes de 0 à 20, décimales avec une virgule. Élève absent : Abs (compte 0) ou Abs-J (absent justifié, ne compte pas). Une case vide compte 0. Évaluation qui n'a pas eu lieu : cochez « Non effectué ». Moyenne : "+libPart(M)+".";
   const d=quand||new Date(), dt=d.toLocaleDateString("fr-FR")+" à "+d.getHours()+" h "+String(d.getMinutes()).padStart(2,"0");
-  const etat=rempli?"Notes enregistrées dans Burkindi, imprimées le "+dt+" — moyennes calculées par Burkindi ; une case vide : pas de note.":"À remplir à la main, au stylo, puis à remettre au secrétariat pour la saisie.";
+  const etat=rempli?"Notes enregistrées dans Burkindi, imprimées le "+dt+" — moyennes calculées par Burkindi ; une case vide compte 0, NE : évaluation non effectuée.":"À remplir à la main, au stylo, puis à remettre au secrétariat pour la saisie.";
   return '<div class="courrier l5fc fnp'+(fr?' fr':'')+'">'+enteteCourrierInt(M,"fiches")+'<div class="ctitre">FICHE DE NOTES'+(rempli?'':' — À REMPLIR')+'</div>'
    +'<table class="ctab fid"><tr><th>Classe</th><td><b>'+esc(c.code)+'</b></td><th>Trimestre</th><td>'+esc(libTrimN(t)+(an?" "+an:""))+'</td></tr>'
    +'<tr><th>Discipline</th><td>'+esc(nomDisc(M,lib)+(fr?" (Langue et Expression)":""))+'</td><th>Coefficient</th><td>'+esc(m.coef===undefined?"":String(m.coef))+'</td></tr>'
@@ -14821,6 +15476,60 @@ async function recevoirPaquetAdm(C,M,J,ctx,texte){
   C.vider(); await C.ecritures; C.brancher(Jn); await C.instantane(N,Jn);
   const x=await lireComptesComplets(C.magasin); if(x&&c.comptes&&c.comptes.length){ x.comptes=c.comptes; await C.magasin.put(CLE_COMPTES,x); }
   return {ok:true,M:N,J:Jn,gardees:enAttente.length};
+}
+/* ======================================================================
+   2.0.0 essai 5 — 84c_parite_e5.js : points 505, 507, 508 de l'étude de
+   parité (comme la 1.13.6).
+   505 bulletins marqués imprimés : liste, « Retirer la marque » (chef, avec
+       motif) ; saisies rouvertes : « Refermer » (chef).
+   507 « Revenir au calendrier officiel » (périodes de l'année 2026-2027).
+   508 recherche d'un ancien élève dans les années archivées de l'appareil.
+   ====================================================================== */
+function libMarqueBul(M,k){
+  const x=String(k).split("|");
+  if(x[0]==="c"){ const c=M.classes[x[1]]; return (c?c.code:"classe supprimée")+" — "+libTrimN(+x[2])+" (toute la classe)"; }
+  const ins=M.inscriptions[x[1]], e=ins?M.eleves[ins.eleveId]:null; return (e?e.nom:"élève retiré")+(ins&&M.classes[ins.classeId]?" ("+M.classes[ins.classeId].code+")":"")+" — "+libTrimN(+x[2]);
+}
+function marquesBulletins(M){ const T=M.bulletinsImprimes||{}; return Object.keys(T).sort((a,b)=>String(T[a])<String(T[b])?-1:1).map(k=>({k:k,quand:T[k],lib:libMarqueBul(M,k)})); }
+function retirerMarqueBulletin(M,J,ctx,k,motif){
+  if((ctx.profil||"chef")!=="chef") return refus("Seul le chef d'établissement retire la marque.");
+  if(!(M.bulletinsImprimes||{})[k]) return refus("Marque introuvable.");
+  if(!String(motif||"").trim()) return refus("Motif obligatoire (par exemple : impression annulée).");
+  const op=enregistrer(M,J,ctx,{type:"trace.retiree",genre:"pose",chemin:["bulletinsImprimes",k],val:undefined,motif:String(motif).trim()});
+  return {ok:!!op,op:op};
+}
+function saisiesRouvertes(M){ const R=M.reouvertures||{}; return Object.keys(R).map(k=>{ const x=k.split("|"); return {k:k,cid:x[0],t:+x[1],classe:(M.classes[x[0]]||{}).code||"—",r:R[k]}; }); }
+function refermerTrimestre(M,J,ctx,cid,t){
+  if((ctx.profil||"chef")!=="chef") return refus("Seul le chef d'établissement referme une saisie.");
+  if(!(M.reouvertures||{})[cid+"|"+t]) return refus("Cette saisie n'est pas rouverte.");
+  const op=enregistrer(M,J,ctx,{type:"trimestre.refermeture",genre:"pose",chemin:["reouvertures",cid+"|"+t],val:undefined}); return {ok:!!op,op:op};
+}
+/* 507 — calendrier officiel (le même que la 1.13.6) */
+const CALENDRIER_OFFICIEL_E5={annee:"2026-2027",periodes:[
+  {lib:"1er trimestre",t:1,deb:"01/10/2026",fin:"18/12/2026"},{lib:"Congés",t:0,deb:"19/12/2026",fin:"03/01/2027"},
+  {lib:"2e trimestre",t:2,deb:"04/01/2027",fin:"20/03/2027"},{lib:"Congés",t:0,deb:"21/03/2027",fin:"30/03/2027"},
+  {lib:"3e trimestre",t:3,deb:"31/03/2027",fin:"31/05/2027"},{lib:"Examens",t:0,deb:"01/06/2027",fin:"15/07/2027"}]};
+function cleCal(L){ return (L||[]).map(p=>[p.lib,Number(p.t)||0,p.deb,p.fin].join("|")).join("~"); }
+function calendrierOfficielDispo(M){ return normAnnee((M.annee||{}).lib)===normAnnee(CALENDRIER_OFFICIEL_E5.annee); }
+function ecartCalendrierOfficiel(M){ return calendrierOfficielDispo(M)&&cleCal((M.calendrier||{}).periodes)!==cleCal(CALENDRIER_OFFICIEL_E5.periodes); }
+function revenirCalendrierOfficiel(M,J,ctx){
+  const d=peut(ctx,"calendrier.regler"); if(!d.ok) return refus(d.raison);
+  if(!calendrierOfficielDispo(M)) return refus("Le calendrier officiel connu est celui de "+CALENDRIER_OFFICIEL_E5.annee+".");
+  if(!ecartCalendrierOfficiel(M)) return refus("Le calendrier est déjà le calendrier officiel.");
+  const op=enregistrer(M,J,ctx,{type:"calendrier",genre:"pose",chemin:["calendrier","periodes"],val:copie(CALENDRIER_OFFICIEL_E5.periodes)}); return {ok:!!op,op:op};
+}
+/* 508 — anciens élèves des années archivées dans cet appareil */
+async function indexArchives(C,M){
+  const out=[];
+  for(const a of archivesListe(M)){ if(a.horsAppareil) continue; let x=null; try{ x=await lireGros(C,"arch:"+a.annee); }catch(e){} if(!x||!x.M) continue;
+    const Ma=x.M; Object.keys(Ma.inscriptions||{}).forEach(function(k){ const i=Ma.inscriptions[k], e=(Ma.eleves||{})[i.eleveId]; if(!e) return;
+      out.push({annee:a.annee,insId:i.id,eleveId:i.eleveId,nom:e.nom||"",matricule:e.matricule||"",classe:((Ma.classes||{})[i.classeId]||{}).code||"",depart:!!i.depart}); }); }
+  return out;
+}
+function chercherIndexArchives(idx,q){
+  const k=normNomEl(q); if(k.length<2) return [];
+  const m=String(q).trim().toUpperCase();
+  return (idx||[]).filter(x=>normNomEl(x.nom).indexOf(k)>=0||(x.matricule&&String(x.matricule).toUpperCase().indexOf(m)>=0)).slice(0,60);
 }
 /* ======================================================================
    Burkindi 2.0 — 85_qr_scelle.js : QR chiffré des cartes et des bulletins,
@@ -18363,6 +19072,16 @@ Object.assign(B2,{ statsPaquetEns:statsPaquetEns, classeStatsPP:classeStatsPP, c
 Object.assign(B2,{ lectureNote:lectureNote, casesVides:casesVides, poserNonEffectue:poserNonEffectue, neCoche:neCoche, colNE:colNE, brutNote:brutNote,
   justifieTout:justifieTout, condActive:condActive, plafondRetrait:plafondRetrait, noteCond:noteCond, poserNoteConduite:poserNoteConduite,
   reglerConduite:reglerConduite, regCond:regCond, LIB_COND:LIB_COND, ficheVerif:ficheVerif, libDispEPS:libDispEPS, poserDispenseEPS:poserDispenseEPS, notesEPSDispense:notesEPSDispense, AUTRE_SPEC:AUTRE_SPEC, AUTRE_NIV:AUTRE_NIV, estSpecCatalogue:estSpecCatalogue, CATALOGUE_E4:CATALOGUE_E4 });
+/* 2.0.0 essai 5 : exports des points 482-492 et 503-510 */
+GESTES["notes.controler"]=[["censeur","secretariat"],"notes","",false];   /* 487 : chef, censeur, secrétariat (comme la 1.13.6) */
+GESTES["donnees.controler"]=[["censeur","secretariat"],"","",true];      /* 488 : idem, au poste principal */
+Object.assign(B2,{champDeTitreEl,CHAMPS_EL,proposerColonnesEl,colonnesDevinees,lireElevesXL,lireListeCollee,grilleCollee,sexeEl,redoubleEl,statutEl,classeDeTexte,
+  analyserEleves,appliquerImportEleves,lotsImportM,lotsObjet,blocageRetrait,retirerEleves,annulerImport,deplacerEleves,compterRaz,remettreAZero,toutRecommencer,insActivesM,canevasInscriptionXL,FORMAT_INSC,lireCSVEl,
+  serviceRegle,changerModeLot,etatEnvoi,entetesService,corpsService,demandeService,repliService,FENETRE_SMS_MS,PAR_FENETRE_SMS,modesDispo,creerLot,reglerMsg,telInt,
+  controlesNotes,resumeControleNotes,marquerControle,LIB_TYPE_CTRL,controlesDonnees,reparerControle,placerEleves,
+  etapesMiseEnRoute,miseEnRouteVisible,masquerMiseEnRoute,rapprocherPhotos,importerPhotos1x,normNomEl,
+  libMarqueBul,marquesBulletins,retirerMarqueBulletin,saisiesRouvertes,refermerTrimestre,CALENDRIER_OFFICIEL_E5,calendrierOfficielDispo,ecartCalendrierOfficiel,revenirCalendrierOfficiel,indexArchives,chercherIndexArchives,pageCourrierP,sigChefCourrierM,
+  nonEffPourEns,ensNeCoche,ensPoserNE,neDeEnvoi,ensNbEnAttente,integrerNotesEns,regleCaseVideAvantE4});
 G.B2=B2;
 })(typeof window!=="undefined"?window:globalThis);
 </script>
@@ -18379,7 +19098,7 @@ G.B2=B2;
 const B=window.B2, $=id=>document.getElementById(id), esc=B.esc, n2=B.n2;
 /* référentiel des disciplines : les rubriques gardent le CODE ; nd(code) = le nom à l'écran, nds(liste) = noms séparés par des virgules */
 const nd=(x,u)=>x?B.nomDisc(S2.M,x,null,u):"", nds=(L,u,sep)=>(L||[]).map(x=>nd(x,u||"personne")).join(sep||", ");
-const VERSION="2.0.0 essai 4";   /* 2.0.0 essai N (décision du 14/12/2026) : changer ici seulement ; le mot « essai » est retiré à la validation */
+const VERSION="2.0.0 essai 5";   /* 2.0.0 essai N (décision du 14/12/2026) : changer ici seulement ; le mot « essai » est retiré à la validation */
 const mag=B.magasinAppareil("burkindi2");
 let S2=null;          /* session : {M,J,C,moi} */
 let sauv1x=null;      /* sauvegarde 1.x lue, en attente du code */
@@ -19840,7 +20559,7 @@ ACT.regNouveauModele=()=>{
 };
 
 /* ===== 6. Élèves à suivre — lot A (points 199-208, aperçu 34) : repérage par règles, niveaux, tableau de bord ====== */
-const LIB_SIG={abs:"Absences",prol:"Sans nouvelle",moy:"Résultats",chute:"En baisse",disc:"Baisse en discipline",sous10:"Sous 10",ret:"Retards",nf:"Devoirs non faits",sanc:"Sanction",red:"Redoublant",pay:"Paiement"};
+const LIB_SIG={abs:"Absences",prol:"Sans nouvelle",moy:"Résultats",chute:"En baisse",disc:"Baisse en discipline",sous10:"Sous 10",ret:"Retards",nf:"Devoirs manqués",sanc:"Sanction",red:"Redoublant",pay:"Paiement"};
 let svF={nv:"",cl:"",r:"",ia:""};
 function voitPay(){ return S2.moi.profil==="chef"; }
 function cleUrgVus(){ return "b2-suivi-urg-vus|"+((S2.M.etab||{}).code||(S2.M.etab||{}).nom||""); }
@@ -19857,7 +20576,7 @@ function vueSuivi2(){
   if(!svVsFait){ svVsFait=true; if(S2.moi.profil==="viescolaire") svF.r="_vs"; }
   const M=S2.M, L=B.elevesASuivre(M,aujTxt(),voitPay()), A=L.filter(x=>!x.vu&&!x.clos), V=L.filter(x=>x.vu||x.clos), T=B.tableauSuivi(M,A), F=suiviFiltre(A), RV=B.suivisARevoir(M,aujTxt());
   let h='<h1>Élèves à suivre</h1><p class="sous">Repérage par règles · mis à jour à l\'ouverture de l\'écran</p>'
-   +intro('Burkindi repère les élèves qui risquent de décrocher : absences, retards, résultats et leur baisse, devoirs non faits, sanctions'+(voitPay()?', retard de paiement (ligne à part)':'')+'. Un signalement est une aide pour en parler avec l\'élève, sa famille ou son professeur principal, jamais une décision. Seuls les absences, retards et sanctions saisis dans Burkindi sont comptés.');
+   +intro('Burkindi repère les élèves qui risquent de décrocher : absences, retards, résultats et leur baisse, devoirs manqués (Abs), sanctions'+(voitPay()?', retard de paiement (ligne à part)':'')+'. Un signalement est une aide pour en parler avec l\'élève, sa famille ou son professeur principal, jamais une décision. Seuls les absences, retards et sanctions saisis dans Burkindi sont comptés.');
   if(RV.length) h+='<div class="sv-bx sv-revoir"><h3>'+RV.length+' suivi(s) à revoir</h3><p class="aide">Les notes d\'un trimestre plus récent sont complètes : Burkindi propose une évolution, vous confirmez.</p>'+RV.map(revoirHTML).join("")+'</div>';   /* point 215 */
   h+='<div class="sv-cpt"><div><b>'+T.total+'</b><span>élève(s) signalé(s)</span></div>'+[1,2,3].map(n=>'<div class="nv'+n+'"><b>'+T.niveaux[n]+'</b><span>'+B.NIVEAUX_SUIVI[n].pts+' '+B.NIVEAUX_SUIVI[n].lib.toLowerCase()+'</span></div>').join("")+'</div>';
   if(T.total){ const mx=Math.max(1,...T.classes.map(x=>x.n)), mr=Math.max(1,...T.raisons.map(x=>x.n));
@@ -19922,7 +20641,7 @@ ACT.seuilsSuivi=()=>{ const R=B.reglagesSuivi(S2.M), mm=R.moyMin!==null&&R.moyMi
    +'<label>Disciplines sous 10 : à partir de '+num("sv_s10",R.sous10)+'</label>'
    +'<label>Retards non justifiés : à partir de '+num("sv_r",R.retards)+' en 30 jours</label>'
    +'<label>Absence sans nouvelle : '+num("sv_sn",R.sansNouvelle)+' jours de classe de suite</label>'
-   +'<label>Devoirs non faits (NF) : à partir de '+num("sv_nf",R.nf)+' au trimestre</label>'
+   +'<label>Devoirs manqués (Abs) : à partir de '+num("sv_nf",R.nf)+' au trimestre</label>'
    +'<p class="aide">Sanctions : avertissement (travail ou conduite) = 1 point ; blâme ou exclusion = 3 points. Les poids et les niveaux ne se règlent pas.</p></div><div id="sv_msg" class="msgnote err"></div>',
    [{t:"Enregistrer",f:()=>{ const r=B.reglerSuivi(S2.M,S2.J,ctx(),{absH:$("sv_h").value,jours:$("sv_j").value,chute:$("sv_c").value,moyMin:$("sv_m").value,impaye:$("sv_p").checked,
       chuteDisc:$("sv_cd").value,sous10:$("sv_s10").value,retards:$("sv_r").value,sansNouvelle:$("sv_sn").value,nf:$("sv_nf").value}); if(!r.ok){ $("sv_msg").textContent=r.refus; return; } fermerFenetre(); apresGeste(); rendre(); }},
@@ -23520,6 +24239,7 @@ function ensNotes2(E){
   if(mode==="liste"){
     h+='<div class="e2-prl"><span id="e2Prog">'+x.notes+' élève(s) noté(s) sur '+els.length+'</span><div class="e2-pr"><i id="e2ProgB" style="width:'+Math.round(100*x.notes/els.length)+'%"></i></div></div><div id="en_msg" class="prudence" style="display:none" role="alert"></div>'
       +'<div class="defile"><table class="e2-tab"><tr><th>N°</th><th>Élève</th><th>Dev. 1</th><th>Dev. 2</th><th>Compo.</th><th>Moy.</th></tr>'
+      +'<tr class="e2-ne"><td></td><td class="nm-ne"><small>Non effectué</small></td>'+["d1","d2","compo"].map(ch=>'<td><label title="L\'évaluation n\'a pas eu lieu : elle ne compte pour personne"><input type="checkbox" data-ea="neE5" data-ch="'+ch+'"'+(B.ensNeCoche(E,cl.id,t,ensS.lib,ch)?' checked':'')+'> NE</label></td>').join("")+'<td></td></tr>'
       +els.map((e,i)=>{ const c=ch=>{ const b=bl(e,ch); return '<td><input inputmode="decimal" aria-label="'+esc(e.nom)+' '+ch+'" data-ea="noteL" data-el="'+esc(e.id)+'" data-ch="'+ch+'" value="'+esc(v(e,ch))+'"'+(b?' disabled title="'+esc(b)+'"':'')+'></td>'; };
         const m=B.moyMatiere({d1:v(e,"d1"),d2:v(e,"d2"),md:"",compo:v(e,"compo")},E.paquet); return '<tr><td>'+(i+1)+'</td><td class="nm">'+esc(e.nom)+'</td>'+c("d1")+c("d2")+c("compo")+'<td class="my" id="my_'+esc(e.id)+'">'+(m===null?'—':esc(B.n2(m)))+'</td></tr>'; }).join("")+'</table></div>';
     return ensCadre2(E,h,env);
@@ -23529,10 +24249,11 @@ function ensNotes2(E){
   const m=B.moyMatiere({d1:v(e,"d1"),d2:v(e,"d2"),md:"",compo:v(e,"compo")},E.paquet);
   h+='<div class="e2-prl"><span>Élève '+(ensS.k+1)+' sur '+els.length+'</span><div class="e2-pr"><i style="width:'+Math.round(100*(ensS.k+1)/els.length)+'%"></i></div></div>'
     +'<div class="m2-carte"><div class="m2-id"><div class="ph">'+esc(B.initiales(e.nom))+'</div><div><b>'+esc(e.nom)+'</b><small>Matricule '+esc(e.mat||"—")+'</small></div></div><div class="m2-g">'+champ("d1","Devoir 1")+champ("d2","Devoir 2")+'</div>'
-      +'<div class="m2-mk" role="group" aria-label="Absent ou devoir non fait">'+[["d1","Devoir 1"],["d2","Devoir 2"]].filter(x=>!bl(e,x[0])).map(x=>'<span>'+x[1]+' :</span>'+["Abs","NF"].map(mk=>'<button type="button" class="btn mini sec" data-ea="note" data-ch="'+x[0]+'" value="'+mk+'">'+mk+'</button>').join("")).join("")+'</div>'+champ("compo","Composition")
+      +'<div class="m2-mk" role="group" aria-label="Absent">'+[["d1","Devoir 1"],["d2","Devoir 2"],["compo","Composition"]].filter(x=>!bl(e,x[0])&&!B.ensNeCoche(E,cl.id,t,ensS.lib,x[0])).map(x=>'<span>'+x[1]+' :</span>'+["Abs","Abs-J"].map(mk=>'<button type="button" class="btn mini sec" data-ea="note" data-ch="'+x[0]+'" value="'+mk+'">'+mk+'</button>').join("")).join("")+'</div>'+champ("compo","Composition")
     +'<div class="m2-moy"><span>Moyenne</span><b>'+(m===null?'—':esc(B.n2(m)))+'</b></div><div id="en_msg" class="prudence" style="display:none" role="alert"></div>'
     +'<div class="m2-nav"><button class="btn sec" data-ea="prec"'+(ensS.k?'':' disabled')+'>‹ Précédent</button><button class="btn plein" data-ea="suiv"'+(ensS.k<els.length-1?'':' disabled')+'>Suivant ›</button></div></div>'
-    +'<p class="m2-aide">Les notes sont gardées dans le téléphone jusqu\'à l\'envoi.</p>';
+    +'<div class="m2-ne"><span>Non effectué pour toute la classe :</span>'+[["d1","Devoir 1"],["d2","Devoir 2"],["compo","Composition"]].map(x=>'<label><input type="checkbox" data-ea="neE5" data-ch="'+x[0]+'"'+(B.ensNeCoche(E,cl.id,t,ensS.lib,x[0])?' checked':'')+'> '+x[1]+'</label>').join("")+'</div>'
+    +'<p class="m2-aide">Abs : absent (compte 0). Abs-J : absent justifié (ne compte pas). « Non effectué » : l\'évaluation n\'a pas eu lieu. Une case vide compte 0. Les notes sont gardées dans le téléphone jusqu\'à l\'envoi.</p>';
   ensCadre2(E,h,env);
 }
 /* ---- Français du premier cycle : Langue sur 40, Expression sur 20 (points 137-138) ---- */
@@ -23702,6 +24423,11 @@ ENS_A.svAnnul=()=>{ ensS.svForm=null; ensRendre(); };
 ENS_A.svEnreg=async b=>{ const r=B.ensAjouterAction(ensS.D,ensS.i,b.dataset.el,{type:$("esv_t").value,echeance:$("esv_e").value.trim(),note:$("esv_n").value},new Date());
   if(!r.ok){ const m=$("esv_msg"); m.style.display=""; m.textContent=r.refus; return; } ensS.svForm=null; await ensEnregistrer(); ensRendre(); };
 
+/* 2.0.0 essai 5 (R117 c) : « Non effectué » coché sur le téléphone, envoyé avec les notes */
+ENS_A.neE5=async b=>{ const E=ensE(), cl=E.paquet.classes.find(c=>c.id===ensS.cl), t=ensTS(E,cl,ensS.lib), ch=b.dataset.ch;
+  if(b.checked){ const els=ensElevesDe(cl,ensS.lib,t), n=els.filter(e=>String(B.ensValeur(E,e.id+"|"+t+"|"+ensS.lib,ch)||"").trim()!=="").length;
+    if(n&&!await confirmer("Non effectué",n+" élève(s) ont déjà quelque chose dans cette colonne. « Non effectué » : la colonne ne comptera pour personne (les notes restent enregistrées et reviennent si vous décochez).","Cocher")){ b.checked=false; return; } }
+  const r=B.ensPoserNE(ensS.D,ensS.i,cl.id,t,ensS.lib,ch,b.checked); if(!r.ok){ b.checked=!b.checked; ensMsg(r.refus); return; } await ensEnregistrer(); ensRendre(); };
 /* ===== aperçu 53 (chantier E7 bis, points 424-434) : « Statistiques » sur le téléphone des enseignants =====
    Les chiffres viennent du fichier du poste principal (paquet.stats, calculés avec la synthèse) ; rien n'est recalculé ici.
    Graphiques dessinés en SVG par la page elle-même (sans internet ni bibliothèque), couleurs du thème clair/sombre. */
@@ -26572,6 +27298,679 @@ async function protectionE4(){
     +'<p class="aide">La protection empêche le navigateur d\'effacer les données de Burkindi quand l\'appareil manque de place. Elle ne remplace pas la sauvegarde : elle ne protège ni d\'une panne, ni d\'un vol, ni d\'une désinstallation.</p>';
   const b=document.getElementById("protE4b"); if(b) b.onclick=async()=>{ let r=false; try{ r=await navigator.storage.persist(); }catch(e){} if(!r) alert("Le navigateur n'a pas accordé la protection. Installez Burkindi (icône « Installer » de Chrome), ouvrez-le depuis son icône, puis réessayez."); protectionE4(); };
 }
+/* ======================================================================
+   2.0.0 essai 5 — lot 1 : points 482 à 485 (comme la 1.13.6, apparence 2.0).
+   482 Élèves › Listes : « Importer un fichier Excel » et « Fiche d'inscription ».
+   483 Élèves › classe choisie : « Ajouter plusieurs élèves » (liste collée).
+   484 Élèves › Listes : Excel (déjà là) ; le fichier se réimporte.
+   485 Administration › « Retirer et remettre à zéro » (chef, poste principal) :
+       copie de sécurité proposée avant chaque geste, double confirmation.
+   ====================================================================== */
+let impEl5=null;
+/* fenêtre large pour les tableaux d'import (classe .large déjà dans la feuille de style) ; toute autre fenêtre reprend la largeur normale */
+const ouvrirFenetre_e5=ouvrirFenetre;
+ouvrirFenetre=function(){ const f=$("fenetre"); if(f) f.classList.remove("large"); return ouvrirFenetre_e5.apply(this,arguments); };
+function fenLarge(){ const f=$("fenetre"); if(f) f.classList.add("large"); }   /* {L:lecture, dest, R:analyse, etape} */
+/* --- 482 / 483 : lecture puis aperçu ----------------------------------------------- */
+function ouvrirImportEl(depuisClasse){
+  if(!peutG("eleve.inscrire")){ ouvrirFenetre("Importer des élèves",'<p>Votre profil n\'inscrit pas d\'élèves.</p>'); return; }
+  const cls=B.classesOrd(S2.M);
+  ouvrirFenetre("Importer des élèves depuis Excel",
+    '<p class="aide" style="margin-top:0">Choisissez un fichier Excel (.xlsx) ou .csv : par exemple la liste de l\'année passée, une liste de la DPEPPNF, ou la <b>fiche d\'inscription</b> préparée par Burkindi. '
+    +'Rien n\'est enregistré avant l\'aperçu. Un ancien fichier .xls doit d\'abord être enregistré en .xlsx dans Excel ou WPS Office.</p>'
+    +'<div class="champ"><label for="ie_cl">Classe des élèves</label><select id="ie_cl"><option value="col">La classe est dans le fichier (colonne « Classe » ou une feuille par classe)</option>'
+    +cls.map(c=>'<option value="'+esc(c.id)+'"'+(depuisClasse===c.id?' selected':'')+'>'+esc(c.code)+'</option>').join("")+'</select></div>'
+    +'<div class="champ"><label for="ie_fic">Fichier (.xlsx, .csv)</label><input type="file" id="ie_fic" accept=".xlsx,.csv,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></div><div id="ie_msg"></div>',
+    [{t:"Lire le fichier",f:lireImportEl},{t:"Annuler",sec:true,f:fermerFenetre}]);
+}
+async function lireImportEl(){
+  const f=$("ie_fic")&&$("ie_fic").files[0], m=t=>{ $("ie_msg").innerHTML='<div class="prudence">'+esc(t)+'</div>'; };
+  if(!f){ m("Choisissez d'abord le fichier."); return; }
+  let r; try{ r=await B.lireElevesXL(S2.M,ctx(),await lireOctetsF(f),f.name); }catch(e){ m("Ce fichier n'a pas pu être lu."); return; }
+  if(!r.ok){ m(r.refus); return; }
+  impEl5={L:r,dest:r.canevas?"col":$("ie_cl").value,choix:{}};
+  if(r.canevas) return apercuImportEl();
+  etapeColonnesEl();
+}
+function ouvrirCollerEl(cid){
+  if(!peutG("eleve.inscrire")) return;
+  const c=S2.M.classes[cid];
+  ouvrirFenetre("Ajouter plusieurs élèves"+(c?" — "+c.code:""),
+    '<p class="aide" style="margin-top:0">Collez la liste depuis Excel, Word ou un texte : <b>un élève par ligne</b>. Colonnes possibles, dans cet ordre : nom et prénoms, sexe (M ou F), date de naissance, lieu de naissance, classe(s) redoublée(s). '
+    +'Les colonnes peuvent être séparées par une tabulation (copie d\'Excel) ou par « ; ». Seul le nom est obligatoire. Vous verrez un aperçu avant d\'enregistrer.</p>'
+    +'<div class="champ"><label for="ie_txt">Liste</label><textarea id="ie_txt" rows="10" placeholder="KABORE Awa&#9;F&#9;12/03/2014&#9;Koudougou"></textarea></div><div id="ie_msg"></div>',
+    [{t:"Voir l'aperçu",f:()=>{ const r=B.lireListeCollee(S2.M,ctx(),$("ie_txt").value); if(!r.ok){ $("ie_msg").innerHTML='<div class="prudence">'+esc(r.refus)+'</div>'; return; }
+      impEl5={L:r,dest:cid,choix:{},colle:$("ie_txt").value}; apercuImportEl(); }},{t:"Annuler",sec:true,f:fermerFenetre}]);
+}
+function lignesImpEl5(){ return Array.from(impEl5.L.feuilles[impEl5.L.feuille]||[],l=>l||[]); }
+function etapeColonnesEl(msg){
+  const g=lignesImpEl5(), e=impEl5.L.entete, nCol=Math.max(0,...g.slice(0,Math.max(e+4,6)).map(l=>l.length)), map=impEl5.L.map||{};
+  const inv={}; Object.keys(map).forEach(k=>{ if(map[k]!==undefined&&map[k]!==null) inv[map[k]]=k; });
+  const ex=c=>g.slice(e+1).filter(l=>l.some(v=>v!==null&&v!==undefined&&String(v).trim()!=="")).slice(0,3).map(l=>{ const v=l[c]; return v===null||v===undefined||v===""?"—":String(v); }).join(" · ");
+  let h='<p class="aide" style="margin-top:0">Dites à quoi correspond chaque colonne. Les colonnes reconnues sont en vert. Rien n\'est enregistré avant l\'aperçu.</p>'
+    +'<div class="duo"><div class="champ"><label for="ie_f">Feuille</label><select id="ie_f">'+impEl5.L.noms.map(n=>'<option'+(n===impEl5.L.feuille?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></div>'
+    +'<div class="champ"><label for="ie_e">Ligne des titres</label><select id="ie_e"><option value="-1"'+(e<0?' selected':'')+'>Pas de titres</option>'
+    +g.slice(0,25).map((l,i)=>'<option value="'+i+'"'+(i===e?' selected':'')+'>'+(i+1)+' — '+esc(l.filter(v=>v!==null&&v!==undefined&&v!=="").slice(0,4).join(" · ").slice(0,50))+'</option>').join("")+'</select></div></div>'
+    +(impEl5.L.parFeuille&&impEl5.dest==="col"?'<div class="info">Ce fichier a une feuille par classe (comme l\'export de Burkindi) : les '+impEl5.L.noms.length+' feuilles seront lues, chacune dans sa classe.</div>':'')
+    +'<div class="defile"><table class="tsaisie ip-map"><tr><th>Colonne du fichier</th><th>Exemples</th><th>Dans Burkindi</th></tr>';
+  for(let c=0;c<nCol;c++){ const tit=e>=0?String((g[e]||[])[c]===undefined||(g[e]||[])[c]===null?"":(g[e]||[])[c]):"", k=inv[c]||"";
+    h+='<tr><td class="nomcol"><b>'+colLP(c)+(tit?' · '+esc(tit):'')+'</b></td><td class="ex">'+esc(ex(c))+'</td><td><select class="ie-col'+(k?' auto':'')+'" data-c="'+c+'"><option value="">Ne pas reprendre</option>'
+      +B.CHAMPS_EL.map(x=>'<option value="'+x[0]+'"'+(x[0]===k?' selected':'')+'>'+esc(x[1])+'</option>').join("")+'</select></td></tr>'; }
+  h+='</table></div><p class="aide">« Nom et prénoms » est obligatoire (ou « Nom » + « Prénoms »). Une colonne ne peut servir qu\'une fois.</p>'+(msg?'<div class="prudence">'+esc(msg)+'</div>':'');
+  ouvrirFenetre("Importer des élèves — "+impEl5.L.fichier,h,[{t:"Voir l'aperçu",f:lireColonnesEl},{t:"Retour",sec:true,f:()=>ouvrirImportEl(impEl5.dest)}]); fenLarge();
+  $("ie_f").onchange=function(){ impEl5.L.feuille=this.value; const p=B.proposerColonnesEl(lignesImpEl5()); impEl5.L.entete=p.entete; impEl5.L.map=p.map; etapeColonnesEl(); };
+  $("ie_e").onchange=function(){ impEl5.L.entete=Number(this.value); const p=impEl5.L.entete>=0?B.proposerColonnesEl(lignesImpEl5().slice(impEl5.L.entete)):{entete:-1,map:B.colonnesDevinees(lignesImpEl5())};
+    impEl5.L.map=impEl5.L.entete>=0?(p.entete===0?p.map:{}):Object.fromEntries(Object.entries(p.map).map(([k,v])=>[k==="nom"?"nomComplet":k,v])); etapeColonnesEl(); };
+  document.querySelectorAll(".ie-col").forEach(s=>{ s.onchange=function(){ this.classList.remove("auto"); }; });
+}
+function lireColonnesEl(){
+  const map={}; let dbl="";
+  document.querySelectorAll(".ie-col").forEach(s=>{ const k=s.value; if(!k) return; if(map[k]!==undefined) dbl=k; map[k]=Number(s.dataset.c); });
+  if(dbl) return etapeColonnesEl("« "+(B.CHAMPS_EL.find(x=>x[0]===dbl)||[0,dbl])[1]+" » est choisi pour deux colonnes.");
+  impEl5.L.map=map; apercuImportEl();
+}
+const LIB_CHOIX_E={ajouter:"Ajouter",maj:"Mettre à jour",ignorer:"Ignorer"};
+function apercuImportEl(){
+  const R=B.analyserEleves(S2.M,ctx(),impEl5.L,impEl5.dest,impEl5.choix);
+  if(!R.ok){ if(impEl5.L.canevas||impEl5.colle!==undefined){ ouvrirFenetre("Importer des élèves",'<div class="prudence">'+esc(R.refus)+'</div>'); return; } return etapeColonnesEl(R.refus); }
+  impEl5.R=R; const M=S2.M, cd=c=>(M.classes[c]||{}).code||"—";
+  const n=R.compte.ajouter+R.compte.maj;
+  let h='<p style="margin-top:0"><b>'+esc(impEl5.L.fichier)+'</b> : '+(R.lignes.length+R.ignorees.length)+' ligne(s) lue(s)'+(R.canevas?' (fiche d\'inscription)':'')+'.</p>'
+    +'<div class="ie-resume"><span class="tag v">'+R.compte.ajouter+' à ajouter</span>'+(R.compte.maj?'<span class="tag a">'+R.compte.maj+' à mettre à jour</span>':'')+'<span class="tag">'+R.compte.ignorer+' ignoré(s)</span>'
+    +(R.compte.deja?'<span class="tag">'+R.compte.deja+' déjà présent(s)</span>':'')+(R.compte.prob?'<span class="tag r">'+R.compte.prob+' à corriger</span>':'')+'</div>'
+    +((R.ecarts||[]).length?'<div class="prudence">'+R.ecarts.map(esc).join("<br>")+'</div>':'')
+    +'<div class="defile ie-dfl"><table class="tsaisie ie-t"><tr><th>Ligne</th><th>Nom et prénoms</th><th>S.</th><th>Né(e) le</th><th>Classe</th><th>Remarque</th><th>Que faire ?</th></tr>'
+    +R.lignes.map(function(l){ const o=l.o, rq=[].concat(l.prob.map(x=>'<b class="ie-r">'+esc(x)+'</b>'),l.deja?['déjà inscrit(e) : '+esc(l.dejaTxt)]:[],l.double?['en double dans le fichier']:[],(l.diff||[]).map(esc),l.alertes.map(esc));
+      const opts=["ajouter","maj","ignorer"].filter(k=>k==="ignorer"||(k==="maj"?!!l.deja:!l.prob.length));
+      return '<tr class="'+(l.choix==="ignorer"?'ie-ign':'')+'"><td>'+(R.canevas||impEl5.L.noms.length>1?esc(l.feuille)+' · ':'')+l.ligne+'</td><td>'+esc(o.nom)+'</td><td>'+esc(o.sexe||"?")+'</td><td>'+esc(o.naiss||"")+'</td><td>'+esc(cd(l.c))+'</td>'
+        +'<td class="ie-rq">'+(rq.join(" · ")||"—")+'</td><td><select class="ie-ch" data-id="'+esc(l.id)+'">'+opts.map(k=>'<option value="'+k+'"'+(k===l.choix?' selected':'')+'>'+LIB_CHOIX_E[k]+'</option>').join("")+'</select></td></tr>'; }).join("")
+    +'</table></div>'
+    +(R.ignorees.length?'<p class="aide">'+R.ignorees.length+' ligne(s) sans élève ignorée(s) (titres, totaux, lignes sans nom).</p>':'')
+    +'<p class="aide">« Mettre à jour » complète la fiche de l\'élève déjà inscrit : une case vide du fichier n\'efface rien, la classe ne change pas. Chaque import est noté : le chef peut l\'annuler dans Administration › Retirer et remettre à zéro.</p>'
+    +(n?'<label class="coche"><input type="checkbox" id="ie_copie" checked> Garder d\'abord une copie de l\'état actuel (fichier de sauvegarde)</label>':'');
+  const bt=[]; if(n) bt.push({t:"Enregistrer ("+R.compte.ajouter+" ajout(s)"+(R.compte.maj?", "+R.compte.maj+" mise(s) à jour":"")+")",f:enregistrerImportEl});
+  if(!R.canevas&&impEl5.colle===undefined) bt.push({t:"Retour aux colonnes",sec:true,f:()=>etapeColonnesEl()});
+  bt.push({t:n?"Annuler":"Fermer",sec:true,f:()=>{ impEl5=null; fermerFenetre(); }});
+  ouvrirFenetre("Importer des élèves — aperçu",h,bt); fenLarge();
+  document.querySelectorAll(".ie-ch").forEach(s=>{ s.onchange=function(){ impEl5.choix[this.dataset.id]=this.value; apercuImportEl(); }; });
+}
+async function enregistrerImportEl(){
+  const R=impEl5.R;
+  if($("ie_copie")&&$("ie_copie").checked){ const c=await B.fichierSauvegarde(S2.C,S2.M,S2.J,ctx());
+    if(!c.ok){ refusMsg(c); return; } telechargerTexte(c.texte,c.nom.replace(/^Burkindi_Sauvegarde_/,"Burkindi_Copie_avant_import_eleves_")); }
+  const r=B.appliquerImportEleves(S2.M,S2.J,ctx(),R,impEl5.colle!==undefined?"Liste collée":(R.canevas?"Fiche d'inscription":"Fichier d'élèves"),impEl5.colle!==undefined?"":impEl5.L.fichier);
+  if(!r.ok){ refusMsg(r); return; }
+  impEl5=null; fermerFenetre(); apresGeste(); rendre();
+  ouvrirFenetre("Élèves importés",'<p id="ie_fait">'+esc(r.message)+'</p>');
+}
+function preparerFicheInscription(cid){
+  const r=B.canevasInscriptionXL(S2.M,ctx(),cid); if(!r.ok){ refusMsg(r); return; }
+  telecharger(r.octets,B.MIME_XLSX,r.nom);
+}
+/* écran Listes : bloc « Importer » sous l'export */
+const vueListesEleves_e5=vueListesEleves;
+vueListesEleves=function(){
+  let h=vueListesEleves_e5.apply(this,arguments);
+  if(peutListesEl()&&peutG("eleve.inscrire")&&!enArchive()) h+='<h2 id="le_imp">Importer des élèves</h2><p class="aide">Une liste Excel ou .csv quelconque, ou la fiche d\'inscription remplie. L\'Excel ci-dessus se réimporte aussi tel quel.</p>'
+    +'<div class="barre-actions"><button type="button" class="btn" data-a="e5Imp">Importer un fichier Excel</button>'
+    +'<button type="button" class="btn sec" data-a="e5Fiche">Préparer la fiche d\'inscription'+(lEl.cl?' ('+esc((S2.M.classes[lEl.cl]||{}).code||"")+')':' (toutes les classes)')+'</button></div>'
+    +'<p class="aide">Fiche d\'inscription : un onglet par classe, que n\'importe quel agent remplit dans Excel ; les élèves déjà enregistrés y sont (à corriger), les lignes vides servent aux nouveaux.</p>';
+  return h;
+};
+ACT.e5Imp=()=>ouvrirImportEl(lEl.cl||"col");
+ACT.e5Fiche=()=>preparerFicheInscription(lEl.cl||"");
+/* écran Élèves : « Ajouter plusieurs élèves » dans la classe choisie */
+const vueEleves_e5=vueEleves;
+vueEleves=function(){
+  let h=vueEleves_e5.apply(this,arguments);
+  if(elC&&peutEl("eleve.inscrire")&&!enArchive()){ const b='<button type="button" class="btn sec" id="el_plusE5">Ajouter plusieurs élèves en '+esc((S2.M.classes[elC]||{}).code||"")+'</button>';
+    const i=h.indexOf('<div id="eltZone">'); if(i>=0) h=h.slice(0,i)+'<div class="barre-actions" style="margin:6px 0">'+b+'</div>'+h.slice(i); }
+  return h;
+};
+const brancherEleves_e5=brancherEleves;
+brancherEleves=function(){ brancherEleves_e5.apply(this,arguments); if($("el_plusE5")) $("el_plusE5").onclick=()=>ouvrirCollerEl(elC); };
+
+/* --- 485 : Administration › Retirer et remettre à zéro ------------------------------ */
+VUES_ADM.push("admNett");
+let nett={cl:"",sel:{},raz:{cid:"",t:1,notes:true,lib:"",vie:false}};
+const admEntrees_e5=admEntrees;
+admEntrees=function(){ const l=admEntrees_e5.apply(this,arguments); if(peutG("eleves.nettoyer")&&estPrincipal()&&!enArchive()){ const i=l.findIndex(x=>x[0]==="admSauv"); l.splice(i>=0?i+1:l.length,0,["admNett","Retirer et remettre à zéro"]); } return l; };
+function insClasseNett(cid){ return B.insActivesM(S2.M).filter(i=>i.classeId===cid&&!i.depart).sort((a,b)=>String((S2.M.eleves[a.eleveId]||{}).nom||"").localeCompare(String((S2.M.eleves[b.eleveId]||{}).nom||""),"fr")); }
+function vueAdmNett(){
+  const M=S2.M;
+  let h=menuAdm("admNett")+'<h1>Retirer et remettre à zéro</h1><p class="sous">Pour corriger une liste importée par erreur ou recommencer une saisie. Réservé au chef d\'établissement. '
+    +'Avant chaque opération, Burkindi propose une copie de sécurité et demande une double confirmation.</p>';
+  if(!peutG("eleves.nettoyer")||!estPrincipal()) return h+'<div class="info">Réservé au chef d\'établissement, sur le poste principal (pas dans l\'exemple ni dans les archives).</div>';
+  const L=B.lotsImportM(M);
+  h+='<h2>1. Annuler un import d\'élèves</h2>'+(L.length?'<div class="bud-liste" id="nt_lots">'+L.slice(0,8).map(l=>{ const d=l.quand?new Date(l.quand):null;
+      return '<div class="bud-l"><div><b>'+esc(l.source)+'</b>'+(d&&!isNaN(d)?' du '+esc(d.toLocaleDateString("fr-FR"))+' à '+d.getHours()+' h '+String(d.getMinutes()).padStart(2,"0"):'')
+        +'<span>'+l.reste.length+' élève(s) · '+esc((l.classes||[]).join(", "))+(l.par?' · par '+esc(l.par):'')+(l.fichier?' · '+esc(l.fichier):'')+'</span></div>'
+        +'<button type="button" class="btn sec mini" data-a="ntLot" data-id="'+esc(l.id)+'">Annuler cet import</button></div>'; }).join("")+'</div>'
+    :'<p class="aide">Aucun import enregistré. Pour des élèves saisis autrement, cochez-les ci-dessous.</p>');
+  const cls=B.classesOrd(M);
+  h+='<h2>2. Retirer des élèves</h2><div class="champ"><label for="nt_cl">Classe</label><select id="nt_cl" data-a="ntCl"><option value="">— choisir —</option>'
+    +cls.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===nett.cl?' selected':'')+'>'+esc(c.code)+' ('+insClasseNett(c.id).length+')</option>').join("")+'</select></div>';
+  if(nett.cl&&M.classes[nett.cl]){ const els=insClasseNett(nett.cl), n=els.filter(i=>nett.sel[i.id]).length;
+    h+='<div class="barre-actions" style="margin:6px 0"><button type="button" class="btn sec mini" data-a="ntTous" data-v="1">Tout cocher</button><button type="button" class="btn sec mini" data-a="ntTous" data-v="0">Tout décocher</button></div>'
+      +'<div class="nt-liste">'+els.map(i=>{ const e=M.eleves[i.eleveId]||{}, b=B.blocageRetrait(M,i.id);
+        return '<label class="coche'+(b?' off':'')+'"><input type="checkbox" data-a="ntSel" data-id="'+esc(i.id)+'"'+(nett.sel[i.id]?' checked':'')+(b?' disabled':'')+'> '+esc(e.nom)+(e.matricule?' <span class="aide">'+esc(e.matricule)+'</span>':'')
+          +(b?' <span class="aide">— ne peut pas être retiré ('+b+') : utilisez « Départ » dans sa fiche</span>':'')+'</label>'; }).join("")+'</div>'
+      +'<div class="barre-actions"><button type="button" class="btn danger" data-a="ntRetirer"'+(n?'':' disabled')+'>Retirer les '+n+' élève(s) coché(s)</button>'
+      +(n?'<button type="button" class="btn sec" data-a="ntDepl">Changer de classe</button>':'')+'</div>'; }
+  const q=nett.raz, c=M.classes[q.cid];
+  h+='<h2>3. Remettre des saisies à zéro</h2><div class="duo"><div class="champ"><label for="nt_rc">Classe</label><select id="nt_rc" data-a="ntRaz" data-k="cid"><option value="">— choisir —</option>'
+    +cls.map(k=>'<option value="'+esc(k.id)+'"'+(k.id===q.cid?' selected':'')+'>'+esc(k.code)+'</option>').join("")+'</select></div>'
+    +'<div class="champ"><label for="nt_rt">Trimestre</label><select id="nt_rt" data-a="ntRaz" data-k="t">'+[1,2,3].map(t=>'<option value="'+t+'"'+(t===q.t?' selected':'')+'>'+(t===1?"1er":t+"e")+" trimestre"+'</option>').join("")+'</select></div></div>';
+  if(c){ const n=B.compterRaz(M,q);
+    h+='<label class="coche"><input type="checkbox" data-a="ntRaz" data-k="notes"'+(q.notes?' checked':'')+'> Effacer les notes</label>'
+      +(q.notes?'<div class="champ"><select data-a="ntRaz" data-k="lib"><option value="">Toutes les matières</option>'+B.matieresActives(M,c).map(m=>'<option value="'+esc(m.lib)+'"'+(m.lib===q.lib?' selected':'')+'>'+esc(B.nomDisc?B.nomDisc(M,m.lib,c,"bulletin"):m.lib)+'</option>').join("")+'</select></div>':'')
+      +'<label class="coche"><input type="checkbox" data-a="ntRaz" data-k="vie"'+(q.vie?' checked':'')+'> Effacer la conduite du trimestre et le cahier d\'absences de la classe pour ce trimestre</label>'
+      +'<div class="'+(n.total?'prudence':'info')+'" id="nt_compte">'+(n.total?'Seront effacés : '+[n.notes?n.notes+' note(s) d\'élève':'',n.vie?n.vie+' conduite(s)':'',n.cahier?n.cahier+' absence(s) au cahier':''].filter(Boolean).join(", ")+'.':'Rien à effacer pour ce choix.')+'</div>'
+      +'<div class="barre-actions"><button type="button" class="btn danger" data-a="ntRazOk"'+(n.total?'':' disabled')+'>Remettre à zéro</button></div>'; }
+  const nI=B.insActivesM(M).length;
+  h+='<h2>4. Tout recommencer</h2><p class="sous">Efface tous les élèves, leurs notes, absences, conduites, appréciations, suivis, rachats et conseils de l\'année, ainsi que les reçus et les pièces délivrées qui les concernent. '
+    +'Sont gardés : la fiche de l\'établissement, le personnel, les classes et matières, l\'emploi du temps, les utilisateurs, la licence et les archives.</p>'
+    +'<div class="barre-actions"><button type="button" class="btn danger" data-a="ntTout"'+(nI?'':' disabled')+'>Tout recommencer ('+nI+' élève(s))</button></div>';
+  return h;
+}
+RENDUS_ADM.admNett=cadreAdm(vueAdmNett);
+/* copie de sécurité puis confirmation ; mot à recopier pour les gestes lourds */
+async function securiteNett(titre,texte,mot){
+  if(!await confirmer(titre,texte+" Une copie de sécurité va d'abord être enregistrée : gardez-la jusqu'à ce que vous ayez vérifié le résultat.","Continuer")) return false;
+  const c=await B.fichierSauvegarde(S2.C,S2.M,S2.J,ctx()); if(!c.ok){ refusMsg(c); return false; }
+  telechargerTexte(c.texte,c.nom.replace(/^Burkindi_Sauvegarde_/,"Burkindi_Copie_securite_"));
+  if(mot){ const r=await demanderMotNett(mot,texte); if(!r) return false; }
+  return true;
+}
+function demanderMotNett(mot,texte){ return new Promise(function(ok){
+  ouvrirFenetre("Dernière confirmation",'<p style="margin-top:0">'+esc(texte)+'</p><div class="champ"><label for="nt_mot">Pour confirmer, écrivez <b>'+esc(mot)+'</b> en majuscules</label><input id="nt_mot" autocomplete="off"></div><div id="nt_motm"></div>',
+    [{t:"Confirmer",f:()=>{ if(String($("nt_mot").value).trim()!==mot){ $("nt_motm").innerHTML='<div class="prudence">Mot de confirmation incorrect : rien n\'a été effacé.</div>'; return; } fermerFenetre(); ok(true); }},
+     {t:"Annuler",sec:true,f:()=>{ fermerFenetre(); ok(false); }}]); }); }
+function finNett(r,txt){ if(!r.ok){ refusMsg(r); return; } nett.sel={}; apresGeste(); rendre(); ouvrirFenetre("C'est fait",'<p id="nt_fait">'+esc(txt)+'</p>'); }
+ACT.ntCl=b=>{ nett.cl=b.value; nett.sel={}; rendre(); };
+ACT.ntSel=b=>{ nett.sel[b.dataset.id]=b.checked; rendre(); };
+ACT.ntTous=b=>{ insClasseNett(nett.cl).forEach(i=>{ if(!B.blocageRetrait(S2.M,i.id)) nett.sel[i.id]=b.dataset.v==="1"; }); rendre(); };
+ACT.ntRaz=b=>{ const k=b.dataset.k; nett.raz[k]=b.type==="checkbox"?b.checked:(k==="t"?Number(b.value):b.value); if(k==="cid") nett.raz.lib=""; rendre(); };
+ACT.ntRetirer=async()=>{ const ids=Object.keys(nett.sel).filter(k=>nett.sel[k]&&S2.M.inscriptions[k]);
+  const a=B.retirerEleves(S2.M,S2.J,ctx(),ids); if(!a.avertir){ if(!a.ok) refusMsg(a); return; }
+  if(!await securiteNett("Retirer des élèves",a.avertir,a.n>=5?"RETIRER":"")) return;
+  const r=B.retirerEleves(S2.M,S2.J,ctx({confirme:true}),ids,"Élèves retirés en lot"); finNett(r,(r.retires||0)+" élève(s) retiré(s)."+(r.bloques?" "+r.bloques+" élève(s) gardé(s) : reçus ou pièces délivrées.":"")); };
+ACT.ntLot=async b=>{ const a=B.annulerImport(S2.M,S2.J,ctx(),b.dataset.id); if(!a.avertir){ if(!a.ok) refusMsg(a); return; }
+  if(!await securiteNett("Annuler un import",a.avertir,a.n>=5?"RETIRER":"")) return;
+  const r=B.annulerImport(S2.M,S2.J,ctx({confirme:true}),b.dataset.id); finNett(r,"Import annulé : "+(r.retires||0)+" élève(s) retiré(s)."+(r.bloques?" "+r.bloques+" élève(s) gardé(s) : reçus ou pièces délivrées.":"")); };
+ACT.ntDepl=()=>{ const ids=Object.keys(nett.sel).filter(k=>nett.sel[k]&&S2.M.inscriptions[k]); if(!ids.length) return;
+  ouvrirFenetre("Changer de classe",'<p class="aide" style="margin-top:0">'+ids.length+' élève(s). Leurs notes restent attachées à eux ; elles ne compteront que pour les matières de la nouvelle classe.</p>'
+    +'<div class="champ"><label for="nt_dest">Nouvelle classe</label><select id="nt_dest">'+B.classesOrd(S2.M).filter(c=>c.id!==nett.cl).map(c=>'<option value="'+esc(c.id)+'">'+esc(c.code)+'</option>').join("")+'</select></div>',
+    [{t:"Déplacer",f:()=>{ const r=B.deplacerEleves(S2.M,S2.J,ctx(),ids,$("nt_dest").value); fermerFenetre(); finNett(r,(r.deplaces||0)+" élève(s) déplacé(s)."); }},{t:"Annuler",sec:true,f:fermerFenetre}]); };
+ACT.ntRazOk=async()=>{ const a=B.remettreAZero(S2.M,S2.J,ctx(),nett.raz); if(!a.avertir){ if(!a.ok) refusMsg(a); return; }
+  if(!await securiteNett("Remettre à zéro",a.avertir,"EFFACER")) return;
+  const r=B.remettreAZero(S2.M,S2.J,ctx({confirme:true}),nett.raz); finNett(r,"Remise à zéro faite. "+(r.message||"")); };
+ACT.ntTout=async()=>{ const a=B.toutRecommencer(S2.M,S2.J,ctx()); if(!a.avertir){ if(!a.ok) refusMsg(a); return; }
+  if(!await securiteNett("Tout recommencer",a.avertir,"RECOMMENCER")) return;
+  const r=B.toutRecommencer(S2.M,S2.J,ctx({confirme:true})); finNett(r,"C'est fait : "+(r.retires||0)+" élève(s) et leurs saisies effacés. La copie de sécurité permet de revenir en arrière si besoin."); };
+/* ======================================================================
+   2.0.0 essai 5 — point 486 : envoi des messages par la puce du téléphone
+   (application Android, greffon SmsBurkindi) et par un service d'envoi en
+   masse (prestataire). Textes et règles de la 1.13.6 ; état de chaque
+   message dans le journal d'opérations (B.etatEnvoi).
+   ====================================================================== */
+function pluginSms(){
+  if(!window.BURKINDI_ANDROID) return null;
+  if(window.__burkindiPlugins&&window.__burkindiPlugins.SmsBurkindi) return window.__burkindiPlugins.SmsBurkindi;   /* essais */
+  try{ if(!window.__smsPlug) window.__smsPlug=capacitorExports.registerPlugin("SmsBurkindi"); return window.__smsPlug; }catch(e){ return null; }
+}
+function smsPlugDispo(){
+  if(!window.BURKINDI_ANDROID) return false;
+  if(window.__burkindiPlugins&&window.__burkindiPlugins.SmsBurkindi) return true;
+  try{ return capacitorExports.Capacitor.isPluginAvailable("SmsBurkindi"); }catch(e){ return false; }
+}
+env2=function(){ return {android:!!window.BURKINDI_ANDROID,plugSms:smsPlugDispo(),enLigne:navigator.onLine!==false}; };
+const CLE_FEN_SMS="burkindi2_sms_fenetre";
+function fenetreSms(){ let l=[]; try{ l=JSON.parse(localStorage.getItem(CLE_FEN_SMS)||"[]"); }catch(e){} const lim=Date.now()-B.FENETRE_SMS_MS; return l.filter(t=>t>lim); }
+function noterFenetreSms(k){ const l=fenetreSms(); for(let i=0;i<k;i++) l.push(Date.now()); try{ localStorage.setItem(CLE_FEN_SMS,JSON.stringify(l)); }catch(e){} }
+function dureeSms(parts){ const libres=Math.max(0,B.PAR_FENETRE_SMS-fenetreSms().length); if(parts<=libres) return Math.ceil(parts*3/60); return Math.ceil((parts-libres)/B.PAR_FENETRE_SMS)*30+1; }
+function libDureeSms(min){ if(min<2) return "environ 1 minute"; if(min<60) return "environ "+min+" minutes"; const h=Math.floor(min/60), m=min%60; return "environ "+h+" h"+(m?" "+String(m).padStart(2,"0"):""); }
+let pucesSms=null, envoiE5=null, minuteurSms=null, ecouteSmsE5=false;
+async function chargerPucesSms(){ const p=pluginSms(); if(!p) return; try{ const r=await p.puces(); pucesSms=(r&&r.puces)||[]; }catch(e){ pucesSms=[]; } if(vue==="lot") rendre(); }
+function etatE5(lotId,id,etat,code){ const r=B.etatEnvoi(S2.M,S2.J,ctx(),lotId,id,etat,code); if(r.ok&&!r.inchange) apresGeste(); return r; }
+function blocPuce(L){
+  if(!smsPlugDispo()) return '<div class="avert">L\'envoi par la puce n\'est possible que dans l\'application Android de Burkindi. Passez en mode « un par un ».</div>'
+    +'<div class="msg-bt"><button class="btn" data-a="e5Mode" data-m="prep">Passer en mode un par un</button></div>';
+  const rest=L.items.filter(i=>i.etat==="afaire"), parts=rest.reduce((s,i)=>s+B.compteSms(B.smsTexte(i.texte)).sms,0);
+  if(pucesSms===null) chargerPucesSms();
+  if(envoiE5&&envoiE5.lot===L.id){ const p=envoiE5.pause?Math.max(0,Math.ceil((envoiE5.pause-Date.now())/60000)):0;
+    return '<div class="msg-cur" id="e5_cours"><div class="t">Envoi en cours'+(envoiE5.limite?' ('+envoiE5.faits+' sur '+envoiE5.limite+' pour cette fois)':'')+'</div>'
+     +(p?'<div class="s">Pause demandée par Android : reprise dans '+p+' min. Gardez l\'application ouverte.</div>':'<div class="s">Gardez l\'application ouverte jusqu\'à la fin.</div>')
+     +'<p class="aide">Si Android demande l\'autorisation d\'envoyer beaucoup de SMS, choisissez « Toujours autoriser » s\'il le propose.</p>'
+     +'<div class="msg-bt"><button class="btn danger" data-a="e5Stop">Arrêter l\'envoi</button></div></div>'; }
+  if(!rest.length) return "";
+  const dur=dureeSms(parts), lp=pucesSms||[];
+  let h='<div class="msg-cur" id="e5_puce"><div class="t">Avant l\'envoi</div>'
+   +'<div class="champ"><label for="e5_puceSel">Puce utilisée</label><select id="e5_puceSel">'+(lp.length?lp.map(x=>'<option value="'+esc(x.id)+'"'+(String(envoiPuceChoisie)===String(x.id)?' selected':'')+'>Puce '+esc(x.slot)+' · '+esc(x.nom||"opérateur")+'</option>').join(""):'<option value="">Puce par défaut du téléphone</option>')+'</select></div>'
+   +'<div class="s"><b>'+rest.length+' message(s)</b>, soit '+parts+' SMS ; durée estimée : <b>'+libDureeSms(dur)+'</b>.</div><p class="aide">Le coût dépend de votre forfait : vérifiez le crédit de la puce avant l\'envoi.</p>';
+  if(dur>30) h+='<div class="prudence">Plus de 30 minutes : Android limite les envois groupés (environ 30 SMS par demi-heure). Choisissez :</div>'
+    +'<div class="msg-bt col"><button class="btn" data-a="e5Puce" data-n="'+B.PAR_FENETRE_SMS+'">Envoyer 30 maintenant, les autres plus tard</button><button class="btn sec" data-a="e5Puce" data-n="0">Tout envoyer (application ouverte)</button><button class="btn sec" data-a="e5Mode" data-m="prep">Passer en mode un par un</button></div>';
+  else h+='<div class="msg-bt"><button class="btn" data-a="e5Puce" data-n="0">Envoyer maintenant</button><button class="btn sec" data-a="e5Mode" data-m="prep">Passer en mode un par un</button></div>';
+  return h+'</div>';
+}
+let envoiPuceChoisie="";
+function blocService(L){
+  const R=S2.M.messages&&S2.M.messages.reglages||{}, sv=B.reglMsg(S2.M).service, rest=L.items.filter(i=>i.etat==="afaire");
+  if(!B.serviceRegle(S2.M)) return '<div class="avert">Le service d\'envoi n\'est pas réglé.</div><div class="msg-bt"><button class="btn" data-a="e5Mode" data-m="'+(smsPlugDispo()?"puce":"prep")+'">Changer de mode</button></div>';
+  if(envoiE5&&envoiE5.lot===L.id) return '<div class="msg-cur" id="e5_cours"><div class="t">Envoi par '+esc(sv.nom||"le service")+' en cours…</div><div class="msg-bt"><button class="btn danger" data-a="e5Stop">Arrêter</button></div></div>';
+  if(!rest.length) return "";
+  return '<div class="msg-cur" id="e5_service"><div class="t">Envoi par '+esc(sv.nom||"le service d'envoi")+'</div><div class="s">'+rest.length+' message(s). Une connexion internet est nécessaire'+(sv.expediteur?' ; nom d\'expéditeur : '+esc(sv.expediteur):'')+'.</div>'
+   +(navigator.onLine===false?'<div class="prudence">Cet appareil semble hors connexion.</div>':'')
+   +'<div class="msg-bt"><button class="btn" data-a="e5Service">Envoyer maintenant</button><button class="btn sec" data-a="e5Mode" data-m="'+(smsPlugDispo()?"puce":"prep")+'">Changer de mode</button></div></div>';
+}
+const vueLot_e5=vueLot;
+vueLot=function(){
+  let h=vueLot_e5.apply(this,arguments); const L=B.lotDe(S2.M,lotActif);
+  if(!L||L.mode==="prep") return h;
+  const i=h.indexOf('<div class="msg-cur">'), j=h.indexOf('<details class="msg-excl"');
+  const bloc=L.mode==="puce"?blocPuce(L):blocService(L);
+  if(i>=0&&j>i) h=h.slice(0,i)+bloc+h.slice(j); else if(j>=0) h=h.slice(0,j)+bloc+h.slice(j);
+  const ech=L.items.filter(x=>x.etat==="echec"&&x.code).slice(0,5);
+  if(ech.length) h=h.replace('<details class="msg-excl"','<p class="aide">Échecs : '+ech.map(x=>esc(x.nom)+' ('+esc(x.code)+')').join(" · ")+'</p><details class="msg-excl"');
+  return h;
+};
+ACT.e5Mode=b=>{ arreterEnvoiE5(); fin(B.changerModeLot(S2.M,S2.J,ctx(),lotActif,b.dataset.m)); };
+ACT.e5Stop=()=>{ arreterEnvoiE5(); rendre(); };
+function arreterEnvoiE5(){ if(envoiE5){ const L=B.lotDe(S2.M,envoiE5.lot); if(L) L.items.filter(i=>i.etat==="envoi").forEach(i=>etatE5(L.id,i.id,"afaire")); envoiE5.stop=true; } envoiE5=null; if(minuteurSms){ clearTimeout(minuteurSms); minuteurSms=null; } }
+function ecouterSmsE5(p){ if(ecouteSmsE5) return; ecouteSmsE5=true;
+  try{ p.addListener("statut",function(d){ if(!d||!d.id) return; const L=(S2.M.messages&&S2.M.messages.lots||[]).find(l=>(l.items||[]).some(i=>i.id===d.id)); if(!L) return;
+    if(d.etat==="recu"||d.etat==="echec"||d.etat==="envoye") etatE5(L.id,d.id,d.etat,d.code); if(vue==="lot") rendre(); }); }catch(e){} }
+ACT.e5Puce=async b=>{
+  const L=B.lotDe(S2.M,lotActif), p=pluginSms(); if(!L||!p) return; if(ctx().mode==="exemple"){ refusMsg({refus:"Établissement d'exemple : aucun message ne part."}); return; }
+  envoiPuceChoisie=$("e5_puceSel")?$("e5_puceSel").value:"";
+  try{ const r=await p.demanderPermission(); if(!r||r.sms!=="granted"){ ouvrirFenetre("Autorisation refusée",'<p>Burkindi n\'a pas l\'autorisation d\'envoyer des SMS. Accordez-la quand Android la demande (ou dans Paramètres › Applications › Burkindi › Autorisations), puis réessayez. Vous pouvez aussi passer en mode un par un.</p>'); return; } }
+  catch(e){ ouvrirFenetre("Autorisation",'<p>L\'autorisation d\'envoyer des SMS n\'a pas pu être demandée sur ce téléphone. '+esc((e&&e.message)||"")+'</p>'); return; }
+  ecouterSmsE5(p); envoiE5={lot:L.id,limite:Number(b.dataset.n)||0,faits:0,pause:0,stop:false,puce:envoiPuceChoisie}; rendre(); bouclePuceE5();
+};
+async function bouclePuceE5(){
+  if(!envoiE5||envoiE5.stop) return;
+  const E=envoiE5, L=B.lotDe(S2.M,E.lot), p=pluginSms(); if(!L||!p){ envoiE5=null; return; }
+  const it=L.items.find(i=>i.etat==="afaire");
+  if(!it||(E.limite&&E.faits>=E.limite)){ envoiE5=null; if(vue==="lot") rendre(); return; }
+  const t=B.smsTexte(it.texte), parts=B.compteSms(t).sms, f=fenetreSms();
+  if(f.length+parts>B.PAR_FENETRE_SMS){ E.pause=f[0]+B.FENETRE_SMS_MS+2000; if(vue==="lot") rendre(); minuteurSms=setTimeout(bouclePuceE5,Math.min(60000,Math.max(1000,E.pause-Date.now()))); return; }
+  E.pause=0; etatE5(L.id,it.id,"envoi");
+  try{ await p.envoyer({id:it.id,numero:B.telInt(it.tel),texte:t,puce:E.puce===""||E.puce==null?-1:Number(E.puce)});
+    noterFenetreSms(parts); E.faits++; const x=(B.lotDe(S2.M,L.id).items||[]).find(i=>i.id===it.id); if(x&&x.etat==="envoi") etatE5(L.id,it.id,"envoye"); }
+  catch(e){ etatE5(L.id,it.id,"echec",(e&&e.message)||""); }
+  if(vue==="lot") rendre(); minuteurSms=setTimeout(bouclePuceE5,window.__b2SmsRapide?10:2500);
+}
+async function requeteServiceE5(dem){
+  if(window.__b2Service) return window.__b2Service(dem);   /* essais : prestataire simulé */
+  if(window.BURKINDI_ANDROID){ try{ const H=capacitorExports.CapacitorHttp; const r=await H.request(dem); return {ok:r.status>=200&&r.status<300,status:r.status,reseau:false}; }
+    catch(e){ return {ok:false,status:0,reseau:true,err:(e&&e.message)||""}; } }
+  try{ const r=await fetch(dem.url,{method:dem.method,headers:dem.headers,body:dem.data}); return {ok:r.ok,status:r.status,reseau:false}; }
+  catch(e){ return {ok:false,status:0,reseau:true,err:(e&&e.message)||""}; }
+}
+ACT.e5Service=async()=>{
+  const L0=B.lotDe(S2.M,lotActif); if(!L0) return; if(ctx().mode==="exemple"){ refusMsg({refus:"Établissement d'exemple : aucun message ne part."}); return; }
+  envoiE5={lot:L0.id,limite:0,faits:0,stop:false}; rendre(); let premier=true;
+  for(const it0 of L0.items.slice()){
+    if(!envoiE5||envoiE5.stop) break; const it=(B.lotDe(S2.M,L0.id).items||[]).find(i=>i.id===it0.id); if(!it||it.etat!=="afaire") continue;
+    etatE5(L0.id,it.id,"envoi");
+    const r=await requeteServiceE5(B.demandeService(S2.M,it));
+    if(r.ok){ etatE5(L0.id,it.id,"envoye"); premier=false; }
+    else if(r.reseau&&premier){ etatE5(L0.id,it.id,"afaire"); envoiE5=null; const m=B.repliService(S2.M,env2());
+      if(m){ fin(B.changerModeLot(S2.M,S2.J,ctx(),L0.id,m)); ouvrirFenetre("Service d'envoi","<p id=\"e5_repli\">Le service d'envoi ne répond pas (pas d'internet ?). Repli automatique : "+esc(B.LIB_MODES[m]||m)+".</p>"); }
+      else { rendre(); ouvrirFenetre("Service d'envoi","<p>Le service d'envoi ne répond pas (pas d'internet ?). Réessayez plus tard ou changez de mode.</p>"); }
+      return; }
+    else etatE5(L0.id,it.id,"echec",r.status?"HTTP "+r.status:(r.err||"réseau"));
+    if(vue==="lot") rendre();
+  }
+  envoiE5=null; if(vue==="lot") rendre();
+};
+/* --- réglages : repli automatique et service d'envoi (chef) --- */
+const vueReglages_e5=vueReglages;
+vueReglages=function(){
+  let h=vueReglages_e5.apply(this,arguments);
+  const R=B.reglMsg(S2.M), sv=R.service, ok=peutG("reglages.messages"), dis=ok?'':' disabled';
+  const vieux='<label class="coche"><input type="checkbox" disabled> Service d\'envoi en masse : à brancher quand un contrat sera signé avec un prestataire (et la déclaration à la CIL faite)</label>';
+  const neuf='<label class="coche"><input type="checkbox"'+(R.repli!==false?' checked':'')+dis+' data-a="regBool" data-k="repli"> Repli automatique : service d\'envoi → puce → un par un</label>'
+   +'<h3 style="margin-top:14px" id="e5_sv">Service d\'envoi en masse (prestataire)</h3>'
+   +'<p class="aide">Prêt à brancher : renseignez ce que le prestataire (opérateur ou agrégateur de SMS) vous communique avec le contrat. Les numéros des parents sortent alors de l\'appareil : la déclaration à la Commission de l\'informatique et des libertés (CIL) doit être faite avant. Le nom d\'expéditeur, les tarifs et le mode de raccordement sont à confirmer avec le prestataire.</p>'
+   +'<div class="duo"><div class="champ"><label for="sv_nom">Prestataire</label><input id="sv_nom" value="'+esc(sv.nom)+'"'+dis+' data-a="e5Sv" data-k="nom" placeholder="Nom du prestataire"></div>'
+   +'<div class="champ"><label for="sv_exp">Nom d\'expéditeur</label><input id="sv_exp" value="'+esc(sv.expediteur)+'"'+dis+' maxlength="11" data-a="e5Sv" data-k="expediteur" placeholder="11 caractères au plus"></div></div>'
+   +'<div class="champ"><label for="sv_url">Adresse d\'envoi (fournie par le prestataire)</label><input id="sv_url" value="'+esc(sv.url)+'"'+dis+' data-a="e5Sv" data-k="url" placeholder="https://…"></div>'
+   +'<div class="champ"><label for="sv_ent">En-têtes (un par ligne, « Nom: valeur », par exemple la clé d\'accès)</label><textarea id="sv_ent" rows="2"'+dis+' data-a="e5Sv" data-k="entetes" placeholder="Authorization: Bearer …">'+esc(sv.entetes)+'</textarea></div>'
+   +'<div class="champ"><label for="sv_corps">Corps de la demande (JSON ; {numero}, {texte} et {expediteur} sont remplacés)</label><textarea id="sv_corps" rows="2" class="mono"'+dis+' data-a="e5Sv" data-k="corps">'+esc(sv.corps)+'</textarea></div>'
+   +'<label class="coche"><input type="checkbox"'+(sv.cil?' checked':'')+dis+' data-a="e5Sv" data-k="cil"> La déclaration à la CIL du traitement des numéros des parents est faite</label>'
+   +'<label class="coche"><input type="checkbox"'+(sv.actif?' checked':'')+dis+' data-a="e5Sv" data-k="actif" id="sv_actif"> Utiliser ce service</label>'
+   +(ok&&sv.url?'<div class="barre-actions"><button type="button" class="btn sec" data-a="e5SvEssai">Envoyer un SMS d\'essai</button></div>':'')
+   +'<p class="aide">Ce raccordement n\'a pas pu être essayé avec un vrai prestataire : faites un SMS d\'essai avant le premier envoi groupé.</p>';
+  return h.replace(vieux,neuf);
+};
+ACT.e5Sv=b=>{ const k=b.dataset.k, v=b.type==="checkbox"?b.checked:b.value, sv=Object.assign({},B.reglMsg(S2.M).service);
+  if(k==="actif"&&v&&(!sv.cil||!sv.url)){ ouvrirFenetre("Service d'envoi",'<p>'+(!sv.url?"Renseignez d'abord l'adresse d'envoi du prestataire.":"Cochez d'abord la case de la déclaration CIL : les numéros des parents sortiront de l'appareil.")+'</p>'); rendre(); return; }
+  sv[k]=v; if(k==="cil"&&!v) sv.actif=false; fin(B.reglerMsg(S2.M,S2.J,ctx(),"service",sv)); };
+ACT.e5SvEssai=()=>{
+  ouvrirFenetre("SMS d'essai",'<div class="champ"><label for="sv_tn">Numéro qui recevra le SMS d\'essai (8 chiffres)</label><input id="sv_tn" inputmode="tel"></div><div id="sv_tm"></div>',
+    [{t:"Envoyer",f:async()=>{ const n=$("sv_tn").value; if(!B.telValide(n)){ $("sv_tm").innerHTML='<div class="prudence">Numéro à 8 chiffres attendu.</div>'; return; }
+      const r=await requeteServiceE5(B.demandeService(S2.M,{tel:n,texte:"Burkindi : SMS d'essai du service d'envoi de "+(S2.M.etab.nom||"l'etablissement")+"."}));
+      $("sv_tm").innerHTML='<div class="'+(r.ok?'info':'prudence')+'" id="sv_res">'+(r.ok?"Le prestataire a accepté la demande (réponse "+r.status+"). Vérifiez que le SMS est bien arrivé."
+        :(r.reseau?"Pas de réponse du prestataire : connexion internet, adresse, ou blocage du navigateur (sur ordinateur, certains prestataires refusent les demandes venant d'une page web : essayez depuis l'application Android). "+esc(r.err||"")
+          :"Le prestataire a refusé la demande (réponse "+r.status+"). Vérifiez la clé d'accès, l'adresse et le corps de la demande."))+'</div>'; }},{t:"Fermer",sec:true,f:fermerFenetre}]);
+};
+/* essais automatiques (données fictives) : accès au contexte et à l'envoi affiché */
+window.__e5={ctx:x=>ctx(x),lot:id=>{ if(id!==undefined){ lotActif=id; aller("lot"); } return lotActif; },vue:()=>vue};
+/* ======================================================================
+   2.0.0 essai 5 — points 487 et 488 (textes et règles de la 1.13.6).
+   487 « Contrôle des notes » : à côté de la saisie (bouton dans Saisie des
+       notes) ; chef, censeur, secrétariat.
+   488 « Contrôle des données » : Administration › Sauvegarde ; réparations
+       sûres d'un bouton, copie de sécurité proposée avant.
+   ====================================================================== */
+VUES_ADM.push("ctrlNotes");
+const retour_e5=retour;
+retour=function(){ if(vue==="ctrlNotes"){ aller("notes"); return; } return retour_e5.apply(this,arguments); };
+const vueNotes_e5=vueNotes;
+vueNotes=function(){
+  let h=vueNotes_e5.apply(this,arguments);
+  if(peutG("notes.controler")&&!enArchive()){ const n=B.resumeControleNotes(S2.M,trimN,classesDeMoi().map(c=>c.id));
+    const b='<button class="btn sec" id="n_ctrlE5" onclick="B2UI.aller(\'ctrlNotes\')">Contrôle des notes'+(n?' <span class="tag a">'+n+' à vérifier</span>':'')+'</button>';
+    const k=h.indexOf('<div class="barre-actions" style="margin-top:0">');
+    h=k>=0?h.slice(0,k+48)+b+h.slice(k+48):h.replace('</p>','</p><div class="barre-actions" style="margin-top:0">'+b+'</div>'); }
+  return h;
+};
+function vueCtrlNotes(){
+  let h='<h1>Contrôle des notes</h1><p class="sous">Burkindi relit les notes saisies et signale ce qui ressemble à une erreur de saisie. Il ne corrige rien lui-même : touchez « Corriger » pour aller à la case, ou « C\'est juste » si la note est exacte.</p>';
+  if(!peutG("notes.controler")) return h+'<div class="avert">Votre profil n\'a pas accès au contrôle des notes.</div>';
+  const s=selecteurs(false); h+=s.h; if(!s.c) return h;
+  const M=S2.M, cls=classesDeMoi();
+  h+='<div class="ctl-classes">'+cls.map(function(k){ const a=B.controlesNotes(M,k.id,trimN).filter(x=>!x.vu).length, m=B.casesVides(M,k.id,trimN).length;
+    return '<button type="button" class="ctl-cl'+(a?' a':'')+(k.id===s.c.id?' on':'')+'" data-a="ctlCl" data-v="'+esc(k.id)+'"><b>'+esc(k.code)+'</b><span>'+(a?a+' à vérifier':'Rien à signaler')+(m?' · '+m+' case(s) vide(s)':'')+'</span></button>'; }).join("")+'</div>';
+  const c=s.c, L=B.controlesNotes(M,c.id,trimN), vides=B.casesVides(M,c.id,trimN), aV=L.filter(x=>!x.vu), vus=L.filter(x=>x.vu);
+  h+='<div class="'+(aV.length||vides.length?'prudence':'info')+'" id="ctl_res"><b>'+esc(c.code)+' — '+esc(B.libPeriode?B.libPeriode(M,c,trimN,"G"):trimN)+' :</b> '+(aV.length?aV.length+' point(s) à vérifier':'aucune saisie suspecte')
+    +(vides.length?' · '+vides.length+' case(s) vide(s) dans une colonne commencée (elles comptent 0)':'')+'</div>';
+  if(vides.length) h+='<details class="ctl-vus"><summary>Cases vides</summary><p class="aide">'+vides.slice(0,60).map(v=>esc((M.eleves[(v.ins||{}).eleveId]||{}).nom||"")+' — '+esc(v.lib==="Conduite"?v.lib:nd(v.lib))+' ('+esc(String(v.ch||"").toLowerCase())+')').join("<br>")+'</p></details>';
+  if(!aV.length&&!vus.length) return h;
+  h+='<div class="ctl-liste">'+aV.map(ligneCtrlE5).join("")+'</div>';
+  if(vus.length) h+='<details class="ctl-vus"><summary>'+vus.length+' point(s) déjà confirmé(s) comme justes</summary>'+vus.map(ligneCtrlE5).join("")+'</details>';
+  return h;
+}
+function ligneCtrlE5(x){
+  const ins=x.insId?S2.M.inscriptions[x.insId]:null, e=ins?S2.M.eleves[ins.eleveId]||{}:null;
+  return '<div class="ctl '+x.g+(x.vu?' vu':'')+'"><div class="ctl-t"><span class="ctl-b">'+esc(B.LIB_TYPE_CTRL[x.type]||"")+'</span>'+(x.lib?'<b>'+esc(nd(x.lib))+'</b>':'')+(e?' · '+esc(e.nom):'')+'</div>'
+    +'<div class="ctl-m">'+esc(x.msg)+'</div><div class="ctl-a">'
+    +(x.lib?'<button type="button" class="btn sec mini" data-a="ctlCorr" data-lib="'+esc(x.lib)+'" data-ins="'+esc(x.insId||"")+'">Corriger</button>':(ins?'<button type="button" class="btn sec mini" data-a="ctlFiche" data-ins="'+esc(ins.id)+'">Voir la fiche</button>':''))
+    +'<button type="button" class="btn sec mini" data-a="ctlVu" data-k="'+esc(x.k)+'" data-v="'+(x.vu?'':'1')+'">'+(x.vu?'Annuler':'C\'est juste')+'</button></div></div>';
+}
+RENDUS_ADM.ctrlNotes=function(){ const h=vueCtrlNotes(); setTimeout(()=>{ brancherSelecteurs(); },0); return h; };
+ACT.ctlCl=b=>{ classeN=b.dataset.v; rendre(); };
+ACT.ctlVu=b=>fin(B.marquerControle(S2.M,S2.J,ctx(),b.dataset.k,!!b.dataset.v));
+ACT.ctlCorr=b=>{ matN=b.dataset.lib; window.__cibleNoteE5=b.dataset.ins||""; aller("notes"); };
+ACT.ctlFiche=b=>ouvrirFiche(b.dataset.ins);
+/* « Corriger » : la ligne de l'élève est mise en vue dans la saisie */
+const brancherNotes_e5=brancherNotes;
+brancherNotes=function(){ brancherNotes_e5.apply(this,arguments); const id=window.__cibleNoteE5; window.__cibleNoteE5="";
+  if(id){ const el=document.querySelector('#vue [data-ins="'+id+'"]')||document.querySelector('#vue input.sn[data-i="'+id+'"]'); if(el){ const tr=el.closest("tr")||el; tr.classList.add("ctl-cible"); try{ tr.scrollIntoView({block:"center"}); }catch(e){} } } };
+/* --- 488 : Administration › Sauvegarde › Contrôle des données --- */
+function blocCtrlDonnees(){
+  if(!peutG("donnees.controler")||!estPrincipal()||enArchive()) return "";
+  const R=B.controlesDonnees(S2.M);
+  let h='<h2 id="ctd">Contrôle des données</h2><p class="aide">Burkindi vérifie que les données se tiennent : élèves, notes, emplois du temps, numéros. Rien n\'est corrigé sans votre accord ; avant chaque réparation, une copie de sécurité est proposée.</p>';
+  if(!R.length) return h+'<div class="info" id="ctd_ok"><b>Aucun point à vérifier.</b> Les données sont cohérentes.</div>';
+  h+='<div class="prudence"><b>'+R.length+' point(s) à vérifier.</b></div><div class="ctl-liste" id="ctd_l">';
+  R.forEach(function(x){ h+='<div class="ctl'+(x.g?' g':'')+'"><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p>'+(x.l.length?'<p class="ctl-l">'+x.l.slice(0,8).map(esc).join(" · ")+(x.l.length>8?" · …":"")+'</p>':'')
+    +'<button type="button" class="btn '+(x.rep?'plein':'sec')+' mini" data-a="ctdAct" data-k="'+esc(x.k)+'">'+esc(x.btn)+'</button></div>'; });
+  return h+'</div>';
+}
+const rendSauv_e5=RENDUS_ADM.admSauv;
+RENDUS_ADM.admSauv=function(){ const h=rendSauv_e5.apply(this,arguments), b=blocCtrlDonnees(); if(!b) return h; const i=h.lastIndexOf("</div></div>"); return i>0?h.slice(0,i)+b+h.slice(i):h+b; };
+ACT.ctdAct=async b=>{
+  const k=b.dataset.k, x=B.controlesDonnees(S2.M).find(y=>y.k===k); if(!x) return;
+  if(x.act==="reparer"){ if(!await confirmer("Réparer",x.t+". "+x.d+" Une copie de sécurité va d'abord être enregistrée.","Réparer")) return;
+    const c=await B.fichierSauvegarde(S2.C,S2.M,S2.J,ctx()); if(c.ok) telechargerTexte(c.texte,c.nom.replace(/^Burkindi_Sauvegarde_/,"Burkindi_Copie_avant_reparation_"));
+    const r=B.reparerControle(S2.M,S2.J,ctx(),k); fin(r,()=>{ rendre(); ouvrirFenetre("Réparé",'<p id="ctd_fait">'+esc(r.message)+'</p>'); }); return; }
+  if(x.act==="placer"){ const opts='<option value="">— choisir —</option>'+B.classesOrd(S2.M).map(c=>'<option value="'+esc(c.id)+'">'+esc(c.code)+'</option>').join("");
+    ouvrirFenetre("Placer dans une classe",'<p class="aide" style="margin-top:0">Choisissez la classe de chaque élève, puis enregistrez.</p>'+x.ids.map(id=>'<div class="champ"><label>'+esc((S2.M.eleves[(S2.M.inscriptions[id]||{}).eleveId]||{}).nom||"?")+'</label><select class="plcE5" data-id="'+esc(id)+'">'+opts+'</select></div>').join(""),
+      [{t:"Enregistrer",f:()=>{ const ch={}; document.querySelectorAll(".plcE5").forEach(s=>{ if(s.value) ch[s.dataset.id]=s.value; }); fermerFenetre(); fin(B.placerEleves(S2.M,S2.J,ctx(),ch)); }},{t:"Annuler",sec:true,f:fermerFenetre}]); return; }
+  if(x.act==="classe"){ elC=x.cid||""; aller("eleves"); return; }
+  if(x.act==="fiche"&&x.ins){ ouvrirFiche(x.ins); return; }
+  if(x.act==="recus"){ aller("recus"); return; }
+  if(x.act==="pieces"){ aller("pieces"); return; }
+};
+/* --- 490 : Administration › Sauvegarde › Importer les photos prises sur un téléphone --- */
+let phE5=null;
+function blocPhotosE5(){
+  if(!peutG("eleve.modifier")||enArchive()) return "";
+  return '<h2 id="phE5">Importer les photos prises sur un téléphone</h2><p class="aide">Choisissez le fichier de sauvegarde enregistré sur le téléphone (version 1.12 ou 1.13). Les photos sont posées sur les élèves correspondants ; rien d\'autre n\'est modifié.</p>'
+    +'<div class="barre-actions"><button type="button" class="btn sec" data-a="phE5">Importer les photos</button></div>';
+}
+const rendSauv_e5b=RENDUS_ADM.admSauv;
+RENDUS_ADM.admSauv=function(){ const h=rendSauv_e5b.apply(this,arguments), b=blocPhotosE5(); if(!b) return h; const k=h.indexOf('<h2 id="ctd">'); if(k>=0) return h.slice(0,k)+b+h.slice(k); const i=h.lastIndexOf("</div></div>"); return i>0?h.slice(0,i)+b+h.slice(i):h+b; };
+ACT.phE5=()=>{
+  ouvrirFenetre("Importer les photos d'une sauvegarde",'<p class="aide" style="margin-top:0">Fichier de sauvegarde du téléphone (.json). Il faut le code d\'un utilisateur de ce fichier pour l\'ouvrir.</p>'
+    +'<div class="champ"><label for="ph_f">Fichier de sauvegarde</label><input type="file" id="ph_f" accept=".json,application/json"></div><div id="ph_z"></div>',
+    [{t:"Lire le fichier",f:async()=>{ const f=$("ph_f").files[0]; if(!f){ $("ph_z").innerHTML='<div class="prudence">Choisissez d\'abord le fichier.</div>'; return; }
+      const r=B.lireSauvegarde1x(await f.text()); if(!r.ok){ $("ph_z").innerHTML='<div class="prudence">'+esc(r.motif)+'</div>'; return; }
+      phE5=r; $("ph_z").innerHTML='<div class="info">'+esc(r.etab||"")+' · '+esc(r.annee||"")+(r.date?' · enregistrée le '+esc(r.date):'')+'</div>'
+        +'<div class="champ"><label for="ph_q">Utilisateur</label><select id="ph_q">'+r.comptes.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.nom||c.id)+'</option>').join("")+(r.secours?'<option value="secours">Code de secours</option>':'')+'</select></div>'
+        +'<div class="champ"><label for="ph_c">Code d\'accès de cet utilisateur</label><input type="password" id="ph_c" autocomplete="off"></div><div id="ph_m"></div>';
+      $("fpied").firstChild.textContent="Importer les photos"; $("fpied").firstChild.onclick=importerPhotosE5; }},{t:"Annuler",sec:true,f:fermerFenetre}]);
+};
+async function importerPhotosE5(){
+  if(!phE5) return; const r=await B.importerPhotos1x(S2.C,S2.M,S2.J,ctx(),phE5.d,$("ph_q").value,$("ph_c").value);
+  if(!r.ok){ $("ph_m").innerHTML='<div class="prudence">'+esc(r.refus)+'</div>'; return; }
+  phE5=null; photos.clear(); fermerFenetre(); apresGeste(); rendre(); ouvrirFenetre("Photos importées",'<p id="ph_fait">'+esc(r.message)+'</p>');
+}
+/* ======================================================================
+   2.0.0 essai 5 — points 491 (« Mise en route » sur l'accueil) et 492
+   (points signalés dans la grille horaire, Emplois du temps).
+   ====================================================================== */
+function envMiseEnRoute(){ const L=licEff(), c=ctx(); return {licenceOk:!!(L&&L.reelle&&!L.essai&&!L.lectureSeule),licenceEssai:!!(L&&L.essai),joursSauv:B.joursSansSauvegarde(S2.M,c)}; }
+const ICO_OK_E5='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F7A52"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICO_NON_E5='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".55"/></svg>';
+function miseEnRouteHTML(){
+  if(enArchive()||!B.miseEnRouteVisible(S2.M,ctx())) return "";
+  const l=B.etapesMiseEnRoute(S2.M,envMiseEnRoute()), n=l.filter(x=>x.ok).length; if(n===l.length) return "";
+  let h='<aside class="mer5" id="mer5"><div class="nv-h"><h2>Mise en route</h2><span class="tag a">'+n+' sur '+l.length+'</span></div><div class="pbar"><i style="width:'+Math.round(100*n/l.length)+'%"></i></div><div class="mer5-l">';
+  l.forEach(function(x){ h+='<button type="button" class="'+(x.ok?'fait':'')+'" data-a="merAller" data-v="'+x.v+'"><span class="ic">'+(x.ok?ICO_OK_E5:ICO_NON_E5)+'</span><span class="tx"><b>'+esc(x.t)+'</b>'+(x.d?'<span>'+esc(x.d)+'</span>':'')+'</span><span class="fl">›</span></button>'; });
+  h+='</div>'+(S2.moi.profil==="chef"?'<button type="button" class="lien mer5-m" data-a="merMasquer">Masquer la mise en route</button>':'')+'<p class="aide">Les étapes se cochent d\'elles-mêmes. L\'encadré disparaît quand tout est fait.</p></aside>';
+  return h;
+}
+const vueAccueil_e5=vueAccueil;
+vueAccueil=function(){ const h=vueAccueil_e5.apply(this,arguments), m=miseEnRouteHTML(); if(!m) return h; const i=h.indexOf('<div class="nv-h"><h2>Actions rapides</h2>'); return i>=0?h.slice(0,i)+m+h.slice(i):h+m; };
+ACT.merAller=b=>{ const v=b.dataset.v; if(/^adm/.test(v)) allerAdm(v); else aller(v); };
+ACT.merMasquer=async()=>{ if(!await confirmer("Masquer la mise en route ?","L'encadré ne reviendra pas. Les étapes restent accessibles depuis leurs écrans.","Masquer")) return; fin(B.masquerMiseEnRoute(S2.M,S2.J,ctx())); };
+/* 492 : Emplois du temps › points signalés dans la grille horaire (ils relèvent de la DPESFPT) */
+const vueEdt_e5=vueEdt;
+vueEdt=function(){ let h=vueEdt_e5.apply(this,arguments); const A=(B.EDT_M&&B.EDT_M.ANOMALIES)||[];
+  if(A.length&&peutEdt()) h+='<h2 id="grilleE5">Points signalés dans la grille horaire</h2><div class="prudence">'+A.map(esc).join("<br>")
+    +'<br><br>Ces points relèvent de la DPESFPT, pas de l\'établissement. Signalez-les si vous n\'arrivez pas à boucler un emploi du temps.</div>';
+  return h; };
+/* ======================================================================
+   2.0.0 essai 5 — point 504 (comme la 1.13.6) : dans « Saisie des notes »,
+   « Aller à la prochaine note manquante » et collage d'une colonne copiée
+   dans Excel (d'après l'ordre de la liste, ou d'après les noms s'ils sont
+   collés avec les notes) ; aperçu avant d'enregistrer.
+   ====================================================================== */
+const vueNotes_e5b=vueNotes;
+vueNotes=function(){
+  let h=vueNotes_e5b.apply(this,arguments);
+  if(modeSaisie()==="A"&&h.indexOf('input class="sn"')>=0){
+    const b='<button class="btn sec" id="n_procE5" type="button">Aller à la prochaine note manquante</button>';
+    const k=h.indexOf('<div class="barre-actions" style="margin-top:0">');
+    h=k>=0?h.slice(0,k+48)+b+h.slice(k+48):h.replace('</p>','</p><div class="barre-actions" style="margin-top:0">'+b+'</div>');
+    h=h.replace('</p>','</p><p class="aide" id="n_collerE5">Astuce : une colonne copiée dans Excel (avec ou sans les noms) se colle d\'un coup dans la première case ; Burkindi montre ce qui va changer avant d\'enregistrer.</p>');
+  }
+  return h;
+};
+function elevesSaisieE5(){ const M=S2.M, c=M.classes[classeN]; return c?B.inscriptionsDe(M,c.id,trimN,true):[]; }
+function prochaineManquanteE5(){
+  const M=S2.M, els=elevesSaisieE5();
+  const i=els.find(x=>!B.exempteM(M,x,trimN,matN)&&B.moyMatiere(B.noteDe(M,x,trimN,matN),M)===null);
+  if(!i){ ouvrirFenetre("Notes",'<p id="n_toutes">Toutes les notes de cette matière sont saisies.</p>'); return; }
+  const l=[...document.querySelectorAll('#vue input.sn[data-ins="'+CSS.escape(i.id)+'"]:not([disabled])')], f=l.find(x=>!String(x.value).trim())||l[0];
+  if(f){ try{ f.scrollIntoView({block:"center"}); }catch(e){} f.focus(); f.closest("tr")&&f.closest("tr").classList.add("ctl-cible"); }
+}
+let collageE5=null;
+function etatValeurE5(v){ v=String(v||"").trim(); if(!v) return "vide"; if(B.marqueNote&&B.marqueNote(v)) return "ok"; const x=B.nbr(v); return x!==null&&x>=0&&x<=20?"ok":"invalide"; }
+function collerNotesE5(ev,inp){
+  const txt=(ev.clipboardData||window.clipboardData).getData("text")||"";
+  if(!/[\n\t]/.test(txt.replace(/\s+$/,""))) return;          /* une seule valeur : collage normal */
+  ev.preventDefault();
+  const M=S2.M, els=elevesSaisieE5(), ch=inp.dataset.ch, dep=Math.max(0,els.findIndex(i=>i.id===inp.dataset.ins));
+  const lignes=txt.replace(/\r/g,"").split("\n").filter(l=>l.trim()!=="").map(l=>l.split("\t").map(x=>x.trim()));
+  const estNom=x=>x!==""&&B.nbr(x)===null&&!(B.marqueNote&&B.marqueNote(x))&&/[a-zA-Z\u00C0-\u017F]{2,}/.test(x);
+  const avecNom=lignes.filter(l=>l.length>=2&&l.some(estNom)).length>=Math.max(1,lignes.length/2), items=[], nom=i=>(M.eleves[i.eleveId]||{}).nom||"";
+  if(avecNom){ const idx={}, doub={}; els.forEach(i=>{ const k=B.normNomEl?B.normNomEl(nom(i)):nom(i).toLowerCase(); if(idx[k]) doub[k]=1; idx[k]=i; const k2=k.split(" ").sort().join(" "); if(!idx[k2]) idx[k2]=i; });
+    lignes.forEach(function(l){ const iN=l.findIndex(estNom); if(iN<0) return; const n=l[iN], v=l.slice(iN+1).find(x=>x!=="");
+      const k=B.normNomEl?B.normNomEl(n):n.toLowerCase(), i=(!doub[k]&&idx[k])||idx[k.split(" ").sort().join(" ")]||null; items.push({nom:n,i:i,brut:v===undefined?"":v}); }); }
+  else { if(dep+lignes.length>els.length){ ouvrirFenetre("Coller des notes",'<p>Vous collez '+lignes.length+' notes à partir du '+(dep+1)+'e élève, mais il n\'en reste que '+(els.length-dep)+' dans la liste. Rien n\'a été collé : vérifiez la colonne copiée.</p>'); return; }
+    lignes.forEach((l,k)=>items.push({nom:nom(els[dep+k]),i:els[dep+k],brut:l[0]||""})); }
+  items.forEach(function(it){ const v=String(it.brut).trim(); it.val=v.replace(".",",");
+    if(!it.i){ it.etat="introuvable"; return; } if(B.exempteM(M,it.i,trimN,matN)){ it.etat="dispense"; return; }
+    const n=B.noteDe(M,it.i,trimN,matN)||{}, anc=String(n[ch]===undefined?"":(B.valAff?B.valAff(n,ch):n[ch])).trim(); it.ancien=anc;
+    const e=etatValeurE5(v); it.etat=e==="vide"?"vide":(e==="invalide"?"invalide":(!anc?"nouvelle":(anc.replace(".",",")===it.val?"identique":"remplace"))); });
+  collageE5={ch:ch,items:items};
+  const lib={nouvelle:"Nouvelle",remplace:"Remplace",identique:"Identique",invalide:"Impossible",introuvable:"Nom introuvable",vide:"Vide",dispense:"Dispensé(e) : ignorée"};
+  let h='<p class="aide" style="margin-top:0">'+(avecNom?'Chaque note est rangée d\'après le nom de l\'élève.':'Les notes sont rangées dans l\'ordre de la liste, à partir de '+esc(nom(els[dep]))+'.')
+    +' Colonne : <b>'+({d1:"Devoir 1",d2:"Devoir 2",md:"Moyenne des devoirs",compo:"Composition"}[ch])+'</b>.</p><div class="defile"><table class="tsaisie" id="coller_t"><tr><th class="nomcol">Élève</th><th>Actuelle</th><th>Collée</th><th>État</th></tr>';
+  items.forEach(it=>{ h+='<tr><td class="nomcol">'+esc(it.i?nom(it.i):it.nom)+'</td><td>'+esc(it.ancien||"")+'</td><td><b>'+esc(it.val)+'</b></td><td'+(["invalide","introuvable"].indexOf(it.etat)>=0?' class="ie-r"':'')+'>'+lib[it.etat]+'</td></tr>'; });
+  h+='</table></div>';
+  const ok=items.filter(x=>x.etat==="nouvelle"||x.etat==="remplace").length;
+  ouvrirFenetre("Vérifier avant de coller",h,ok?[{t:"Enregistrer "+ok+" note(s)",f:appliquerCollageE5},{t:"Annuler",sec:true,f:()=>{ collageE5=null; fermerFenetre(); }}]:[{t:"Fermer",sec:true,f:()=>{ collageE5=null; fermerFenetre(); }}]);
+}
+async function appliquerCollageE5(){
+  const c=collageE5; if(!c) return; fermerFenetre(); let n=0;
+  for(const it of c.items){ if(it.etat!=="nouvelle"&&it.etat!=="remplace") continue; if(await saisir(it.i.id,c.ch,it.val)) n++; }
+  collageE5=null; rendre(); msgNotes(n+" note(s) collée(s).");
+}
+const brancherNotes_e5b=brancherNotes;
+brancherNotes=function(){ brancherNotes_e5b.apply(this,arguments);
+  if($("n_procE5")) $("n_procE5").onclick=prochaineManquanteE5;
+  if(modeSaisie()==="A") document.querySelectorAll("#vue input.sn").forEach(inp=>{ inp.onpaste=ev=>collerNotesE5(ev,inp); }); };
+/* ======================================================================
+   2.0.0 essai 5 — points 503 et 505 à 510 de l'étude de parité
+   (comme la 1.13.6, apparence 2.0).
+   503 journaux de la 1.13 (imports Excel, régime) : Administration › Sauvegarde
+   505 bulletins marqués imprimés et saisies rouvertes : Postes enseignants
+   506 « Imprimer les codes à remettre » (tous les enseignants) : Postes enseignants
+   507 « Revenir au calendrier officiel » : Calendrier
+   508 « Rechercher dans les archives » : Passage et archives
+   509 registre des vérifications de bulletins (écran et impression) : Authenticité
+   510 documents des postes : journal des échanges, compte rendu d'intégration,
+       saisies non transmises au poste principal
+   ====================================================================== */
+function docE5(titre,sous,corps){ const M=S2.M; return B.pageCourrierP(M,"",titre,sous,corps,B.dateTxt(new Date()),B.sigChefCourrierM?B.sigChefCourrierM(M):""); }
+function dateHeureE5(x){ try{ return B.dateHeure(x); }catch(e){ return String(x||""); } }
+/* --- 503 --- */
+function blocJournaux113(){
+  const A=S2.M.autres||{}, I=Array.isArray(A.journalImports)?A.journalImports:[], R=Array.isArray(A.journalRegime113)?A.journalRegime113:[];
+  if(!I.length&&!R.length) return "";
+  const li=x=>{ const q=x.quand||x.date||x.le||""; return '<div class="adm-li"><span class="tx"><b>'+esc(q?dateHeureE5(q):"")+(x.par?' — '+esc(x.par):'')+'</b><small>'
+    +esc(x.texte||x.lib||x.resume||x.motif||[x.source,x.fichier,x.n!==undefined?x.n+" élève(s)":"",x.classe,x.de&&x.vers?x.de+" → "+x.vers:""].filter(Boolean).join(" · ")||JSON.stringify(x).slice(0,160))+'</small></span></div>'; };
+  return '<h2 id="j113">Journaux repris de la 1.13</h2><p class="aide">Gardés depuis la reprise de la sauvegarde 1.13 ; les imports faits dans la 2.0 sont dans « Retirer et remettre à zéro ».</p>'
+    +(I.length?'<h3>Imports Excel ('+I.length+')</h3><div class="adm-liste">'+I.slice().reverse().slice(0,100).map(li).join("")+'</div>':'')
+    +(R.length?'<h3>Changements de régime ('+R.length+')</h3><div class="adm-liste">'+R.slice().reverse().slice(0,100).map(li).join("")+'</div>':'');
+}
+const rendSauv_e5c=RENDUS_ADM.admSauv;
+RENDUS_ADM.admSauv=function(){ const h=rendSauv_e5c.apply(this,arguments), b=blocJournaux113(); if(!b) return h; const i=h.lastIndexOf("</div></div>"); return i>0?h.slice(0,i)+b+h.slice(i):h+b; };
+/* --- 505, 506 : Postes enseignants --- */
+const rendTel_e5=RENDUS_ADM.admTel;
+RENDUS_ADM.admTel=function(){
+  let h=rendTel_e5.apply(this,arguments); const M=S2.M, chef=S2.moi&&S2.moi.profil==="chef"&&estPrincipal()&&!enArchive();
+  let b='';
+  if(peutG("postesEns.gerer")) b+='<div class="barre-actions"><button class="btn sec" data-a="e5Codes">Imprimer les codes à remettre</button></div><p class="aide">Une fiche par enseignant installé (deux par page, à découper), avec son code et les étapes.</p>';
+  const L=B.marquesBulletins(M), R=B.saisiesRouvertes(M);
+  b+='<h2 id="bimpE5">Bulletins marqués imprimés ('+L.length+')</h2>';
+  b+=L.length?'<div class="adm-liste">'+L.map(x=>'<div class="adm-li"><span class="tx"><b>'+esc(x.lib)+'</b><small>Imprimé le '+esc(dateHeureE5(x.quand))+'</small></span>'
+      +(chef?'<button class="btn mini sec" data-a="e5Marque" data-k="'+esc(x.k)+'">Retirer la marque…</button>':'')+'</div>').join("")+'</div><p class="aide">Une note modifiée après l\'impression demande une confirmation. Retirer la marque (impression annulée, par exemple) supprime cette confirmation ; le motif est noté au journal.</p>'
+    :'<p class="aide">Aucun bulletin marqué imprimé.</p>';
+  if(R.length) b+='<h2 id="rouvE5">Saisies rouvertes ('+R.length+')</h2><div class="adm-liste">'+R.map(x=>'<div class="adm-li"><span class="tx"><b>'+esc(x.classe)+' — '+esc((x.t===1?"1er":x.t+"e")+" trimestre")+'</b><small>'
+    +esc((x.r&&x.r.motif)||"")+(x.r&&x.r.par?' · par '+esc(x.r.par):'')+(x.r&&x.r.date?' · le '+esc(dateHeureE5(x.r.date)):'')+'</small></span>'+(chef?'<button class="btn mini sec" data-a="e5Refermer" data-c="'+esc(x.cid)+'" data-t="'+x.t+'">Refermer</button>':'')+'</div>').join("")+'</div>';
+  const i=h.lastIndexOf("</div></div>"); return i>0?h.slice(0,i)+b+h.slice(i):h+b;
+};
+ACT.e5Marque=b=>dialogueMotif("Retirer la marque","« "+B.libMarqueBul(S2.M,b.dataset.k)+" ». La confirmation demandée après une modification de note disparaîtra.","Retirer",m=>B.retirerMarqueBulletin(S2.M,S2.J,ctx(),b.dataset.k,m));
+ACT.e5Refermer=async b=>{ if(!await confirmer("Refermer la saisie","Les notes de ce trimestre redeviennent fermées pour cette classe.","Refermer")) return; fin(B.refermerTrimestre(S2.M,S2.J,ctx(),b.dataset.c,Number(b.dataset.t))); };
+ACT.e5Codes=()=>{ const M=S2.M, c=ctx(), f=[], sans=[];
+  Object.keys(M.personnes||{}).map(k=>M.personnes[k]).filter(p=>B.peutEnseignerP(p)&&B.etatPersonne(M,p.id,c)!=="parti").sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"))
+    .forEach(p=>{ if(!B.posteEnsDe(M,p.id)) return; const r=B.codePosteEns(M,c,p.id); if(r.ok) f.push(ficheCodeHTML(p.nom,r.code,M.etab.nom||"","ens")); else sans.push(p.nom); });
+  if(!f.length){ ouvrirFenetre("Codes des postes enseignants",'<p>Aucun poste enseignant installé : préparez d\'abord les paquets.</p>'); return; }
+  imprimerDoc(f.join(""));
+};
+/* --- 507 : Calendrier --- */
+const rendCal_e5=RENDUS_ADM.admCal;
+RENDUS_ADM.admCal=function(){ let h=rendCal_e5.apply(this,arguments);
+  if(B.ecartCalendrierOfficiel(S2.M)&&peutG("calendrier.regler")&&!enArchive()&&(typeof aCal==="undefined"||aCal.an!=="suiv")){
+    const b='<div class="barre-actions" id="calOffE5"><button class="btn sec" data-a="e5CalOff">Revenir au calendrier officiel '+esc(B.CALENDRIER_OFFICIEL_E5.annee)+'</button></div><p class="aide">Les périodes de cet établissement diffèrent du calendrier officiel '+esc(B.CALENDRIER_OFFICIEL_E5.annee)+'.</p>';
+    const k=h.indexOf('<h2>Jours fériés'); h=k>=0?h.slice(0,k)+b+h.slice(k):h+b; }
+  return h; };
+ACT.e5CalOff=async()=>{ const P=B.CALENDRIER_OFFICIEL_E5.periodes;
+  if(!await confirmer("Revenir au calendrier officiel ?",P.map(p=>p.lib+" : "+p.deb+" – "+p.fin).join(" ; ")+". Les billets et absences seront rangés d'après ces dates.","Revenir")) return;
+  fin(B.revenirCalendrierOfficiel(S2.M,S2.J,ctx())); };
+/* --- 508 : Passage et archives › Rechercher dans les archives --- */
+let idxArchE5=null;
+const vuePsg_e5=typeof vuePsg==="function"?vuePsg:null;
+if(vuePsg_e5) vuePsg=function(){ let h=vuePsg_e5.apply(this,arguments);
+  if(!enArchive()&&B.archivesListe(S2.M).some(a=>!a.horsAppareil)) h+='<h2 id="rarchE5">Rechercher dans les archives</h2><p class="aide">Anciens élèves des années archivées dans cet appareil. Un clic ouvre l\'année archivée, en consultation, sur la fiche de l\'élève.</p>'
+    +'<div class="barre-actions"><button class="btn sec" data-a="e5RechArch">Rechercher un ancien élève</button></div>';
+  return h; };
+ACT.e5RechArch=async()=>{
+  ouvrirFenetre("Rechercher dans les archives",'<div class="champ"><label for="ra_q">Nom ou matricule</label><input id="ra_q" autocomplete="off"></div><div id="ra_res"><p class="aide">Chargement des archives…</p></div>');
+  if(!idxArchE5) idxArchE5=await B.indexArchives(S2.C,S2.M);
+  const maj=()=>{ const z=$("ra_res"); if(!z) return; const q=$("ra_q").value; if(B.normNomEl(q).length<2){ z.innerHTML='<p class="aide">Tapez au moins deux lettres ('+idxArchE5.length+' inscription(s) dans les archives).</p>'; return; }
+    const l=B.chercherIndexArchives(idxArchE5,q);
+    z.innerHTML=l.length?'<div class="adm-liste">'+l.map(x=>'<button type="button" class="adm-li ra-li" data-an="'+esc(x.annee)+'" data-ins="'+esc(x.insId)+'"><span class="tx"><b>'+esc(x.nom)+'</b><small>'+esc(x.classe)+' en '+esc(x.annee)+(x.matricule?' · '+esc(x.matricule):'')+(x.depart?' · parti(e)':'')+'</small></span><span>›</span></button>').join("")+'</div>'
+      :'<p class="aide">Aucun ancien élève trouvé.</p>';
+    z.querySelectorAll(".ra-li").forEach(b=>{ b.onclick=async()=>{ fermerFenetre(); await ACT.archOuvrir(b); if(enArchive()&&S2.M.inscriptions[b.dataset.ins]) ouvrirFiche(b.dataset.ins); }; }); };
+  $("ra_q").oninput=maj; maj(); $("ra_q").focus();
+};
+/* --- 509 : registre des vérifications de bulletins --- */
+let verifsE5=null;
+const chargeAuth_e5=ADM_CHARGE.admAuth;
+ADM_CHARGE.admAuth=async()=>{ if(chargeAuth_e5) await chargeAuth_e5(); verifsE5=await lireVerifs(); };
+const LIB_RES_E5={auth:"Authentique",faux:"Faux ou modifié",noncert:"Établissement non certifié",ko:"Faux ou modifié",illisible:"Illisible"};
+function listeVerifsE5(){ const anc=Array.isArray(S2.M.verifications)?S2.M.verifications:[]; return (verifsE5||[]).concat(anc.map(x=>Object.assign({},x,{herite:true}))).sort((a,b)=>String(b.quand).localeCompare(String(a.quand))); }
+const rendAuth_e5=RENDUS_ADM.admAuth;
+RENDUS_ADM.admAuth=function(){ const h=rendAuth_e5.apply(this,arguments), l=listeVerifsE5();
+  const b='<h2 id="regVerifE5">Registre des vérifications'+(l.length?' ('+l.length+')':'')+'</h2>'+(estPrincipal()?'':'<p class="aide">Registre propre à ce poste : il n\'est pas transmis au poste principal.</p>')
+    +(l.length?'<div class="defile"><table class="tsaisie"><tr><th>Date</th><th>Résultat</th><th class="nomcol">Élève</th><th>Établissement</th><th>Vérifié par</th></tr>'
+      +l.slice(0,200).map(x=>'<tr><td>'+esc(dateHeureE5(x.quand))+'</td><td>'+esc(LIB_RES_E5[x.r]||x.r||"")+'</td><td class="nomcol">'+esc(x.nom||"—")+(x.classe?' ('+esc(x.classe)+')':'')+'</td><td>'+esc(x.etab||"")+'</td><td>'+esc(x.par||"")+'</td></tr>').join("")+'</table></div>'
+      +'<div class="barre-actions"><button class="btn sec" data-a="e5RegVerif">Imprimer le registre</button></div>':'<p class="aide">Aucune vérification pour le moment.</p>');
+  const i=h.lastIndexOf("</div></div>"); return i>0?h.slice(0,i)+b+h.slice(i):h+b; };
+ACT.e5RegVerif=()=>{ const l=listeVerifsE5().slice().reverse();
+  imprimerDoc(docE5("REGISTRE DES VÉRIFICATIONS DE BULLETINS","Arrêté le "+B.dateTxt(new Date()),
+    '<table class="creg"><tr><th>N°</th><th>Date et heure</th><th>Résultat</th><th>Élève</th><th>Établissement</th><th>Vérifié par</th></tr>'
+    +(l.length?l.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(dateHeureE5(x.quand))+'</td><td>'+esc(LIB_RES_E5[x.r]||x.r||"")+'</td><td>'+esc(x.nom||"—")+'</td><td>'+esc(x.etab||"")+'</td><td>'+esc(x.par||"")+'</td></tr>').join(""):'<tr><td colspan="6" style="text-align:center">Aucune vérification.</td></tr>')+'</table>'),true); };
+/* --- 510 : documents des postes --- */
+const LIB_SORTE_E5={envoi:"Envoi",paquet:"Paquet de mise à jour",installation:"Fichier d'installation",poste:"Poste",notes:"Notes"};
+function imprimerJournalEchE5(){ const l=B.journalEch(S2.M).slice().reverse();
+  imprimerDoc(docE5("JOURNAL DES ÉCHANGES ENTRE POSTES","Année scolaire "+(S2.M.annee.lib||""),
+    '<table class="creg"><tr><th>Date et heure (poste principal)</th><th>Poste</th><th>Fichier</th><th>Créé sur le poste le</th><th>Contenu</th><th>Décision</th><th>Observations</th></tr>'
+    +l.map(x=>'<tr><td>'+esc(dateHeureE5(x.quand))+'</td><td>'+esc(x.poste||"")+'</td><td>'+esc((LIB_SORTE_E5[x.sorte]||x.sorte||"")+(x.n?" n° "+x.n:""))+'</td><td>'+(x.cree?esc(dateHeureE5(x.cree)):"—")+'</td><td>'+esc(x.contenu||"")+'</td><td>'+esc(x.decision||"")+'</td><td>'+esc((x.obs||[]).join(" "))+(x.par?'<br><small>Par '+esc(x.par)+'</small>':'')+'</td></tr>').join("")
+    +'</table><p style="margin-top:4mm">'+l.length+' opération(s). L\'heure de réception est celle du poste principal ; l\'heure de création est celle de l\'appareil d\'origine.</p>'),true); }
+function imprimerCompteRenduE5(x){
+  const corps='<table class="creg"><tr><th style="width:34%">Poste</th><td>'+esc(x.poste||"")+'</td></tr><tr><th>Fichier</th><td>'+esc((LIB_SORTE_E5[x.sorte]||"")+" n° "+(x.n||""))+'</td></tr>'
+   +'<tr><th>Créé sur le poste le</th><td>'+esc(x.cree?dateHeureE5(x.cree):"—")+'</td></tr><tr><th>Reçu au poste principal le</th><td>'+esc(dateHeureE5(x.quand))+'</td></tr>'
+   +'<tr><th>Contenu du fichier</th><td>'+esc(x.contenu||"")+'</td></tr><tr><th>Décision</th><td>'+esc(x.decision||"")+'</td></tr></table>'
+   +((x.obs||[]).length?'<p style="margin-top:4mm"><b>Observations</b></p><ul>'+x.obs.map(o=>'<li>'+esc(o)+'</li>').join("")+'</ul>':'<p style="margin-top:4mm">Aucun conflit, aucune saisie mise en attente.</p>');
+  imprimerDoc(docE5("COMPTE RENDU D'INTÉGRATION","Travail à plusieurs — poste "+(x.poste||""),corps)); }
+const journalEch_e5=ACT.aJournalEch;
+ACT.aJournalEch=function(){ journalEch_e5.apply(this,arguments);
+  const l=B.journalEch(S2.M).slice().reverse(), z=$("fcorps")||document.querySelector("#fenetre .fcorps")||null;
+  const p=$("fpied"); if(p){ const b=document.createElement("button"); b.type="button"; b.className="btn sec"; b.id="e5ImpJE"; b.textContent="Imprimer le journal"; b.onclick=()=>{ fermerFenetre(); imprimerJournalEchE5(); }; p.insertBefore(b,p.firstChild); }
+  const ech=l.filter(x=>x.sorte==="envoi").slice(0,10);
+  if(ech.length){ const box=document.querySelector("#fenetre .adm-liste"); if(box){ const d=document.createElement("div"); d.className="barre-actions"; d.innerHTML='<span class="aide">Comptes rendus d\'intégration :</span>'+ech.map((x,i)=>'<button type="button" class="btn mini sec" data-cr="'+i+'">'+esc((x.poste||"")+" n° "+(x.n||""))+'</button>').join("");
+    box.parentNode.insertBefore(d,box); d.querySelectorAll("[data-cr]").forEach(b=>{ b.onclick=()=>{ fermerFenetre(); imprimerCompteRenduE5(ech[+b.dataset.cr]); }; }); } }
+};
+function libOpE5(o){ const M=S2.M, ins=o.chemin&&o.chemin[0]==="inscriptions"?M.inscriptions[o.chemin[1]]:null, eleve=ins?(M.eleves[ins.eleveId]||{}).nom:"";
+  const nomDe=(id)=>{ const i=M.inscriptions[id]; return i?(M.eleves[i.eleveId]||{}).nom||"":""; };
+  const v=o.obj||o.val||{}, el=eleve||(v.insId?nomDe(v.insId):"")||v.nom||"";
+  return {type:o.type||"",quand:o.quand||"",eleve:el,objet:v.no?"n° "+v.no:(v.total!==undefined?B.fcfa?B.fcfa(v.total):v.total:"")}; }
+const rendP2_e5=RENDUS_ADM.admPoste2;
+RENDUS_ADM.admPoste2=function(){ const h=rendP2_e5.apply(this,arguments), n=S2.M.secondaire?B.opsAEnvoyer(S2.M,S2.J).length:0; if(!n) return h;
+  const b='<div class="barre-actions"><button class="btn sec" data-a="e5NonTr">Imprimer les saisies non transmises ('+n+')</button></div><p class="aide">À remettre au chef d\'établissement si ce poste ne peut plus envoyer (passage d\'année, appareil en panne).</p>';
+  const i=h.lastIndexOf("</div></div>"); return i>0?h.slice(0,i)+b+h.slice(i):h+b; };
+ACT.e5NonTr=()=>{ const M=S2.M, S=M.secondaire, l=B.opsAEnvoyer(M,S2.J).map(libOpE5);
+  imprimerDoc(docE5("SAISIES NON TRANSMISES AU POSTE PRINCIPAL","Poste "+S.code+" — année "+(M.annee.lib||""),
+    '<p>Saisies faites sur le poste '+esc(S.code)+' ('+esc(S.lib||"")+') qui ne sont pas encore arrivées au poste principal.</p><table class="creg"><tr><th>N°</th><th>Date</th><th>Saisie</th><th>Élève</th><th>Objet</th></tr>'
+    +l.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.quand?dateHeureE5(x.quand):"")+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.eleve)+'</td><td>'+esc(x.objet)+'</td></tr>').join("")+'</table>')); };
 
 /* --- boutons fixes --------------------------------------------------- */
 document.addEventListener("DOMContentLoaded",function(){
