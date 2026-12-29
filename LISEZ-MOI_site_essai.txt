@@ -1,4 +1,4 @@
-Site d'essai de Burkindi 2.0.0 essai 11 (28/12/2026)
+Site d'essai de Burkindi 2.0.0 essai 12 (29/12/2026)
 Dépôt GitHub : edupayburkina2025-art/burkindi-essai — déposer les FICHIERS de ce dossier à la RACINE du dépôt
 (là où se trouve déjà index.html), pas le dossier lui-même. Remplacer les fichiers de même nom : index.html ET sw.js.
 Adresse : https://edupayburkina2025-art.github.io/burkindi-essai/ (Ctrl + F5 après 2 à 5 minutes).

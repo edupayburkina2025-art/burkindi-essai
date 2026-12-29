@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Burkindi 2.0.0 essai 11</title>
+<title>Burkindi 2.0.0 essai 12</title>
 <meta name="theme-color" content="#0F5A45">
 <script>/* aperçu 15.3 — thème choisi sur cet appareil (comme la 1.13.2), posé avant l'affichage pour éviter un éclair blanc */
 (function(){ var t="auto"; try{ t=localStorage.getItem("burkindi_theme")||"auto"; }catch(e){}
@@ -3223,6 +3223,64 @@ html.sombre{--ok9:#A5E3C0;--ok9f:#143626;--av9:#F3D58A;--av9f:#3A2D0B;--ko9:#F6B
 .pdfv-c.lc-att::after{content:"Préparation du texte…";position:fixed;left:50%;top:45%;transform:translateX(-50%);background:#0F5A45;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px}
 .lc-on .pdfv-b{background:var(--card);border-top:1px solid var(--line)}.lc-on .pdfv-l .btn{flex:1;min-width:0;min-height:46px;padding:6px 4px;white-space:nowrap}.lc-on .pdfv-l .btn.plein{flex:2}.lc-on .pdfv-b .lc-fin{min-height:40px;color:var(--ink)!important}
 .lc-g{position:fixed;inset:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:center;overflow:auto}.lc-g canvas{background:#fff;box-shadow:none}.lc-g.tour .lc-gi{transform:rotate(90deg)}.lc-g .btn{position:fixed;right:10px;bottom:10px;min-height:46px}.lc-g.tour .btn{left:10px;right:auto;transform:rotate(90deg);transform-origin:center;bottom:34px}
+}
+</style>
+<style id="stylesEssai12">/* Burkindi 2.0.0 essai 12 : chrono (569), lecture (574, 575), rapports des PP (571), QR (573), fiches des codes (576), téléphone (578-580). */
+@media screen{
+/* 578 : un bouton qui ne sert pas encore reste lisible */
+.btn:disabled,.btn[disabled]{background:#E4E7E2;color:#4A544D;border:1px solid #C5CBC4;opacity:1;box-shadow:none}html.sombre .btn:disabled,html.sombre .btn[disabled]{background:#2C3430;color:#C3CCC5;border-color:#48524C}
+.pdfv .btn[disabled]{background:transparent;color:#AEB8B1;border-color:#4d5852}.pdfv.lc-on .btn[disabled]{color:var(--ink-soft);border-color:var(--line)}
+/* 579 : en-tête fixe */
+.ens2.t12{padding-top:calc(66px + env(safe-area-inset-top,0px))}
+.t12 .e2-bande{position:fixed;left:0;right:0;top:0;z-index:55;border-radius:0;padding:calc(9px + env(safe-area-inset-top,0px)) 12px 9px;margin:0;box-shadow:0 1px 6px rgba(0,0,0,.18)}.t12 .e2-bande .e2-l1{max-width:616px;margin:0 auto;gap:8px}
+.t12 .e2-lg{width:34px;height:34px;font-size:16px}.t12 .e2-ic{width:42px;height:40px;position:relative}
+.e2-t12{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.e2-t12 b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.e2-t12 .e2-et{flex:none;font-size:16px;font-weight:700;opacity:1}.e2-t12 b+.e2-et{font-size:13.5px;font-weight:400;opacity:.92}.e2-t12 small{font-size:13.5px;opacity:.92}.e2-t12 .e2-sel{max-width:100%;font-size:15px;padding:2px 4px}
+.t12 .e2-menu{position:fixed;z-index:56;top:calc(62px + env(safe-area-inset-top,0px));right:10px;left:auto;width:min(330px,calc(100vw - 20px));margin:0;box-shadow:0 6px 22px rgba(0,0,0,.25);max-height:70vh;overflow:auto}
+.e2-sal12{padding:2px 14px 0}.e2-sal12 .e2-bj{color:var(--ink);font-size:20px;margin-top:4px}.e2-sal12 .e2-dt{color:var(--ink-soft);font-size:14.5px;opacity:1}.e2-sal12 .e2-per{background:none;color:var(--ink-soft);padding:0;margin-top:2px;font-size:14.5px}.e2-sal12 .e2-jr{background:var(--vert-clair);color:var(--vert)}
+/* 580 : accueil */
+.e2-n12{background:var(--card);border-left:6px solid #E0A526;border-radius:14px;padding:13px;margin:10px 0 12px;box-shadow:0 1px 4px rgba(0,0,0,.12)}.e2-n12 .e2-lb{color:var(--vert);font-weight:700;font-size:13.5px}.e2-n12 .e2-cl{font-size:19px;font-weight:700;margin:3px 0}.e2-n12 .e2-sl{font-size:15px;color:var(--ink-soft)}
+.e2-b12{display:flex;gap:9px;margin-top:11px!important}.e2-b12 .btn{flex:1;min-width:0;min-height:48px;padding:8px 6px;margin:0;font-size:15.5px;white-space:nowrap}.e2-b12 .btn em{background:#B42318;color:#fff;border-radius:20px;padding:1px 8px;font-style:normal;font-size:13.5px;margin-left:3px}
+.e2-pg .e2-b12 .btn{font-size:14.5px;padding:8px 3px;letter-spacing:-.01em;flex:1 1 auto}
+
+.e2-d12{display:block;width:100%;min-height:48px;margin-top:11px!important}
+.e2-g12{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.e2-g12 button{position:relative;background:var(--card);border:0;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:11px 8px;min-height:92px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-width:0}.e2-g12 svg{width:26px;height:26px;stroke:var(--vert);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.e2-g12 b{display:block;font-size:14.5px;letter-spacing:-.025em;margin-top:4px;white-space:nowrap}.e2-g12 span{display:block;font-size:14px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.e2-g12 em{position:absolute;right:8px;top:9px;background:#B42318;color:#fff;border-radius:20px;font-style:normal;font-weight:700;font-size:13.5px;padding:1px 8px}
+.ens-bas button span{white-space:nowrap}.e2-ch12{display:block;width:100%;margin:8px 0;min-height:48px}.e2-dw12 .e2-not{box-shadow:none;border:0;padding:0;margin:0}
+.e2-c12{padding-top:10px}.e2-ou12{margin:4px 0;font-size:15px}
+@media(max-width:350px){.e2-b12{gap:6px}.e2-n12 .e2-b12 .btn{font-size:14px;padding:8px 2px;letter-spacing:-.02em}.e2-g12{gap:6px}.e2-g12 button{padding:11px 5px}.e2-g12 b{font-size:11.8px;letter-spacing:-.035em}.e2-g12 span{font-size:13px}}@media(min-width:351px) and (max-width:379px){.e2-g12 button{padding:11px 6px}.e2-g12 b{font-size:13.2px}.e2-g12 span{font-size:13px}}
+/* barre « Envoyer » : fixe seulement quand il y a quelque chose à envoyer */
+.ens2:has(+ .e2-envbas .btn[disabled]){padding-bottom:8px}.e2-envbas:has(.btn[disabled]){position:static;background:none;padding:0 12px 96px}
+/* 579 : un nom de fichier long revient à la ligne ; dans l'éditeur, le titre prend toute la largeur */
+.e2-pdf{min-width:0}.e2-pdf>span,.e2-pdf b{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}.e2-corps{overflow-wrap:break-word}
+@media(max-width:620px){#pgEd .e2-pgr{grid-template-columns:auto minmax(0,1fr) auto auto}#pgEd .e2-pgr:not(.e2-pgp) input:not(.e2-pgh){grid-column:1/-1;order:9;min-height:44px}#pgEd .e2-pgr .e2-pgh{width:64px;justify-self:end}#pgEd .e2-pgr:not(.e2-n1):not(.e2-n2):not(.e2-n3) input{order:9}#pgEd .e2-pgr.e2-pgp{grid-template-columns:auto 56px auto 56px minmax(0,1fr)}#pgEd .e2-pgr.e2-pgp .e2-pgh{width:56px}}
+/* 569 : chrono */
+.ch12{flex:none;min-width:44px;min-height:38px;border:1.5px solid rgba(255,255,255,.65);border-radius:11px;background:rgba(0,0,0,.18);color:#fff;font:inherit;font-weight:800;font-size:18px;padding:3px 11px;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}.ch12.j{background:#F5C542;color:#1d1d1d;border-color:#F5C542}.ch12.f{background:#B42318;border-color:#B42318;color:#fff;font-size:15px}
+.pdfv-h>#pdfvT{min-width:0;flex:1}
+/* 575 : seul le cours s'agrandit */
+.pdfv{touch-action:pan-x pan-y}.pdfv-c,.pdfv-c.lc{touch-action:pan-x pan-y;overscroll-behavior:contain}.pdfv-b,.pdfv-h,.pdfv .lc-m{touch-action:manipulation}
+/* 574 : formules */
+.lc-im canvas{max-width:none}div.lc-im{overflow-x:auto}button.lc-im canvas{max-width:100%}.lc-fr{white-space:nowrap}.lc-fr canvas{margin:0 .08em;background:transparent;border-radius:0;mix-blend-mode:multiply}div.lc-im canvas{background:transparent;border-radius:0;mix-blend-mode:multiply}html.sombre .lc-fr canvas,html.sombre div.lc-im canvas{filter:invert(1);mix-blend-mode:screen}.pdfv-c.lc{isolation:isolate}
+/* 571 : rapports des PP */
+.r12-k{font:inherit;color:inherit;text-align:left;cursor:pointer;border:2px solid var(--vert)!important}.r12-k em{font-style:normal;font-weight:700;color:var(--vert);white-space:nowrap}.r12-f{margin:10px 0}.r12-tout{width:100%}
+.r12-l{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}.r12-c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.r12-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.r12-h b{display:block;font-size:17px}.r12-h small{font-size:14px;color:var(--ink-soft)}.r12-b{display:flex;gap:8px;margin-top:10px}.r12-b .btn{flex:1;margin:0;min-height:44px}
+.vf12{position:fixed;inset:0;z-index:90;background:#E4E7E2;color:#1d1d1d;display:flex;flex-direction:column}.vf12-h{background:#0F5A45;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 14px;font-size:17px}.vf12-x{background:none;border:0;color:#fff;font-size:22px;min-width:46px;min-height:44px;cursor:pointer}.vf12-c{flex:1;overflow:auto;padding:8px;-webkit-overflow-scrolling:touch}.vf12-z{width:764px;margin:0 auto}.vf12-z .bfeuille{background:#fff;padding:14mm 12mm;margin:0 0 12px;box-shadow:0 1px 5px rgba(0,0,0,.3);box-sizing:border-box;color:#000}.vf12-b{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #ccc}.vf12-b .btn{flex:1 1 0;min-width:0;width:auto;margin:0;min-height:46px;padding:8px 6px}.vf12-b .vf12-k{flex:none;width:46px}.vf12-z .b2-feuilles{width:auto;zoom:1;padding:0;border:0;background:none}@media(max-width:620px){.vf12-z .bfeuille{padding:7mm 5mm}}.vf12-z .bfeuille .bfic{width:auto!important;padding:0!important;margin:0!important;min-height:0!important}body.vf12-on{overflow:hidden}
+/* 573 : QR */
+.q12{border:1.5px solid #E3B341;background:#FFF7DF;color:#3b2f05;border-radius:12px;padding:12px 13px;margin:12px 0}.q12.ok{border-color:#7FB79A;background:#E8F5EC;color:#12382B}.q12>b{font-size:17px;display:block;margin-bottom:4px}.q12 p{margin:4px 0;font-size:15px}.q12-l{display:flex;gap:9px;padding:4px 0;font-size:15px;line-height:1.35}.q12-l i{font-style:normal;font-weight:800;width:18px;flex:none}.q12-l.ok i{color:#0F5A45}.q12-l.no i{color:#B42318}.q12 .btn{width:100%;max-width:420px;margin:8px 0 0;min-height:46px}
+html.sombre .q12{background:#3A3115;color:#F6E7B8;border-color:#8A7226}html.sombre .q12.ok{background:#17382C;color:#D5EFE1;border-color:#3E7A5F}html.sombre .q12-l.ok i{color:#8FDDB6}html.sombre .q12-l.no i{color:#FF9C90}
+}
+/* 576 : deux fiches de code entières par page */
+@media print{
+#zone-impression .courrier.l5fc.l5demi:not(.del):not(.comm):not(.regdoc){min-height:0;height:auto;break-inside:avoid;page-break-inside:avoid;page-break-after:auto;break-after:auto}
+#zone-impression .fc12{break-inside:avoid;page-break-inside:avoid}#zone-impression .fc12.saut{break-before:page;page-break-before:always}
+#zone-impression .fc12 .courrier.l5fc.l5demi:not(.del):not(.comm):not(.regdoc){height:131mm;overflow:hidden}#zone-impression .fc12 .coupe{margin:1mm 0 3mm}#zone-impression .fc12>.coupe:last-child{display:none}
+#zone-impression .l5demi .cent{font-size:7.5pt!important;line-height:1.15!important;margin-bottom:0!important}#zone-impression .l5demi .cent *{font-size:inherit!important;line-height:1.15!important;margin-top:0!important;margin-bottom:0!important}
+#zone-impression .l5demi .ctitre{margin:2mm auto 2.5mm!important;padding-top:1.2mm!important;padding-bottom:1.2mm!important}#zone-impression .l5demi .l5etapes{margin-bottom:1.5mm}#zone-impression .l5demi .l5etapes li{margin-bottom:.6mm;line-height:1.3}#zone-impression .l5demi .l5conf{line-height:1.3;margin:0}#zone-impression .l5demi .l5code{margin:2mm 0;padding-top:1.5mm;padding-bottom:1.5mm}#zone-impression .l5demi .l5fct{margin-bottom:2mm}#zone-impression .l5demi .l5fct td,#zone-impression .l5demi .l5fct th{padding-top:.9mm;padding-bottom:.9mm}
+}
+/* 577 : progression sur papier */
+@media print{
+#zone-impression .prog12{font-family:"Times New Roman",Times,serif;font-size:10.5pt}#zone-impression .prog12t{width:100%;table-layout:fixed}#zone-impression .prog12t th{font-size:10pt}#zone-impression .prog12t td{font-size:10pt;line-height:1.25;padding:.8mm 1.2mm;vertical-align:top;overflow-wrap:anywhere}#zone-impression .prog12t tr{break-inside:avoid;page-break-inside:avoid}#zone-impression .prog12t thead{display:table-header-group}
+#zone-impression .prog12t td.dt12{font-size:9.3pt;white-space:nowrap;padding-left:.4mm;padding-right:.4mm;overflow-wrap:normal}#zone-impression .prog12 .ent4{display:flex;justify-content:space-between;gap:6mm}
+#zone-impression .prog12t td.vide{border-top-color:transparent}#zone-impression .prog12t td.tr12{font-weight:700}#zone-impression .prog12t tr.ev12 td:nth-child(n+4){background:#EEEEEE;-webkit-print-color-adjust:exact;print-color-adjust:exact}#zone-impression .prog12t .sq12{margin-bottom:.6mm}#zone-impression .prog12t .le12{padding-left:2.5mm}#zone-impression .prog12t tr.nt12 td{border-top:1.2pt solid #000}
+#zone-impression .sig12{display:flex;justify-content:space-between;gap:6mm;margin-top:6mm;break-inside:avoid;page-break-inside:avoid;font-size:10.5pt}#zone-impression .sig12>div{flex:1;text-align:center}#zone-impression .sig12 i{display:block;height:18mm}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6B45"><link rel="apple-touch-icon" href="icone-apple-180.png"></head>
@@ -10368,6 +10426,7 @@ function assiduiteDe(M,cid,t){
   return {n:els.length,aN:aN,parEl:els.length?aN/els.length:0,cm:cm,av:av};
 }
 function analysePP(M,cid,t,o){
+  if(!(o&&o.c112)) return analysePP12(M,cid,t,o,o&&o.v);   /* 570 (essai 12) : une rédaction par classe */
   const c=M.classes[cid]; if(!c||!coefsPrets(M,c)) return {txt:"",pistes:[]};
   const st=statsDeC(M,cid,t,o), cl=st.cl; if(!cl.length) return {txt:"",pistes:[]};
   const E=statsEtabC(M,t,o), r=tx(st.reuT,st.evalues), rE=tx(E.reuT,E.evalues), P=[], pistes=new Set();
@@ -10460,6 +10519,7 @@ function analysePV(M,t,o){
   return P.join("\n\n");
 }
 function synthesePV(M,t,o){
+  if(!(o&&o.c112)) return synthesePV12(M,t,o,o&&o.v);   /* 570, Q195 a */
   const R=resultatsConseil(M,t,o), st=R.st; if(!st.n) return "";
   const L=R.lignes.filter(l=>l.pret&&l.st.n).map(l=>({c:l.c,r:tx(l.st.reuT,l.st.n)})).sort((a,b)=>b.r-a.r);
   const r=tx(st.reuT,st.n), P=[];
@@ -10727,7 +10787,7 @@ function graphesStat(M,cid,t,o){
 function enFlotC(h){ return h.replace('<div class="bfic">','<div class="bfic flot">'); }
 /* le rapport imprimé et ses annexes (liste par ordre de mérite, fiche statistique), comme la 1.12 */
 function rapportPPFeuilles(M,cid,t,o){
-  const c=M.classes[cid], h=rapportPPHTML(M,cid,t,o);
+  const c=M.classes[cid], h0=rapportPPHTML(M,cid,t,o), h=Number(t)===1&&!(o&&o.c112)?h0.replace(/(<div class="sc">)([3-9])\. /g,(m,a,n)=>a+(Number(n)-1)+". "):h0;   /* 572 (essai 12) : au 1er trimestre, pas de titre 2 (évolution) : les suivants se suivent */
   if(!coefsPrets(M,c)||!classement(M,cid,t).length) return '<div class="bfeuille por flot">'+h+'</div>';
   return '<div class="bfeuille por flot">'+h+'</div>'
    +'<div class="bfeuille por flot saut">'+enFlotC(meriteHTML(M,cid,t,o))+'</div>'
@@ -11286,6 +11346,109 @@ function docxListeEleves(M,q){
     {nom:"word/document.xml",data:doc}]);
 }
 const MIME_XLSX="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", MIME_DOCX="application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+/* ======================================================================
+   Burkindi 2.0.0 essai 12 — 67d_redactions.js : point 570 (Q192 a, Q195 a).
+   Analyse proposée au professeur principal : même profondeur qu'avant (niveau, évolution, répartition, matières,
+   filles et garçons, assiduité, conclusion), mais écrite autrement pour chaque classe.
+   Chaque phrase = un début (6 choix) et une suite (5 choix) : 30 phrases différentes. Deux classes voisines n'ont jamais
+   la même, jusqu'à 30 classes. L'ordre des parties change ; le fait le plus marquant vient en premier.
+   Rien n'est inventé : chaque phrase repose sur un chiffre calculé ; les causes ne sont jamais affirmées.
+   L'ancienne rédaction (1.12.2) reste pour les essais de concordance (option o.c112).
+   ====================================================================== */
+/* début n° x (6 choix) et suite (n choix, jamais un multiple de 7) : 6 × n couples tous différents */
+function duo12(x,A,Z){ const a=x%A.length; return A[a]+Z[(x+Math.floor(x/A.length))%Z.length]; }
+function maj12(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function que12(s){ return /^(un|une|aucun|aucune|onze)\b/.test(s)?"qu'"+s:"que "+s; }
+function analysePP12(M,cid,t,o,v){
+  const c=M.classes[cid]; if(!c||!coefsPrets(M,c)) return {txt:"",pistes:[]};
+  const st=statsDeC(M,cid,t,o), cl=st.cl; if(!cl.length) return {txt:"",pistes:[]};
+  const E=statsEtabC(M,t,o), r=tx(st.reuT,st.evalues), rE=tx(E.reuT,E.evalues), pistes=new Set(), C="la "+c.code, T=libTrim(t), Tp=t>1?libTrim(t-1):"";
+  const rangC=Math.max(0,classesConseil(M).findIndex(x=>x.id===cid)), base=rangC+(Number(t)||1)*3+(Number(v)||0)*17; let pas=0; const D2=(A,Z)=>duo12(base+(pas+=5),A,Z);
+  const memes=E.lignes.filter(l=>l.pret&&l.s.evalues&&l.c.niveau===c.niveau), plusieurs=E.lignes.filter(l=>l.pret&&l.s.evalues).length>1, pl=(n,s,p)=>n>1?p:s, S={}, poids={};
+  /* 1. niveau d'ensemble */
+  { const N=nbL(st.evalues,"élève classé","élèves classés"), m=n2(st.moyT), R=fx(r), reu=nbL(st.reuT,"élève"); pas=0; let p=D2(
+      ['Au '+T+', '+C+', avec '+N+',','Avec '+N+', '+C,maj12(C)+' ('+N+')','Sur l\'ensemble du '+T+', '+C+', qui regroupe '+N+',','À l\'heure du bilan, '+C+', pour '+N+',',maj12(C)+', qui compte '+N+' au '+T+','],
+      [' obtient une moyenne générale de '+m+' et un taux de réussite de '+R+' %.',' affiche '+R+' % de réussite, pour une moyenne générale de '+m+'.',st.reuT?' termine à '+m+' de moyenne ; '+reu+' '+pl(st.reuT,'y a','y ont')+' 10 ou plus, soit '+R+' %.':' termine à '+m+' de moyenne ; aucun élève n\'y a 10 ou plus.',' présente un taux de réussite de '+R+' % et une moyenne de classe de '+m+'.',' atteint '+m+' de moyenne, avec '+R+' % de réussite.']);
+    const q=qualTaux(r), d=rE===null?0:r-rE, e=fx(Math.abs(d)), X=fx(rE===null?0:rE);
+    p+=' '+D2(['Ces résultats sont '+q,'On peut qualifier ces résultats de '+q,'Le conseil peut tenir ces résultats pour '+q,'Dans l\'ensemble, ces résultats apparaissent '+q,'Au regard de ces chiffres, les résultats sont '+q,'Ce sont là des résultats '+q],
+      !plusieurs||rE===null?['.']:Math.abs(d)<3?[', au niveau de l\'établissement ('+X+' %).',' et proches de la moyenne de l\'établissement ('+X+' %).',' ; l\'établissement est à '+X+' %, soit presque autant.',', sans écart notable avec l\'établissement ('+X+' %).',' : la classe suit la moyenne de l\'établissement ('+X+' %).']
+      :d>0?[', '+e+' points au-dessus de l\'établissement ('+X+' %).',' : la classe dépasse l\'établissement ('+X+' %) de '+e+' points.',' ; l\'établissement s\'arrête à '+X+' %, soit '+e+' points de moins.',', avec '+e+' points d\'avance sur l\'établissement ('+X+' %).',' ; l\'avance sur l\'établissement ('+X+' %) est de '+e+' points.']
+      :[', '+e+' points en dessous de l\'établissement ('+X+' %).',' : il manque '+e+' points à la classe pour rejoindre l\'établissement ('+X+' %).',' ; l\'établissement est à '+X+' %, soit '+e+' points de plus.',', avec '+e+' points de retard sur l\'établissement ('+X+' %).',' ; le retard sur l\'établissement ('+X+' %) est de '+e+' points.']);
+    if(plusieurs&&rE!==null&&memes.length>1){ const tri=memes.slice().sort((a,b)=>tx(b.s.reuT,b.s.evalues)-tx(a.s.reuT,a.s.evalues)), rg=tri.findIndex(l=>l.c.id===c.id)+1, nb=memes.length, w=rg===1?'premier rang':rg===nb?'dernier rang':ordi(rg)+' rang', nv=c.niveau;
+      p+=' '+D2(['Parmi les '+nbL(nb,"classe")+' de '+nv,'Au sein du niveau '+nv,'Comparée aux autres classes de '+nv,'Sur les '+nbL(nb,"classe")+' de '+nv,'Dans l\'ordre des classes de '+nv,'Pour le niveau '+nv],[', elle se place au '+w+'.',', '+C+' arrive au '+w+'.',', elle occupe le '+w+'.',', son taux de réussite la met au '+w+'.',', elle vient au '+w+'.']); }
+    S.niveau=p; poids.niveau=0; }
+  /* 2. évolution */
+  if(t>1){ const pr=statsDeC(M,cid,t-1,o); if(pr.evalues){ pas=20;
+      const rp=tx(pr.reuT,pr.evalues), dm=st.moyT-pr.moyT, dr=r-rp, a=fx(rp), b=fx(r), ma=n2(pr.moyT), mb=n2(st.moyT), A=['Par rapport au '+Tp,'Depuis le '+Tp,'D\'un trimestre à l\'autre','En comparaison du '+Tp,'Si l\'on remonte au '+Tp,'Entre le '+Tp+' et le '+T], w=dr>=0?(dr>=10?'une nette progression':'une progression'):(dr<=-10?'un net recul':'un léger recul');
+      let p=D2(A,Math.abs(dr)<3&&Math.abs(dm)<0.3&&a===b?[', le taux de réussite ne change pas : '+b+' %.',', la réussite est la même, à '+b+' %.',', on retrouve exactement '+b+' % de réussite.',', la classe se maintient à '+b+' % de réussite.',', la part des élèves qui réussissent reste de '+b+' %.']:Math.abs(dr)<3&&Math.abs(dm)<0.3?[', les résultats ne bougent guère : '+a+' % de réussite, puis '+b+' %.',', la situation reste stable, de '+a+' % à '+b+' % de réussite.',', on ne relève pas de changement marqué ('+a+' %, puis '+b+' %).',', le taux de réussite se maintient : '+a+' %, puis '+b+' %.',', la classe garde le même niveau, avec '+b+' % contre '+a+' %.']
+        :[', on note '+w+' : la réussite passe de '+a+' % à '+b+' % et la moyenne de '+ma+' à '+mb+'.',', la classe connaît '+w+', de '+a+' % à '+b+' % de réussite (moyenne : '+ma+', puis '+mb+').',', les chiffres marquent '+w+' ; le taux va de '+a+' % à '+b+' %, la moyenne de '+ma+' à '+mb+'.',', le bilan fait apparaître '+w+' : '+b+' % de réussite contre '+a+' %, et '+mb+' de moyenne contre '+ma+'.',', '+w+' se dessine, avec un taux passé de '+a+' % à '+b+' % et une moyenne passée de '+ma+' à '+mb+'.']);
+      if(pr.nF&&pr.nG&&st.nF&&st.nG){ const dF=tx(st.reuF,st.nF)-tx(pr.reuF,pr.nF), dG=tx(st.reuG,st.nG)-tx(pr.reuG,pr.nG), sg=x=>Math.abs(x)<.05?'0 point':(x>=0?'+':'−')+fx(Math.abs(x))+(Math.abs(x)<2?' point':' points');
+        pas=30; if(Math.abs(dF-dG)>=8){ const z=(f,g,sf,sG)=>[' ('+sf+', contre '+sG+' pour les '+g+').',' : '+sf+', et '+sG+' chez les '+g+'.',', avec '+sf+' ; les '+g+' sont à '+sG+'.',' : '+sf+' contre '+sG+'.',', soit '+sf+' quand les '+g+' font '+sG+'.'];
+          if(dF>=0&&dG>=0){ const f=dF>dG?'filles':'garçons', g=dF>dG?'garçons':'filles'; p+=' '+D2(['Cette hausse profite surtout aux '+f,'Ce sont les '+f+' qui progressent le plus','Le gain est plus net chez les '+f,'Les '+f+' avancent davantage','La progression est d\'abord celle des '+f,'L\'amélioration se voit surtout chez les '+f],z(f,g,sg(Math.max(dF,dG)),sg(Math.min(dF,dG)))); }
+          else if(dF<0&&dG<0){ const f=dF<dG?'filles':'garçons', g=dF<dG?'garçons':'filles'; p+=' '+D2(['Ce recul touche surtout les '+f,'Les '+f+' reculent davantage','La baisse est plus forte chez les '+f,'Ce sont les '+f+' qui perdent le plus','Le repli est d\'abord celui des '+f,'La baisse se voit surtout chez les '+f],z(f,g,sg(Math.min(dF,dG)),sg(Math.max(dF,dG)))); }
+          else p+=' '+D2(['Filles et garçons n\'évoluent pas dans le même sens','Les évolutions divergent selon le genre','Les deux groupes suivent des chemins opposés','L\'évolution n\'est pas la même pour tous','Un groupe avance quand l\'autre recule','Le mouvement s\'inverse selon le genre'],[' : '+sg(dF)+' pour les filles, '+sg(dG)+' pour les garçons.',' (filles '+sg(dF)+', garçons '+sg(dG)+').',', avec '+sg(dF)+' chez les filles et '+sg(dG)+' chez les garçons.',' ; les filles sont à '+sg(dF)+', les garçons à '+sg(dG)+'.',' : les garçons à '+sg(dG)+', les filles à '+sg(dF)+'.']); } }
+      pas=40; const ec=x=>{ const g=bulletin(M,x.ins,t-1); return g&&g.gen!==null?x.moy-g.gen:0; }, H=cl.filter(x=>ec(x)>=1.5).length, Q=cl.filter(x=>ec(x)<=-1.5).length;
+      if(H||Q){ const hN=nbL(H,"élève"), qN=nbL(Q,"élève"), hG=hN+pl(H,' gagne',' gagnent'), qP=qN+pl(Q,' perd',' perdent');
+        p+=' '+D2(['Élève par élève','Sur le plan individuel','Au cas par cas','Dans le détail','Pour chaque élève pris à part','Si l\'on suit chaque élève'],H&&Q?[', '+hG+' au moins 1,5 point de moyenne, tandis que '+qP+' au moins autant.',', '+qP+' au moins 1,5 point et '+hG+' au moins autant.',' : au moins 1,5 point de plus pour '+hN+', au moins 1,5 point de moins pour '+qN+'.',', on compte '+hN+' en hausse et '+qN+' en baisse d\'au moins 1,5 point.',', la moyenne monte d\'au moins 1,5 point pour '+hN+' et descend d\'autant ou plus pour '+qN+'.']
+          :H?[', '+hG+' au moins 1,5 point de moyenne.',' : au moins 1,5 point de plus pour '+hN+'.',', on compte '+hN+' en hausse d\'au moins 1,5 point.',', la moyenne monte d\'au moins 1,5 point pour '+hN+'.',', la hausse est d\'au moins 1,5 point pour '+hN+'.']
+          :[', '+qP+' au moins 1,5 point de moyenne.',' : au moins 1,5 point de moins pour '+qN+'.',', on compte '+qN+' en baisse d\'au moins 1,5 point.',', la moyenne descend d\'au moins 1,5 point pour '+qN+'.',', la baisse est d\'au moins 1,5 point pour '+qN+'.']); }
+      if(dr<=-5) pistes.add(1); S.evolution=p; poids.evolution=Math.abs(dr)/8; } }
+  /* 3. répartition */
+  { pas=60; const proches=cl.filter(x=>x.moy>=9&&x.moy<10).length, sous7=cl.filter(x=>x.moy<7).length, haut=cl.filter(x=>x.moy>=14).length, med=n2(cl[Math.floor(cl.length/2)].moy), hN=nbL(haut,"élève"), pN=nbL(proches,"élève"), sN=nbL(sous7,"élève");
+    let p=D2(['La moitié de la classe dépasse '+med,'Une moitié des élèves se situe au-dessus de '+med,'La moyenne du milieu de classement est de '+med,'La classe se partage en deux moitiés autour de '+med,'Un élève sur deux a plus de '+med,'Le classement se coupe en deux à '+med],
+      haut?[' ; '+hN+pl(haut,' a',' ont')+' au moins 14 de moyenne.',', et '+hN+pl(haut,' atteint ou dépasse',' atteignent ou dépassent')+' 14.',' ; en tête, '+hN+pl(haut,' obtient',' obtiennent')+' 14 ou plus.',', avec '+hN+' à 14 ou plus.',' ; '+hN+pl(haut,' se détache',' se détachent')+' avec 14 ou plus.']:[' ; aucun élève n\'atteint 14.',', sans moyenne de 14 ou plus.',' ; la barre de 14 n\'est pas atteinte.',', et personne n\'arrive à 14.',' ; aucune moyenne n\'est à 14 ou plus.']);
+    pas=65; if(proches) p+=' '+D2([maj12(pN)+pl(proches,' est',' sont')+' tout près de la moyenne, entre 9 et 10','Entre 9 et 10, il manque moins d\'un point à '+pN,maj12(pN)+pl(proches,' manque',' manquent')+' la moyenne de moins d\'un point','Juste sous la barre, entre 9 et 10, on trouve '+pN,'La tranche de 9 à 10 compte '+pN,'Moins d\'un point sépare '+pN+' de la moyenne'],[' ; un appui ciblé peut suffire.',' : c\'est là que l\'effort peut payer le plus vite.',' ; avec un accompagnement, '+pl(proches,'il peut','ils peuvent')+' la franchir.',' : une aide ciblée est à prévoir en priorité.',' ; un suivi régulier peut faire la différence.']);
+    pas=70; if(sous7) p+=' '+D2([maj12(sN)+pl(sous7,' a',' ont')+' moins de 7','Avec moins de 7, '+sN+pl(sous7,' est',' sont')+' en grande difficulté','La situation '+(sous7===1?'d\'un élève':'de '+sN)+', sous 7, est préoccupante','Plus bas, '+sN+pl(sous7,' n\'atteint',' n\'atteignent')+' pas 7','En fin de classement, '+sN+pl(sous7,' reste',' restent')+' sous 7','On compte aussi '+sN+' sous 7 de moyenne'],[' : un suivi rapproché s\'impose.',' ; un entretien avec '+pl(sous7,'la famille','chaque famille')+' serait utile.',', ce qui appelle un suivi individuel.',' : '+pl(sous7,'ce cas est à examiner de près.','ces cas sont à examiner un par un.'),' ; un accompagnement particulier est nécessaire.']);
+    if(proches>=3) pistes.add(4); if(sous7||cl.some(x=>x.moy<10)) pistes.add(1); S.repartition=p; poids.repartition=0; }
+  /* 4. matières */
+  const D=parDisc(M,cid,t), fortes=D.filter(x=>x.moy>=12&&!estMatiereEPS(x.lib)).sort((a,b)=>b.moy-a.moy).slice(0,3), faibles=D.filter(x=>x.moy<10).sort((a,b)=>a.moy-b.moy), nm=x=>minus(nomDisc(M,x.lib)), avec=L=>listeFr(L.map(x=>nm(x)+' ('+n2(x.moy)+')')), lourdes=faibles.filter(x=>x.coef>=3);
+  { pas=80; let p; const L=avec(faibles), Zf=[' ; à l\'inverse, la moyenne de classe reste sous 10 en '+L+'.',', mais la classe n\'atteint pas 10 en '+L+'.',' ; les difficultés se concentrent en '+L+'.',', alors que les moyennes sont insuffisantes en '+L+'.',' ; il faut progresser en '+L+'.'];
+    if(!fortes.length&&!faibles.length) p=D2(['Aucune matière ne se détache','Les matières se tiennent','Le niveau est régulier d\'une matière à l\'autre','Les résultats par matière sont homogènes','Matière par matière, la classe est régulière','Il n\'y a ni point fort ni point faible marqué'],[' : hors éducation physique, toutes les moyennes de classe sont entre 10 et 12.',', avec des moyennes de classe comprises entre 10 et 12, hors éducation physique.',' ; hors éducation physique, tout se joue entre 10 et 12.',' (moyennes de 10 à 12, éducation physique mise à part).',' : de 10 à 12 partout, sauf en éducation physique.']);
+    else if(fortes.length){ const F=avec(fortes); p=D2(['La classe réussit le mieux en '+F,'Ses points forts se trouvent en '+F,'Les meilleures moyennes sont obtenues en '+F,'C\'est en '+F+' que la classe est la plus à l\'aise','Les élèves sont à leur avantage en '+F,'On relève de bons résultats en '+F],faibles.length?Zf:[' ; aucune matière n\'est sous 10.',', et toutes les matières sont à 10 ou plus.',' ; partout ailleurs, la moyenne de classe est atteinte.',', sans matière en dessous de 10.',' ; la moyenne est atteinte dans chaque matière.']); }
+    else p=D2(['Hors éducation physique, aucune matière n\'arrive à 12','La classe n\'a pas de matière à 12 ou plus, éducation physique mise à part','Aucun point fort ne se dégage, hors éducation physique','Hors éducation physique, les moyennes de classe restent sous 12','En dehors de l\'éducation physique, aucune moyenne de classe n\'atteint 12','On ne relève pas de matière forte (12 ou plus), hors éducation physique'],[' ; la moyenne de classe est même sous 10 en '+L+'.',', et la classe reste sous 10 en '+L+'.',' ; les difficultés se concentrent en '+L+'.',', et les moyennes sont insuffisantes en '+L+'.',' ; il faut d\'abord progresser en '+L+'.']);
+    if(faibles.length){ pistes.add(0); pistes.add(2);
+      pas=90; if(lourdes.length){ const X=listeFr(lourdes.map(nm)), co=lourdes.length>1?'des coefficients élevés':'du coefficient '+lourdes[0].coef; p+=' '+D2(['La faiblesse en '+X+' pèse sur la moyenne générale','Les notes en '+X+' tirent la moyenne vers le bas','Il faut d\'abord agir en '+X,'La priorité est de se redresser en '+X,'Un effort en '+X+' serait le plus payant','Le retard en '+X+' coûte cher à la classe'],[', en raison '+co+'.',' : c\'est l\'effet '+co+'.',', compte tenu '+co+'.',' ; c\'est la conséquence '+co+'.',', vu le poids '+co+'.']); } }
+    let pire=0; if(t>1){ const ch=D.filter(x=>x.prec!==null&&x.moy-x.prec<=-1.5); pas=95; if(ch.length){ pire=Math.max.apply(null,ch.map(x=>x.prec-x.moy)); const X=listeFr(ch.map(x=>nm(x)+' ('+n2(x.prec)+' → '+n2(x.moy)+')'));
+        p+=' '+D2(['Depuis le '+Tp+', la moyenne de classe baisse nettement','La baisse est sensible depuis le '+Tp,'Un recul est à signaler depuis le '+Tp,'Le conseil notera une chute par rapport au '+Tp,'Par rapport au '+Tp+', la classe perd du terrain','Une baisse d\'au moins 1,5 point apparaît depuis le '+Tp],[' en '+X+'.',' ; c\'est le cas en '+X+'.',', précisément en '+X+'.',' : il s\'agit des résultats en '+X+'.',' en '+X+', ce qui mérite une explication.']); } }
+    S.matieres=p; poids.matieres=Math.max(pire/1.5,lourdes.length?(10-lourdes[0].moy)/1.2:faibles.length?(10-faibles[0].moy)/2:0); }
+  /* 5. filles et garçons */
+  if(st.nF&&st.nG){ pas=100; const rf=tx(st.reuF,st.nF), rg=tx(st.reuG,st.nG), e=rf-rg, F=fx(rf), G=fx(rg); let p;
+    if(Math.abs(e)<5) p=D2(['Filles et garçons réussissent à peu près autant','L\'écart entre filles et garçons est faible','Les résultats des filles et des garçons sont proches','Il n\'y a pas de différence marquée entre filles et garçons','Les résultats sont équilibrés entre filles et garçons','Filles et garçons avancent au même pas'],[' : '+F+' % de réussite pour les unes, '+G+' % pour les autres.',' ('+F+' % et '+G+' %).',', avec '+F+' % chez les filles et '+G+' % chez les garçons.',' ; les filles sont à '+F+' %, les garçons à '+G+' %.',' : '+G+' % chez les garçons, '+F+' % chez les filles.']);
+    else { const b=e>0?'filles':'garçons', w=e>0?'garçons':'filles', hi=fx(Math.max(rf,rg)), lo=fx(Math.min(rf,rg)), d=fx(Math.abs(e)); p=D2(['Les '+b+' réussissent mieux que les '+w,'Les '+b+' devancent les '+w,'L\'avantage va aux '+b,'Un écart sépare les '+b+' des '+w,'Les '+w+' sont en retrait par rapport aux '+b,'La réussite est plus forte chez les '+b],[' : '+hi+' % contre '+lo+' %, soit '+d+' points.',' ('+hi+' % contre '+lo+' %, '+d+' points d\'écart).',', avec '+d+' points de différence ('+hi+' % et '+lo+' %).',' ; la différence est de '+d+' points ('+hi+' % contre '+lo+' %).',' : '+d+' points d\'écart, '+hi+' % face à '+lo+' %.']);
+      if(Math.abs(e)>=15) p+=' '+D2(['Un tel écart','Une différence de cette ampleur','Cet écart important','Une différence aussi nette','L\'ampleur de cet écart','Cette différence'],[' appelle une discussion en conseil.',' invite le conseil à en chercher les causes.',' pose question au conseil.',' demande que le conseil s\'y arrête.',' conduit à s\'interroger sur ses causes.']); }
+    S.genre=p; poids.genre=Math.abs(e)/16; }
+  /* 6. assiduité et conduite */
+  { pas=120; const A=assiduiteDe(M,cid,t); let nE=0, aE=0; classesConseil(M).forEach(k=>{ const x=assiduiteDe(M,k.id,t); nE+=x.n; aE+=x.aN; }); const mo=nE?aE/nE:0, h=fx(A.parEl), X=fx(mo), H=String(A.aN).replace(".",",")+(A.aN>1?' heures':' heure'), plus=mo&&A.parEl>mo*1.3, moins=mo&&A.parEl<mo*0.7;
+    let p=A.aN?D2(['Côté assiduité, la classe totalise '+H+' d\'absence non justifiée','Les absences non justifiées atteignent '+H,'On compte '+H+' d\'absence non justifiée','Le relevé des absences donne '+H+' sans justification','Les heures d\'absence non justifiées sont au nombre de '+String(A.aN).replace(".",","),'Le total des absences non justifiées est de '+H],
+        plus?[', soit '+h+' h par élève, nettement plus que dans l\'établissement ('+X+' h).',' : '+h+' h par élève, quand l\'établissement est à '+X+' h.',' ; avec '+h+' h par élève, la classe dépasse nettement l\'établissement ('+X+' h).',', ou '+h+' h par élève, un niveau élevé pour l\'établissement ('+X+' h en moyenne).',' ; cela fait '+h+' h par élève, bien au-dessus des '+X+' h de l\'établissement.']
+        :moins?[', soit '+h+' h par élève, moins que dans l\'établissement ('+X+' h).',' : '+h+' h par élève, un bon point face aux '+X+' h de l\'établissement.',' ; avec '+h+' h par élève, la classe est plus assidue que l\'établissement ('+X+' h).',', ou '+h+' h par élève, en dessous des '+X+' h de l\'établissement.',' ; cela fait '+h+' h par élève, contre '+X+' h dans l\'établissement.']
+        :[', soit '+h+' h par élève, comme dans l\'établissement ('+X+' h).',' : '+h+' h par élève, un niveau proche de l\'établissement ('+X+' h).',' ; avec '+h+' h par élève, la classe est dans la moyenne de l\'établissement ('+X+' h).',', ou '+h+' h par élève, sans grand écart avec l\'établissement ('+X+' h).',' ; cela fait '+h+' h par élève, pour '+X+' h dans l\'établissement.'])
+      :D2(['Aucune absence non justifiée n\'est enregistrée','Aucune heure non justifiée n\'a été notée','Le registre ne porte aucune absence non justifiée','Rien à signaler du côté des absences non justifiées','La classe n\'a aucune heure d\'absence non justifiée','Pas une heure d\'absence non justifiée n\'apparaît'],[' ce trimestre.',' pour la période.',' au '+T+'.',' sur l\'ensemble du trimestre.',' dans les relevés du trimestre.']);
+    pas=130; if(A.cm||A.av){ const q=[A.cm?nbL(A.cm,"élève a","élèves ont")+' une conduite passable ou mauvaise':'',A.av?nbL(A.av,"élève a reçu","élèves ont reçu")+' un avertissement ou une sanction':''].filter(Boolean).join(' et '); p+=' '+D2(['Pour la conduite','Côté discipline','Sur le comportement','S\'agissant de la conduite','En matière de discipline','Quant au comportement'],[', '+q+'.',' : '+q+'.',', on relève '+que12(q)+'.',', le conseil notera '+que12(q)+'.',', '+q+' ; ces cas sont à suivre.']); }
+    if(plus){ pistes.add(3); pistes.add(5); } S.assiduite=p; poids.assiduite=plus&&A.parEl>=2?A.parEl/mo/1.4:0; }
+  /* 7. conclusion */
+  pas=140; const fin=r>=60?D2(['Au total, le travail de la classe est à encourager','La classe mérite d\'être encouragée','Le bilan est positif et l\'effort doit continuer','Ces résultats sont à consolider','La classe part d\'une base solide','Le travail fourni est à saluer'],faibles.length?[' ; l\'effort portera sur les matières en difficulté et sur les élèves proches de la moyenne.',', en insistant sur les matières faibles et sur les élèves proches de 10.',' : il reste à redresser les matières faibles et à faire passer les élèves proches de la moyenne.',', avec deux priorités, les matières en difficulté et les élèves proches de la moyenne.',' ; les matières sous 10 et les élèves proches de la moyenne restent à suivre de près.']:[' ; l\'effort portera sur les élèves proches de la moyenne.',', en aidant d\'abord les élèves proches de 10.',' : il reste à faire passer les élèves proches de la moyenne.',', avec une priorité, les élèves proches de la moyenne.',' ; les élèves proches de la moyenne restent à suivre de près.'])
+    :D2(['La classe a besoin d\'un accompagnement renforcé','Un appui plus soutenu est nécessaire','Il faut maintenant un plan de soutien pour la classe','La priorité est au soutien','La classe doit être davantage accompagnée','Des mesures de soutien s\'imposent'],faibles.length?[' : remédiation dans les matières en difficulté, suivi des élèves fragiles et dialogue avec les familles.',', par des séances de remédiation, un suivi individuel et un lien régulier avec les parents.',' ; la remédiation, le suivi individuel et les familles en sont les trois leviers.',', avec les matières faibles, les élèves fragiles et les familles au centre.',' ; le conseil peut retenir la remédiation, le suivi individuel et le contact avec les parents.']:[' : suivi des élèves fragiles et dialogue avec les familles.',', par un suivi individuel et un lien régulier avec les parents.',' ; le suivi individuel et les familles en sont les deux leviers.',', avec les élèves fragiles et les familles au centre.',' ; le conseil peut retenir le suivi individuel et le contact avec les parents.']);
+  /* le fait le plus marquant d'abord, puis l'ordre tourne */
+  const noms={evolution:'l\'évolution des résultats',matieres:lourdes.length?'la difficulté en '+nm(lourdes[0]):'la situation par matière',genre:'l\'écart entre filles et garçons',assiduite:'l\'assiduité'}, tete=Object.keys(noms).filter(k=>S[k]&&poids[k]>=1).sort((a,b)=>poids[b]-poids[a])[0]||'';
+  const ordres=[["evolution","repartition","matieres","genre","assiduite"],["repartition","matieres","evolution","assiduite","genre"],["matieres","evolution","genre","repartition","assiduite"],["repartition","genre","assiduite","evolution","matieres"],["evolution","matieres","assiduite","repartition","genre"]], ordre=ordres[base%5].filter(k=>S[k]&&k!==tete);
+  if(tete){ pas=160; const X=noms[tete]; S[tete]=D2(['Le fait marquant du trimestre en '+c.code+' concerne '+X,'En '+c.code+', c\'est '+X+' qui retient d\'abord l\'attention',maj12(C)+' se signale d\'abord par '+X,'Premier constat pour '+C+' : '+X,'S\'il fallait retenir un seul point pour '+C+', ce serait '+X,'L\'examen des résultats de '+C+' fait ressortir '+X],['.',', à examiner en premier.',', au '+T+'.',', avant les autres points.',', point sur lequel le conseil peut s\'arrêter.'])+' '+S[tete]; }
+  return {txt:[tete?S[tete]:"",S.niveau].concat(ordre.map(k=>S[k])).concat([fin]).filter(Boolean).join("\n\n"),pistes:[...pistes].sort()};
+}
+/* Q195 a : la synthèse du chef d'établissement change d'un trimestre à l'autre, et à chaque « Autre formulation » */
+function synthesePV12(M,t,o,v){
+  const R=resultatsConseil(M,t,o), st=R.st; if(!st.n) return "";
+  const L=R.lignes.filter(l=>l.pret&&l.st.n).map(l=>({c:l.c,r:tx(l.st.reuT,l.st.n)})).sort((a,b)=>b.r-a.r), r=tx(st.reuT,st.n), P=[], tc=String((M.etab||{}).titreChef||"Le Chef d'établissement").trim(), fem=/^La /i.test(tc), Il=fem?"Elle":"Il", il=Il.toLowerCase(), ch=tc.charAt(0).toLowerCase()+tc.slice(1);
+  let base=((Number(t)||1)-1)*8+(Number(v)||0)*5, pas=0; const D2=(A,Z)=>duo12(base+(pas+=7),A,Z), best=L.length&&L[0].r>=60?L[0].c.code:"";
+  P.push(D2(['Prenant la parole, '+ch,'À la suite des présentations, '+ch,'Après avoir écouté les rapports, '+ch,maj12(ch)+', qui préside la séance,','Au terme des exposés, '+ch,'Reprenant la parole, '+ch],[' a remercié les professeurs principaux pour la qualité de leur travail',' a salué le sérieux des rapports présentés',' a remercié les professeurs principaux de leurs analyses',' a dit sa satisfaction devant le soin apporté aux rapports',' a exprimé sa reconnaissance aux professeurs principaux'])+(best?duo12(base+3,[' et félicité',' et adressé ses félicitations à',' et cité en exemple',' et mis à l\'honneur',' et salué les résultats de',' et encouragé'],[' la classe de '+best+'.',' la classe de '+best+', la mieux placée.',' la classe de '+best+' pour ses résultats.',' la classe de '+best+', en tête de l\'établissement.']):'.'));
+  const faibles=L.filter(x=>x.r<50).map(x=>x.c.code), F=(faibles.length>1?'les classes de ':'la classe de ')+listeFr(faibles);
+  if(faibles.length) P.push(D2([Il+' a ensuite appelé l\'attention du conseil sur '+F,Il+' s\'est dit'+(fem?'e':'')+' préoccupé'+(fem?'e':'')+' par '+F,'Pour '+F+', '+il+' a parlé d\'une situation à redresser','Un point particulier a été fait sur '+F,Il+' a demandé un effort particulier pour '+F,Il+' s\'est arrêté'+(fem?'e':'')+' sur '+F],[' (moins de 50 % de réussite) : des mesures de remédiation sont attendues des équipes.',', où moins d\'un élève sur deux réussit ; les équipes sont invitées à proposer des mesures de remédiation.',', sous la barre des 50 % de réussite ; une remédiation est à organiser.',' : la réussite y est inférieure à 50 %, et un plan de remédiation est demandé.']));
+  if(st.nF&&st.nG){ const e=tx(st.reuF,st.nF)-tx(st.reuG,st.nG), d=fx(Math.abs(e)), b=e>0?'filles':'garçons'; if(Math.abs(e)>=10) P.push(D2([Il+' a relevé l\'écart de réussite entre filles et garçons','L\'écart de réussite entre filles et garçons a aussi été évoqué',Il+' est revenu'+(fem?'e':'')+' sur la différence de réussite entre filles et garçons','La question de l\'équité entre filles et garçons a été posée',Il+' a demandé que l\'on regarde de près la réussite des filles et des garçons','Autre sujet abordé : la réussite comparée des filles et des garçons'],[' ('+d+' points en faveur des '+b+'), dont les causes restent à examiner.',' : '+d+' points en faveur des '+b+', un écart à comprendre.',', avec '+d+' points d\'avance pour les '+b+'.',' ; les '+b+' ont '+d+' points d\'avance, et le conseil devra en chercher les causes.'])); }
+  let aN=0,n=0; classesConseil(M).forEach(c=>{ const a=assiduiteDe(M,c.id,t); aN+=a.aN; n+=a.n; });
+  if(n&&aN/n>=4){ const h=fx(aN/n); P.push(D2([Il+' a insisté sur l\'assiduité','L\'assiduité a fait l\'objet d\'un rappel',Il+' a rappelé l\'importance de la présence en classe','Le problème des absences a été souligné',Il+' a jugé les absences trop nombreuses','Sur l\'assiduité, '+il+' a demandé plus de rigueur'],[', avec en moyenne '+h+' heures d\'absence non justifiée par élève.',' : on compte '+h+' heures non justifiées par élève en moyenne.',' ; la moyenne est de '+h+' heures d\'absence non justifiée par élève.',' ('+h+' heures non justifiées par élève en moyenne).'])); }
+  P.push(D2(['Pour terminer, '+il+' a','En conclusion, '+il+' a','Avant de passer au point suivant, '+il+' a','Enfin, '+il+' a',Il+' a pour finir','Au moment de conclure, '+il+' a'],r>=60?[' exhorté les enseignants à maintenir l\'effort engagé.',' encouragé l\'ensemble des équipes à consolider ces résultats.',' invité chacun à poursuivre sur cette voie.',' demandé que ces résultats soient confirmés par un travail régulier.']:[' exhorté les enseignants à renforcer le suivi des élèves en difficulté et le dialogue avec les familles.',' demandé un suivi plus étroit des élèves fragiles, en lien avec les parents.',' invité chaque équipe à mieux accompagner les élèves en difficulté et leurs familles.',' appelé à une mobilisation de tous, enseignants et parents, autour des élèves en difficulté.']));
+  return P.join(" ");
+}
 /* ======================================================================
    Burkindi 2.0 — 68_passage.js : passage d'année, élèves en attente,
    résultats d'examen, retour d'un ancien élève, parcours et relevé de
@@ -12696,15 +12859,15 @@ function ficheVerif(M,cid,t){
   const rangs={}; if(pret) classement(M,cid,t).forEach(function(x){ rangs[x.ins.id]=x.rang+(x.exaequo?"e ex":(x.rang===1?"er":"e")); });
   const cols=mats.map(m=>({lib:m.lib,ab:abrDisc(M,m.lib),nom:nomDisc(M,m.lib),coef:Number(m.coef)||0}));
   if(cond) cols.push({lib:LIB_COND,ab:"Cond.",nom:"Conduite",coef:1});
-  const pp=ppDe(M,cid), lr=Math.max(4,(100-3-21-8-6-5)/Math.max(1,cols.length));
+  const pp=ppDe(M,cid), ret581=pret&&(!cond||els.some(i=>{ const b=bulletin(M,i,t); return b&&b.retrait; })), ln581=ret581?17:21, lr=Math.max(4,(100-3-ln581-(ret581?20:8)-6-5)/Math.max(1,cols.length));   /* 581 (essai 12) : Total, Retrait, Total net */
   let h='<div class="bfic flot pays vf4"><div class="ent4"><b>'+esc(E.nom||"")+'</b><span>Année scolaire '+esc(M.annee&&M.annee.lib||E.annee||"")+'</span></div>'
    +'<div class="btit">FICHE DE VÉRIFICATION DES NOTES<span>'+esc(c.code)+' — '+libTrimMaj(t)+'</span></div>'
    +'<div class="bcad bid"><span>Classe : <b>'+esc(c.code)+'</b></span><span>Effectif : <b>'+els.length+'</b></span><span>Professeur principal : <b>'+esc(pp?pp.nom:"...........................................")+'</b></span></div>'
    +'<div class="nt">Document de travail interne. À relire avec les élèves avant l’impression des bulletins. Il ne se remet pas aux familles.</div>';
   if(!cols.length) return h+'<div class="ec">Aucune discipline enseignée n’est déclarée pour cette classe.</div></div>';
-  h+='<table class="bt vf vf4"><colgroup><col style="width:3%"><col style="width:21%">'+cols.map(()=>'<col style="width:'+lr.toFixed(2)+'%">').join("")+'<col style="width:8%"><col style="width:6%"><col style="width:5%"></colgroup>'
-   +'<thead><tr><th>N°</th><th class="nm">Nom et prénoms</th>'+cols.map(m=>'<th>'+esc(m.ab)+'</th>').join("")+'<th>Total pond.</th><th>Moy.</th><th>Rang</th></tr>'
-   +'<tr class="co"><th>—</th><th class="ga">Coefficient</th>'+cols.map(m=>'<th>'+m.coef+'</th>').join("")+'<th>'+cols.reduce((s,m)=>s+m.coef,0)+'</th><th>—</th><th>—</th></tr></thead><tbody>';
+  h+='<table class="bt vf vf4"><colgroup><col style="width:3%"><col style="width:'+ln581+'%">'+cols.map(()=>'<col style="width:'+lr.toFixed(2)+'%">').join("")+(ret581?'<col style="width:7%"><col style="width:6%"><col style="width:7%">':'<col style="width:8%">')+'<col style="width:6%"><col style="width:5%"></colgroup>'
+   +'<thead><tr><th>N°</th><th class="nm">Nom et prénoms</th>'+cols.map(m=>'<th>'+esc(m.ab)+'</th>').join("")+(ret581?'<th>Total</th><th>Retrait</th><th>Total net</th>':'<th>Total pond.</th>')+'<th>Moy.</th><th>Rang</th></tr>'
+   +'<tr class="co"><th>—</th><th class="ga">Coefficient</th>'+cols.map(m=>'<th>'+m.coef+'</th>').join("")+(ret581?'<th>—</th><th>—</th>':'')+'<th>'+cols.reduce((s,m)=>s+m.coef,0)+'</th><th>—</th><th>—</th></tr></thead><tbody>';
   els.forEach(function(ins,i){
     const b=bulletin(M,ins,t), nom=(M.eleves[ins.eleveId]||{}).nom||"";
     h+='<tr><td class="ce">'+(i+1)+'</td><td class="ga">'+esc(nom)+'</td>';
@@ -12712,11 +12875,12 @@ function ficheVerif(M,cid,t){
       if(x&&x.dispense){ h+='<td class="ce">'+(x.nonEns?"NE":(x.nonEval?"Non év.":"Disp."))+'</td>'; return; }
       if(x&&x.nonEval){ h+='<td class="ce fb">Non év.</td>'; return; }
       const v=(x&&x.moy!==null)?n2(x.moy):""; h+='<td class="ce'+(v===""?' mq':(x.moy<10?' fb':''))+'">'+esc(v)+'</td>'; });
+    if(ret581) h+='<td class="ce">'+esc(b?n2(b.totalPond):"")+'</td><td class="ce'+(b&&b.retrait?' fb':'')+'">'+(b&&b.retrait?'<b>− '+esc(n2(b.retrait))+'</b>':'—')+'</td>';
     h+='<td class="ce">'+esc(b?n2(b.apres):"")+'</td><td class="ce'+(b&&b.gen!==null&&b.gen<10?' fb':'')+'"><b>'+esc(b&&b.gen!==null?n2(b.gen):"—")+'</b></td><td class="ce">'+esc(rangs[ins.id]||"—")+'</td></tr>';
   });
   h+='</tbody></table>';
   if(!pret) h+='<div class="ec"><b>Coefficients non confirmés.</b> Totaux, moyennes et rangs restent vides tant que les coefficients ne sont pas confirmés.</div>';
-  h+='<div class="nt">Abréviations : '+cols.filter(m=>m.ab!==m.nom).map(m=>'<b>'+esc(m.ab)+'</b> '+esc(m.nom)).join(" · ")+'. Total pondéré : après retrait des points. Case jaune : note manquante. Moyenne sous 10 : grisée.</div>';
+  h+='<div class="nt">Abréviations : '+cols.filter(m=>m.ab!==m.nom).map(m=>'<b>'+esc(m.ab)+'</b> '+esc(m.nom)).join(" · ")+(ret581?'. Total net = Total − Retrait (points de vie scolaire). Moyenne = Total net ÷ total des coefficients.':'. Total pondéré : pas de retrait de points dans cette classe (note de Conduite).')+' Case jaune : note manquante. Moyenne sous 10 : grisée.</div>';
   return h+piedSignatureE4(M,"Le professeur principal")+'</div>';
 }
 /* ======================================================================
@@ -18263,19 +18427,31 @@ function ensProgFinCours(D,i,ck,o,quand,minCours){
 const ROM_CP={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10,XI:11,XII:12,XIII:13,XIV:14,XV:15};
 const RANG_CP={T:0,C:1,E:2,A:3,R:4,N:5,M:6,L:7};   /* thème, chapitre, leçon, partie A, I, 1, 1.1, a */
 /* « І » cyrillique, lettres mathématiques, tirets : ramenés aux signes ordinaires */
-function netCp(s){ return String(s||"").normalize("NFKC").replace(/[\u0406\u04C0]/g,"I").replace(/[\u2212\u2012\u2013\u2014]/g,"-").replace(/\s+/g," ").trim(); }
+function netCp(s){ return String(s||"").normalize("NFKC").replace(/[\u0001-\u0008\u000E-\u001F\uE000-\uF8FF]/g," ").replace(/[\u0406\u04C0]/g,"I").replace(/[\u2212\u2012\u2013\u2014]/g,"-").replace(/\s+/g," ").trim(); }
 function numCp(x){ x=String(x).toUpperCase(); return ROM_CP[x]||Number(x)||0; }
 function marqueCp(s){ let m;
   if(m=/^(?:TH[EÈ]ME|S[EÉ]QUENCE|MODULE|PARTIE)\s*(?:N\s*°\s*)?([IVX]+|\d+)\b\s*[:.\-]?\s*(.*)$/i.exec(s)) return {g:"T",n:numCp(m[1]),t:m[2]};
   if(m=/^CHAPITRE\s*(?:N\s*°\s*)?(INTRODUCTIF|[IVX]+|\d+)\b\s*[:.\-]?\s*(.*)$/i.exec(s)) return {g:"C",n:/^INTRO/i.test(m[1])?0:numCp(m[1]),t:m[2]};
   if(m=/^LE[CÇ]ON\s*(?:N\s*°\s*)?([IVX]+|\d+)\b\s*[:.\-]?\s*(.*)$/i.exec(s)) return {g:"E",n:numCp(m[1]),t:m[2]};
-  if(m=/^([IVX]{1,5})\s*[\-.)]+\s*\)?\s*(.*)$/.exec(s)) return ROM_CP[m[1]]?{g:"R",n:ROM_CP[m[1]],t:m[2]}:null;
+  if(m=/^([IVX]{1,5}|Iv|Vi{1,3}|I{1,3}[iv]+)\s*[\-.)\/]+\s*\)?\s*(.*)$/.exec(s)) { m[1]=m[1].toUpperCase(); return ROM_CP[m[1]]?{g:"R",n:ROM_CP[m[1]],t:m[2]}:null; }
   if(m=/^([A-H])\s*[\-.)]+\s*(.*)$/.exec(s)) return {g:"A",n:m[1].charCodeAt(0)-64,t:m[2]};
   if(m=/^\d{1,2}\.(\d{1,2})(?:\.\d{1,2})*\s*[\-.)]*\s*([^\d\s].*)$/.exec(s)) return {g:"M",n:Number(m[1]),t:m[2]};
   if(m=/^(\d{1,2})\s*[\-.)]+\s*\)?\s*(\D.*)$/.exec(s)) return {g:"N",n:Number(m[1]),t:m[2]};
   if(m=/^([a-h])\s*[\-.)]+\s*\)?\s*(.*)$/.exec(s)) return {g:"L",n:m[1].charCodeAt(0)-96,t:m[2]};
   return null; }
 function titreCp(t){ return String(t).replace(/^[-)\s]+/,"").replace(/[\s:.]+$/,"").replace(/ -(?=\S)/g," - ").replace(/(\S)- /g,"$1 - ").replace(/\s+/g," ").trim(); }
+/* 582 : un titre sans gras ressemble à un titre (court, pas une consigne ni une question) et suit les numéros d'avant */
+const CONSIGNE_CP=/^(calcul|constru|simplifi|rempla|compl[eé]t|repr[eé]sent(er|ons|ez)|donner|d[eé]termin|trouv|montrer|d[eé]montr|r[eé]soudre|factoris(er|ons)|factoriser|d[eé]velopp(er|ons|ez)|r[eé]dui(re|sons)|[eé]crire|ecri(vez|vons)|comparer|exprimer|placer|tracer|marque|relever|citer|nomme|observe[rz]|indique[rz]|d[eé]finir|expliquer|l[eé]gende[rz]|que\b|quel|combien|comment|pourquoi|peut|cette?\b|ces\b|soit\b|si\b|on\b|il\b|elles?\b|ils\b|vrai\b|un[eé]? ?citoyen)/i;
+function titreLibreCp(t){ t=titreCp(t); if(t.length<3||t.length>95||!/^[A-Za-zÀ-ÿŒœ«]/.test(t)||/[=;?!…]/.test(t)||/\.\s+\S/.test(t)||CONSIGNE_CP.test(t)) return false; const n=(t.match(/[A-Za-zÀ-ÿŒœ]/g)||[]).length; return n>=4&&n>=t.replace(/\s/g,"").length*.6; }
+function suivreCp(L,F){ const cle=x=>x.p+"|"+Math.round(x.y), fort={}; F.forEach(x=>fort[cle(x)]=x); const T=[], der={}, haut={R:["A","N","M","L"],A:["N","M","L"],N:["M","L"],M:["L"],L:[]}; let exo=false, vu={};
+  L.forEach(function(l){ const f=fort[cle({p:l.p,y:l.y-l.h})]; if(f){ T.push(f); Object.keys(der).forEach(k=>delete der[k]); vu={}; exo=false; return; }
+    if(/^(exercices?|application|travaux dirig|devoir|[eé]valuation|r[eé]ponses?\b|solution|corrig|questions?\b|consignes?\b)/i.test(l.s)&&l.s.length<60){ exo=true; return; }
+    const m=marqueCp(l.s); if(!m||!haut[m.g]||!titreLibreCp(m.t)||/[;,:]$/.test(l.s)&&m.t.length>45) return; if(m.g==="A"&&der.R&&!der.A&&m.n!==1) return;
+    const a=der[m.g]||0, suit=m.n===a+1, k=m.g+m.n+titreCp(m.t).slice(0,12).toLowerCase(); if(vu[k]&&m.g!=="L") return;   /* la même ligne écrite deux fois dans le PDF */
+    if(m.g==="R"||m.g==="A"?!(suit||m.n===a+2||m.n===1):exo?!(suit&&a>0):!(suit||m.n===1||(m.n===a+2&&a>0))) return;
+    if((m.g==="N"||m.g==="L")&&m.n===1&&a>=2&&T.length&&T[T.length-1].g===m.g&&m.g==="L") return;
+    der[m.g]=m.n; haut[m.g].forEach(q=>delete der[q]); vu[k]=1; if(m.g==="R"||m.g==="A") exo=false; else if(suit) exo=false; T.push({p:l.p,y:l.y-l.h,g:m.g,n:m.n,t:titreCp(m.t)}); });
+  return T; }
 /* 562 : les titres du cours. Un titre = un numéro, confirmé par le gras ; à défaut de numéros : les lignes plus grandes. */
 function titresCours(lignes,nb){
   const L=(lignes||[]).map(l=>Object.assign({},l,{s:netCp(l.s)})).filter(l=>l.s&&!/^\d+$/.test(l.s));
@@ -18288,8 +18464,11 @@ function titresCours(lignes,nb){
       if(!t&&suite()){ j++; t=L[j].s; }
       while((L[j].x1>droite-45||(fort&&maj(t)&&q()&&maj(q().s)))&&suite()&&j<i+2){ j++; t+=" "+L[j].s; }
       t=titreCp(t); if(!t) continue; T.push({p:l.p,y:l.y-l.h,g:m.g,n:m.n,t:t}); }
-    return T; };
-  let T=cherche(true), mode="numeros"; if(T.length<3){ const T2=cherche(false); if(T2.length>=5) T=T2; }
+    return T.filter((x,i)=>!(i&&T[i-1].g===x.g&&T[i-1].n===x.n&&T[i-1].p===x.p&&T[i-1].t===x.t)); };   /* le même titre écrit deux fois */
+  let T=cherche(true), mode="numeros"; const fortT=x=>x.g==="T"||x.g==="C"||x.g==="E", petits=X=>X.filter(x=>!fortT(x)).length;
+  /* 582 (essai 12) : chapitres trouvés, mais presque pas de grands titres en gras : on suit les numéros, même sans gras */
+  if(petits(T)<Math.max(5,T.filter(fortT).length*1.5)){ const T3=suivreCp(L,cherche(true).filter(fortT)); if(petits(T3)>=5&&petits(T3)>petits(T)*1.5) T=T3; }
+  if(T.length<3){ const T2=cherche(false); if(T2.length>=5) T=T2; }
   if(T.length<3){ mode="taille"; const G=[...new Set(L.filter(l=>l.h>corps*1.12&&l.s.length<120).map(l=>Math.round(l.h*2)/2))].sort((a,b)=>b-a).slice(0,3), g=G.length===1?["R"]:G.length===2?["C","R"]:["C","R","N"], n={};
     T=L.filter(l=>G.indexOf(Math.round(l.h*2)/2)>=0&&l.s.length<120).map(l=>{ const k=g[G.indexOf(Math.round(l.h*2)/2)]; n[k]=(n[k]||0)+1; return {p:l.p,y:l.y-l.h,g:k,n:n[k],t:titreCp(l.s)}; }).filter(x=>x.t); if(T.length<2) return Object.assign(vide,{mode:"aucun"}); }
   /* une page avec quatre chapitres ou plus = le programme ou le sommaire du cours */
@@ -18353,6 +18532,59 @@ function ensPdfEcran(D,i,cle,lid,n,vue){ const E=D.etabs[i]; E.pdfEcran=E.pdfEcr
 function ensAttenteDetail(E){ const n=Object.keys(E.edits||{}).reduce((a,k)=>a+Object.keys(E.edits[k]).length,0), ap=ensNbApprecEnAttente(E), su=(E.suiviEdits||[]).length, pr=E.progMaj&&E.progMaj!==E.progEnvoye?1:0, R=[];
   if(n) R.push(n+(n>1?" notes":" note")); if(ap) R.push(ap+(ap>1?" appréciations du conseil":" appréciation du conseil")); if(su) R.push(su+(su>1?" actions de suivi":" action de suivi")); if(pr) R.push("votre progression");
   return {n:n,apprec:ap,suivi:su,prog:pr,total:n+ap+su+pr,lib:R.length>1?R.slice(0,-1).join(", ")+" et "+R[R.length-1]:R[0]||""}; }
+/* ======================================================================
+   Burkindi 2.0.0 essai 12 — 92d_progression_papier.js : point 577 (Q200 a), la progression sur papier.
+   Présentation des progressions du secondaire : trimestre, mois, semaine, activités, durée ; en plus : date prévue et ce qui est fait.
+   Dates prévues : la progression entière déroulée sur l'emploi du temps depuis la rentrée. Leçon en cours ou à venir : nouvelle date
+   si la classe a de l'avance ou du retard. Sans jours fériés, congés ni semaines de composition.
+   ====================================================================== */
+const MOIS_L12=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+function semaineMois12(d){ const a=new Date(d.getFullYear(),d.getMonth(),1); return Math.ceil((d.getDate()+(a.getDay()+6)%7)/7); }
+function lignesProgression(E,ck,aujTxt){
+  const x=ensPairesProg(E).find(y=>y.ck===ck); if(!x) return null; const s=ensProgDe(E,x.cle); if(!s) return null;
+  const T=E.paquet.edt||{}, per=(T.periodes||[]).filter(p=>Number(p.t)>0&&versDate(p.deb)&&versDate(p.fin)), a=(E.avanc||{})[ck], L=leconsProg(s), k0=a&&a.fini?L.length:Math.max(0,L.findIndex(y=>a&&y.lid===a.lid));
+  let deb=null; per.forEach(p=>{ const d=versDate(p.deb); if(!deb||d<deb) deb=d; });
+  const an=deb?planProg(E,s,x.cid,x.code,null,versTexte(deb)):null, re=planProg(E,s,x.cid,x.code,a,aujTxt), trimDe=d=>{ let t=0; per.forEach(p=>{ if(d>=versDate(p.deb)&&d<=versDate(p.fin)) t=Number(p.t); }); if(!t) per.forEach(p=>{ if(d>=versDate(p.deb)) t=Math.max(t,Number(p.t)); }); return t||1; };
+  const R=[]; L.forEach(function(l,k){ const p=an&&an.lecons.find(z=>z.lid===l.lid), q=re.lecons.find(z=>z.lid===l.lid), c=p&&p.deb, n=q&&q.deb;
+    R.push({k:"lecon",si:l.si,li:l.li,seq:l.seq,t:l.t,h:l.h,pts:(l.p||[]).map(z=>z.t),date:c?c.date:"",fin:c&&p.fin?p.fin.date:"",d:c?c.d:"",hors:!c||p.manque>0,etat:k<k0?"fait":k===k0?"cours":"",h0:k===k0&&a?Number(a.h)||0:0,nouv:k>=k0&&n&&c&&n.date!==c.date?n.date:"",perdu:k>=k0&&(!n||q.manque>0)}); });
+  devoirsProg(E,an||re,x.cid,x.code,null).forEach(d=>R.push({k:"devoir",t:"Devoir n° "+d.k+" du "+libTrim(d.t),date:d.date,fin:"",d:d.d,h:null,tr:d.t}));
+  const C=composDeEdt(T); Object.keys(C).forEach(t=>{ if(C[t]&&C[t].deb) R.push({k:"compo",t:"Composition du "+libTrim(Number(t)),date:C[t].deb,fin:C[t].fin,d:"00h00",h:null,tr:Number(t)}); });
+  const ord=z=>z.date?versDate(z.date).getTime()+(minDeHm(z.d)||0)*6e4:9e15; const rang=new Map(R.map((z,i)=>[z,i])); R.sort((p,q)=>ord(p)-ord(q)||rang.get(p)-rang.get(q));
+  /* une leçon garde toujours sa place dans la progression */
+  R.forEach(z=>{ const d=z.date&&versDate(z.date); z.tr=z.tr||(d?trimDe(d):0); z.mois=d?MOIS_L12[d.getMonth()]:""; z.sem=d?semaineMois12(d):""; });
+  return {x:x,etab:E.paquet.etab.nom||"",annee:E.paquet.etab.annee||"",prof:(E.paquet.ens&&E.paquet.ens.nom)||"",heures:heuresProg(s),lecons:L.length,faites:Math.min(k0,L.length),R:R,auj:aujTxt,hParTrim:[1,2,3].map(t=>R.filter(z=>z.k==="lecon"&&z.tr===t).reduce((q,z)=>q+z.h,0)),manque:an?an.manque:0}; }
+function hTxt12(h){ return h===null||h===undefined?"":String(Math.round(h*100)/100).replace(".",",")+" h"; }
+function etatTxt12(z){ if(z.k!=="lecon") return ""; const j=s=>s.slice(0,5); return z.etat==="fait"?"Fait":z.etat==="cours"?"En cours"+(z.h0?" ("+hTxt12(z.h0)+" faite"+(z.h0>1?"s":"")+")":""):z.perdu?"Pas de cours avant les congés":z.nouv?"Reporté au "+j(z.nouv):""; }
+function prevuTxt12(z){ if(!z.date) return "—"; return z.date.slice(0,5)+(z.fin&&z.fin!==z.date?" → "+z.fin.slice(0,5):""); }
+function titreProg12(P){ return "PROGRESSION ANNUELLE — "+String(P.x.nom).toUpperCase()+" — "+P.x.classe; }
+/* suites : quand écrire le trimestre, le mois, la semaine, le titre du chapitre */
+function preparerLignes12(P){ let t=null,m=null,w=null,q=null; return P.R.map(z=>{ const o={z:z,trim:z.tr!==t?(z.tr?libTrim(z.tr):"Hors calendrier"):"",mois:z.tr!==t||z.mois!==m?z.mois:"",sem:z.tr!==t||z.mois!==m||z.sem!==w?String(z.sem):"",seq:z.k==="lecon"&&z.si!==q?z.seq:""}; t=z.tr; m=z.mois; w=z.sem; if(z.k==="lecon") q=z.si; return o; }); }
+function progressionHTML(P){ const L=preparerLignes12(P), e=esc;
+  let h='<div class="bfic prog12"><div class="ent4"><b>'+e(P.etab)+'</b><span>Année scolaire '+e(P.annee)+'</span></div><div class="btit">PROGRESSION ANNUELLE<span>'+e(P.x.nom)+' — classe de '+e(P.x.classe)+'</span></div>'
+   +'<div class="bcad bid"><span>Enseignant(e) : <b>'+e(P.prof)+'</b></span><span>Leçons : <b>'+P.lecons+'</b></span><span>Durée : <b>'+hTxt12(P.heures)+'</b></span><span>Fait au '+e(P.auj)+' : <b>'+P.faites+' / '+P.lecons+'</b></span></div>'
+   +'<table class="bt prog12t"><colgroup><col style="width:10%"><col style="width:10%"><col style="width:5%"><col style="width:41%"><col style="width:7%"><col style="width:12.5%"><col style="width:14.5%"></colgroup><thead><tr><th>Trimestre</th><th>Mois</th><th>Sem.</th><th>Activités</th><th>Durée</th><th>Prévu</th><th>État</th></tr></thead><tbody>';
+  L.forEach(o=>{ const z=o.z, c=(v,cl)=>'<td class="'+cl+(v?'':' vide')+'">'+(v?e(v):'')+'</td>';
+    h+='<tr class="'+(o.trim?'nt12 ':'')+(z.k!=="lecon"?'ev12':'')+'">'+c(o.trim?o.trim+(P.hParTrim[z.tr-1]?" ("+hTxt12(P.hParTrim[z.tr-1])+")":""):"","tr12")+c(o.mois,"mo12")+c(o.sem,"ce se12")+'<td class="ga">'+(o.seq?'<div class="sq12"><b>'+e(o.seq)+'</b></div>':'')+(z.k==="lecon"?'<div class="le12">Leçon '+(z.li+1)+' : '+e(z.t)+'</div>':'<b>'+e(z.t)+'</b>')+'</td><td class="ce">'+hTxt12(z.h)+'</td><td class="ce dt12">'+e(prevuTxt12(z))+'</td><td class="ce dt12">'+(z.etat==="fait"?'✓ ':'')+e(etatTxt12(z))+'</td></tr>'; });
+  return h+'</tbody></table>'+(P.manque>0?'<div class="nt"><b>'+hTxt12(P.manque/60)+' ne tiennent pas avant la fin de l\'année.</b></div>':'')
+   +'<div class="nt">Dates prévues d\'après l\'emploi du temps, sans les jours fériés, les congés ni les semaines de composition. Imprimé le '+e(P.auj)+'.</div>'
+   +'<div class="sig12"><div><b>L\'enseignant(e)</b><i></i>'+e(P.prof)+'</div><div><b>Visa du censeur ou du directeur des études</b><i></i></div><div><b>Le chef d\'établissement</b><i></i></div></div></div>'; }
+function progressionDocx(P){ const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', L=preparerLignes12(P);
+  const run=(t,o)=>'<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'+(o&&o.b?'<w:b/>':'')+(o&&o.i?'<w:i/>':'')+'<w:sz w:val="'+((o&&o.sz)||20)+'"/></w:rPr><w:t xml:space="preserve">'+xe(t)+'</w:t></w:r>';
+  const par=(t,o)=>'<w:p><w:pPr>'+(o&&o.garde?'<w:keepNext/>':'')+'<w:spacing w:before="'+((o&&o.avant)||0)+'" w:after="'+((o&&o.apres)||0)+'"/>'+(o&&o.jc?'<w:jc w:val="'+o.jc+'"/>':'')+'</w:pPr>'+(t?run(t,o):'')+'</w:p>';
+  const LG=[1050,1050,560,4180,760,1350,1550], b1='<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>', nul='<w:top w:val="nil"/>', bas='<w:bottom w:val="nil"/>';
+  const cell=(k,corps,o)=>'<w:tc><w:tcPr><w:tcW w:w="'+LG[k]+'" w:type="dxa"/>'+(o&&o.m?'<w:vMerge'+(o.m==="debut"?' w:val="restart"':'')+'/>':'')+(o&&o.fond?'<w:shd w:val="clear" w:color="auto" w:fill="E9E9E9"/>':'')+'</w:tcPr>'+corps+'</w:tc>';
+  const bord='<w:tblBorders>'+["top","left","bottom","right","insideH","insideV"].map(c=>'<w:'+c+' w:val="single" w:sz="4" w:space="0" w:color="000000"/>').join("")+'</w:tblBorders>';
+  let rows='<w:tr><w:trPr><w:tblHeader/></w:trPr>'+["Trimestre","Mois","Sem.","Activités","Durée","Prévu","État"].map((t,k)=>cell(k,par(t,{b:true,jc:"center"}),{fond:true})).join("")+'</w:tr>';
+  L.forEach(o=>{ const z=o.z, f=z.k!=="lecon"; rows+='<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(0,par(o.trim?o.trim+(P.hParTrim[z.tr-1]?" ("+hTxt12(P.hParTrim[z.tr-1])+")":""):"",{b:true}),{m:o.trim?"debut":"suite"})+cell(1,par(o.mois,{}),{m:o.mois||o.trim?"debut":"suite"})+cell(2,par(o.sem,{jc:"center"}),{m:o.sem||o.mois||o.trim?"debut":"suite"})
+      +cell(3,(o.seq?par(o.seq,{b:true,garde:true,apres:30}):"")+par(f?z.t:"Leçon "+(z.li+1)+" : "+z.t,{b:f}),{fond:f})+cell(4,par(hTxt12(z.h),{jc:"center"}),{fond:f})+cell(5,par(prevuTxt12(z),{jc:"center"}),{fond:f})+cell(6,par((z.etat==="fait"?"✓ ":"")+etatTxt12(z),{jc:"center"}),{fond:f})+'</w:tr>'; });
+  const sig=(t,n)=>'<w:tc><w:tcPr><w:tcW w:w="3500" w:type="dxa"/></w:tcPr>'+par(t,{b:true,jc:"center",apres:900})+par(n,{jc:"center"})+'</w:tc>';
+  const corps=par(P.etab,{b:true,sz:22})+par("Année scolaire "+P.annee,{apres:160})+par("PROGRESSION ANNUELLE",{b:true,sz:28,jc:"center"})+par(P.x.nom+" — classe de "+P.x.classe,{b:true,sz:24,jc:"center",apres:120})+par("Enseignant(e) : "+P.prof+"     Leçons : "+P.lecons+"     Durée : "+hTxt12(P.heures)+"     Fait au "+P.auj+" : "+P.faites+" / "+P.lecons,{apres:120})
+    +'<w:tbl><w:tblPr><w:tblW w:w="10500" w:type="dxa"/>'+bord+'<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+LG.map(x=>'<w:gridCol w:w="'+x+'"/>').join("")+'</w:tblGrid>'+rows+'</w:tbl>'
+    +(P.manque>0?par(hTxt12(P.manque/60)+" ne tiennent pas avant la fin de l'année.",{b:true,avant:100}):"")+par("Dates prévues d'après l'emploi du temps, sans les jours fériés, les congés ni les semaines de composition. Imprimé le "+P.auj+".",{i:true,sz:18,avant:100,apres:240})
+    +'<w:tbl><w:tblPr><w:tblW w:w="10500" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="3500"/><w:gridCol w:w="3500"/><w:gridCol w:w="3500"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>'+sig("L'enseignant(e)",P.prof)+sig("Visa du censeur ou du directeur des études","")+sig("Le chef d'établissement","")+'</w:tr></w:tbl>'+par("",{});
+  const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document '+W+'><w:body>'+corps+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="794" w:right="680" w:bottom="794" w:left="680" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  return zipOctets([{nom:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
+    {nom:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},{nom:"word/document.xml",data:doc}]); }
 /* ======================================================================
    Burkindi 2.0 — 93_licence_effet.js : effet de la licence dans l'aperçu
    (maquettes « Restes 1 à 4 » v2, points 50 à 54)
@@ -20089,6 +20321,8 @@ Object.assign(B2,{signeInterim:signeInterim,sousSignature:sousSignature,noteFait
 Object.assign(B2,{familleType:familleType,aCenseur:aCenseur,motArgent:motArgent,moduleArgent:moduleArgent,reglesType:reglesType,accorderType:accorderType,motsType:motsType,candidatsInterim:candidatsInterim,moiInterim:moiInterim,bureauxConvoc:bureauxConvoc,visaDu:visaDu,comptesSansObjet:comptesSansObjet,personneNommee:personneNommee,modifierEtab:modifierEtab});
 /* Burkindi 2.0.0 essai 11 — exports des points 562 à 568 */
 Object.assign(B2,{netCp:netCp,marqueCp:marqueCp,titresCours:titresCours,arbreCours:arbreCours,proposerSeances:proposerSeances,couperLecon:couperLecon,reunirLecons:reunirLecons,retirerLecon:retirerLecon,progDepuisCours:progDepuisCours,seancesAnnee:seancesAnnee,seancesPassees:seancesPassees,ensProgIci:ensProgIci,ensPdfEcran:ensPdfEcran,ensAttenteDetail:ensAttenteDetail});
+/* Burkindi 2.0.0 essai 12 — exports des points 569 à 582 */
+Object.assign(B2,{analysePP12:analysePP12,synthesePV12:synthesePV12,lignesProgression:lignesProgression,progressionHTML:progressionHTML,progressionDocx:progressionDocx,titreLibreCp:titreLibreCp});
 G.B2=B2;
 })(typeof window!=="undefined"?window:globalThis);
 </script>
@@ -20105,7 +20339,7 @@ G.B2=B2;
 const B=window.B2, $=id=>document.getElementById(id), esc=B.esc, n2=B.n2;
 /* référentiel des disciplines : les rubriques gardent le CODE ; nd(code) = le nom à l'écran, nds(liste) = noms séparés par des virgules */
 const nd=(x,u)=>x?B.nomDisc(S2.M,x,null,u):"", nds=(L,u,sep)=>(L||[]).map(x=>nd(x,u||"personne")).join(sep||", ");
-const VERSION="2.0.0 essai 11";   /* 2.0.0 essai N (décision du 14/12/2026) : changer ici seulement ; le mot « essai » est retiré à la validation */
+const VERSION="2.0.0 essai 12";   /* 2.0.0 essai N (décision du 14/12/2026) : changer ici seulement ; le mot « essai » est retiré à la validation */
 const mag=B.magasinAppareil("burkindi2");
 let S2=null;          /* session : {M,J,C,moi} */
 let sauv1x=null;      /* sauvegarde 1.x lue, en attente du code */
@@ -22501,7 +22735,7 @@ function formSpecifiquePz(ins){
      +'<p class="aide">La décision et la conduite sont proposées d\'après les notes et la vie scolaire ; vous pouvez les corriger.</p>';
   }
   if(t==="duplicata") h+='<div class="champ"><label>Bulletin du</label><select data-a="pzVal" data-k="trim">'+[1,2,3].map(x=>'<option value="'+x+'"'+(Number(pz.trim)===x?' selected':'')+'>'+libTrim(x)+'</option>').join("")+'</select></div>'
-     +'<p class="aide">Le duplicata est figé à la délivrance : sa réimpression sera identique, même si une note change ensuite. Il porte le QR code d\'authenticité du bulletin.</p>';
+     +'<p class="aide">Le duplicata est figé à la délivrance : sa réimpression sera identique, même si une note change ensuite. '+(B.certValable2(M.authenticite||null)?'Il porte le QR code d\'authenticité du bulletin.':'<b>Sans QR code</b> : l\'établissement n\'a pas encore de certificat.')+'</p>';
   if(t==="cursus") h+=apercuCursusPz(ins.eleveId,ins);
   if(t==="niveau"){ const m=B.moyAnnuelle(M,ins); if(m!==null) h+='<label class="coche"><input type="checkbox" data-a="pzVal" data-k="avecMoy"'+(pz.avecMoy?' checked':'')+'> Mentionner la moyenne annuelle ('+n2(m)+') et la décision</label>'; }
   return h;
@@ -25155,7 +25389,7 @@ function ensAccueil2(E){
   else { let pro=null, lib=""; for(let i=1;i<=14&&!pro;i++){ const d=new Date(now); d.setDate(d.getDate()+i); const l=B.ensCoursDuJour(E,B.versTexte(d)); if(l.length){ pro=l[0]; lib=i===1?"demain":B.libJourAnniv(d,now); } }
     const r=L.length?"":raisonSansCours(E,auj);
     h+='<div class="e2-vide"><b>'+(L.length?"Plus de cours aujourd'hui":"Pas de cours aujourd'hui")+'</b>'+(r?'<span>'+esc(r)+'</span>':'')+(pro?'<span>Prochain cours : '+esc(lib)+' '+esc(pro.d)+', '+esc(pro.classe)+'</span>':'')+'</div>'; }
-  if(L.length) h+='<h3 class="e2-h">Ma journée</h3><div class="e2-tl">'+L.map(s=>'<div class="e2-ti'+(String(s.f)<=hm?' fait':'')+(s===enc?' now':'')+'" data-ecl="'+esc(s.cid||"")+'" data-edisc="'+esc(s.code||s.disc)+'" role="button" tabindex="0"><span class="h">'+esc(s.d)+'</span><span class="pt"></span><span class="tx">'+pastille(E,s.classe)+esc(s.classe)+' · '+esc(B.abregeMat(s.disc))+(s===enc?' · <b>en cours</b>':'')+'</span></div>').join("")+'</div>';
+  if(L.length) h+='<h3 class="e2-h">Ma journée</h3><div class="e2-tl">'+L.map(s=>'<div class="e2-ti'+(String(s.f)<=hm?' fait':'')+(s===enc?' now':'')+'" data-ecl="'+esc(s.cid||"")+'" data-edisc="'+esc(s.code||s.disc)+'" role="button" tabindex="0"><span class="h">'+esc(s.d)+'</span><span class="pt"></span><span class="tx">'+pastille(E,s.classe)+esc(s.classe)+' · '+esc(B.abregeMat(s.disc))+(s===enc?' ·&nbsp;<b>en cours</b>':'')+'</span></div>').join("")+'</div>';
   if(etE!=="mas") (P.pp||[]).forEach(c=>{ const A=B.annivParmi(c.eleves||[],B.calAnnivEdt(P.edt),now); if(!A.length) return;   /* point 88 */
     if(etE==="red"){ h+=annivReduit("e","Ma classe ("+esc(c.code)+") : "+annivNb(A.length,A.some(x=>x.quand==="aujourd'hui")?"aujourd'hui":"à fêter")); return; }
     h+='<div class="e2-anv"><div class="an-h"><b>🎂 Anniversaire dans ma classe ('+esc(c.code)+')</b>'+annivCtl("e",false,cleA)+'</div>'+A.map(x=>'<div class="e2-ali"><span>'+esc(x.nom)+'</span><em>'+x.age+' ans '+(x.quand==="aujourd'hui"?"aujourd'hui":'· '+esc(x.quand))+'</em></div>').join("")+'</div>'; });
@@ -25164,7 +25398,7 @@ function ensAccueil2(E){
     h+='<div class="e2-not" id="ensDates"><div class="r"><b>Dates du trimestre</b><span class="e2-et2">'+esc(B.libTrim(D.t||D.dates[0].t))+'</span></div>'
      +(D.rappels.filter(x=>x.urg>=1&&!/^(Nouvelle date|Date modifiée)/.test(x.t)).map(x=>'<p class="e2-pd"><b>'+esc(x.t)+'</b></p>').join(""))
      +'<div class="e2-dates">'+D.dates.map(x=>'<div>'+(x.nouv?'<span class="nv">'+(x.modif?'MODIFIÉE':'NOUVEAU')+'</span>':'')+'<span>'+esc(x.lib.replace(/ \(dernier délai de saisie\)$/,""))+' : '+(x.fin&&x.fin!==x.deb?'du '+esc(x.deb.slice(0,5))+' au '+esc(x.fin):esc(x.deb))+'</span><i>('+esc(x.rel)+')</i></div>').join("")+'</div></div>';
-    if(D.dates.some(x=>x.nouv)) setTimeout(()=>{ if(B.ensVoirDates(E,B.dateTxt(new Date()))) ensEnregistrer(); },1500); } }
+    if(D.dates.some(x=>x.nouv)&&!window.dates12Tuile) setTimeout(()=>{ if(B.ensVoirDates(E,B.dateTxt(new Date()))) ensEnregistrer(); },1500); } }
   h+=ensStatsCarte(E);   /* aperçu 53 (E7 bis, point 425) : statistiques de mes classes */
   /* aperçu 47 (point 372) : appréciations du conseil du professeur principal */
   B.ensApprecListe(E).filter(g=>g.t===ensApT(E,g.cid)).forEach(g=>{ const n=g.el.filter(y=>B.ensApprecTxt(E,y.eid,g.t)).length, pc=g.el.length?Math.round(100*n/g.el.length):0;
@@ -25460,7 +25694,7 @@ function ensSuivi(E){
 }
 function ensRapD(E){ try{ return B.ensRappelsDates(E,B.dateTxt(new Date())).rappels; }catch(e){ return []; } }
 function ensRapNv(E){ return ensRapD(E).filter(x=>/^(Nouvelle date|Date modifiée)/.test(x.t)).length; }
-ENS_A.cloche=()=>{ const E=ensE(); if(!ensASuivre(E)||(ensRapD(E).length&&ensS.v==="suivi")){ ensS.v="acc"; ensRendre(); setTimeout(()=>{ const z=$("ensDates"); if(z) z.scrollIntoView({block:"start"}); },40); return; } ensS.v="suivi"; ensRendre(); };   /* aperçu 50 : sans élèves à suivre, ou depuis la liste, la cloche mène aux dates */
+ENS_A.cloche=()=>{ const E=ensE(); if(!ensASuivre(E)||(ensRapD(E).length&&ensS.v==="suivi")){ ensS.v="acc"; ensRendre(); setTimeout(()=>{ const z=$("ensDates"); if(z) z.scrollIntoView({block:"start"}); else if(ensS.dates12) ENS_A.dates12(); },40); return; } ensS.v="suivi"; ensRendre(); };   /* aperçu 50 : sans élèves à suivre, ou depuis la liste, la cloche mène aux dates */
 /* aperçu 41 (point 319) : à l'ouverture de la liste, les nouvelles alertes sont montrées (« NOUVEAU ») puis comptées comme vues */
 function ensVoirNouvelles(E){ if(E&&E.nouvAl&&Object.keys(E.nouvAl).length){ ensS.nvAff=Object.assign({},E.nouvAl); B.ensAlertesVues(E); ensEnregistrer(); } ensAlertesAndroidVu(E); }   /* aperçu 42 : la notification disparaît */
 ENS_A.svForm=b=>{ ensS.svForm=b.dataset.el; ensRendre(); };
@@ -28288,7 +28522,9 @@ Object.assign(RENDUS_ADM,{secr:vueSecr,secrLettres:vueSecrLettres,secrActes:vueS
 async function policeGras11(g,fn,vus){ if(vus[fn]!==undefined) return vus[fn]; let r=false; const lire=()=>{ try{ const f=g.commonObjs.get(fn); return !!(f&&(f.bold||f.black||/bold|black|heavy|semibold|demi/i.test(f.name||""))); }catch(e){ return null; } };
   r=lire(); if(r===null){ try{ await g.getOperatorList(); }catch(e){} r=lire(); } return vus[fn]=!!r; }
 async function lignes11(doc,n,vus){ const g=await doc.getPage(n), vp=g.getViewport({scale:1}), H=vp.height, tc=await g.getTextContent(), L=[];
-  for(const i of tc.items){ if(!i.str||(!i.str.trim()&&!i.width)) continue; const x=i.transform[4]-(vp.viewBox?vp.viewBox[0]:0), y=H-(i.transform[5]-(vp.viewBox?vp.viewBox[1]:0)), h=Math.hypot(i.transform[2],i.transform[3])||10; let l=null; for(let k=L.length-1;k>=0&&k>=L.length-12;k--) if(Math.abs(L[k].y-y)<3&&!(Math.abs(L[k].y-y)>.6&&h<11&&x-L[k].it[L[k].it.length-1].x-L[k].it[L[k].it.length-1].w>h*4)){ l=L[k]; break; }
+  const deja={}; for(const i of tc.items){ if(!i.str||(!i.str.trim()&&!i.width)) continue; { const k=i.str.trim()+"|"+Math.round(i.transform[4])+"|"+Math.round(i.transform[5]); if(i.str.trim()&&deja[k]) continue; deja[k]=1; }   /* 574 (essai 12) : le même texte écrit deux fois au même endroit (ombres de certains PDF) */
+    const x=i.transform[4]-(vp.viewBox?vp.viewBox[0]:0), y=H-(i.transform[5]-(vp.viewBox?vp.viewBox[1]:0)), h=Math.hypot(i.transform[2],i.transform[3])||10; let l=null; let dy=9; for(let k=L.length-1;k>=0&&k>=L.length-12;k--){ const e=Math.abs(L[k].y-y); if(e<3&&e<dy-.5&&!(e>.6&&h<11&&x-L[k].it[L[k].it.length-1].x-L[k].it[L[k].it.length-1].w>h*4)){ l=L[k]; dy=e; } }   /* essai 12 : la ligne la plus proche, pas la première */
+    if(!l||dy>.7) for(let k=L.length-(l?1:13);k>=0;k--) if(Math.abs(L[k].y-y)<.7&&L[k].it.some(q=>Math.abs(x-q.x-q.w)<h*3||Math.abs(q.x-x-i.width)<h*3)){ l=L[k]; break; }   /* un morceau de ligne écrit plus tard dans le PDF */
     if(!l){ if(!i.str.trim()) continue; l={p:n,y:y,it:[]}; L.push(l); } l.it.push({x:x,w:i.width,s:i.str,h:h,f:i.fontName,b:await policeGras11(g,i.fontName,vus),y:y}); }
   L.forEach(l=>{ l.it.sort((a,b)=>a.x-b.x); const z=l.it[l.it.length-1]; l.x0=l.it[0].x; l.x1=z.x+z.w; let s="", fin=null; l.it.forEach(i=>{ if(fin!==null&&i.x-fin>i.h*.25&&!/\s$/.test(s)&&!/^\s/.test(i.s)){ i.s=" "+i.s; } s+=i.s; fin=i.x+i.w; }); l.s=s.replace(/\s+/g," ").trim(); l.h=Math.max.apply(null,l.it.map(i=>i.h));
     const nb=l.s.replace(/\s/g,"").length||1; l.g=l.it.reduce((a,i)=>a+(i.b?i.s.replace(/\s/g,"").length:0),0)/nb; });
@@ -28368,14 +28604,22 @@ blocPdfEditeur=(f=>function(E,cle){ const h=f.apply(this,arguments); return E.pd
    Burkindi n'ajoute aucun mot. Un cours plein de formules s'ouvre en « Page du cours ».
    ====================================================================== */
 const MATH11=/math|cmmi|cmsy|cmex|cmr\d|stix|symbolmt/i;
-async function blocs11(doc,n){ const c=LECT.cache=LECT.cache||{}; if(c[n]) return c[n]; const q=await lignes11(doc,n,LECT.gras=LECT.gras||{}), g=q.g, H=q.H, O=window.pdfjsLib.OPS, U=window.pdfjsLib.Util, ol=await g.getOperatorList(), vb=g.getViewport({scale:1}).viewBox||[0,0,0,0], Wp=q.W;
+/* essai 12 : en-tête et pied répétés d'une page à l'autre (nom du cours, « Page 8 sur 146 ») : pas du cours */
+const bordCle11=l=>l.s.replace(/\d+/g,"#").replace(/\s+/g," ").trim(), bord11=(l,H)=>l.y<64||l.y>H-72;
+async function bords11(doc,n){ const c=LECT.bords=LECT.bords||{}; if(!c[n]) c[n]=lignes11(doc,n,LECT.gras=LECT.gras||{}).then(q=>q.L.filter(l=>bord11(l,q.H)).map(l=>({k:bordCle11(l),y:l.y})),()=>[]); return c[n]; }
+async function sansBords11(doc,n,L,H){ const nb=doc.numPages, V=[n-2,n-1,n+1,n+2].filter(p=>p>=1&&p<=nb); if(V.length<2||!L.some(l=>bord11(l,H))) return L; const X=await Promise.all(V.map(p=>bords11(doc,p)));
+  return L.filter(l=>!bord11(l,H)||X.filter(x=>x.some(o=>o.k===bordCle11(l)&&Math.abs(o.y-l.y)<5)).length<2); }
+async function blocs11(doc,n){ const c=LECT.cache=LECT.cache||{}; if(c[n]) return c[n]; const q=await lignes11(doc,n,LECT.gras=LECT.gras||{}); q.L=await sansBords11(doc,n,q.L,q.H); const g=q.g, H=q.H, O=window.pdfjsLib.OPS, U=window.pdfjsLib.Util, ol=await g.getOperatorList(), vb=g.getViewport({scale:1}).viewBox||[0,0,0,0], Wp=q.W;
   const rc=(m,b)=>{ const r=U.getAxialAlignedBoundingBox(b,m); return {x0:r[0]-vb[0],x1:r[2]-vb[0],y0:H-(r[3]-vb[1]),y1:H-(r[1]-vb[1])}; };
-  let m=[1,0,0,1,0,0]; const st=[], im=[], tr=[];
+  let m=[1,0,0,1,0,0]; const st=[], im0=[], im=[], tr=[];
   for(let i=0;i<ol.fnArray.length;i++){ const f=ol.fnArray[i], a=ol.argsArray[i];
     if(f===O.save) st.push(m); else if(f===O.restore) m=st.pop()||[1,0,0,1,0,0]; else if(f===O.transform) m=U.transform(m,a);
     else if(f===O.paintFormXObjectBegin){ st.push(m); if(a&&a[0]) m=U.transform(m,a[0]); } else if(f===O.paintFormXObjectEnd) m=st.pop()||m;
-    else if(f===O.paintImageXObject||f===O.paintInlineImageXObject||f===O.paintImageMaskXObject){ const r=rc(m,[0,0,1,1]), w=r.x1-r.x0, h=r.y1-r.y0; if(w>40&&h>25&&!(w>Wp*.9&&h>H*.9)) im.push(r); }
+    else if(f===O.paintImageXObject||f===O.paintInlineImageXObject||f===O.paintImageMaskXObject){ im0.push(rc(m,[0,0,1,1])); }
     else if(f===O.constructPath&&a&&a[2]){ const z=a[2], r=rc(m,[z[0],z[2],z[1],z[3]]), w=r.x1-r.x0, h=r.y1-r.y0; if((h<1.6&&w>20)||(w<1.6&&h>8)) tr.push(Object.assign(r,{v:h>8})); } }
+  /* 574 (essai 12) : une figure découpée en bandes par le logiciel qui a fait le PDF redevient une seule figure */
+  im0.sort((a,b)=>Math.round(a.x0)-Math.round(b.x0)||a.y0-b.y0); const im1=[]; im0.forEach(r=>{ const z=im1.find(z=>Math.abs(z.x0-r.x0)<1.5&&Math.abs(z.x1-r.x1)<1.5&&r.y0<z.y1+1.2&&r.y1>z.y0-1.2); if(z){ z.y0=Math.min(z.y0,r.y0); z.y1=Math.max(z.y1,r.y1); } else im1.push(Object.assign({},r)); });
+  im1.forEach(r=>{ const w=r.x1-r.x0, h=r.y1-r.y0; if(w>40&&h>25&&!(w>Wp*.9&&h>H*.9)) im.push(r); });
   /* tableaux : au moins trois traits verticaux qui se suivent */
   const tab=[]; tr.filter(t=>t.v).sort((a,b)=>a.y0-b.y0).forEach(t=>{ const z=tab[tab.length-1]; if(z&&t.y0<z.y1+4){ z.x0=Math.min(z.x0,t.x0); z.x1=Math.max(z.x1,t.x1); z.y1=Math.max(z.y1,t.y1); z.n++; } else tab.push({x0:t.x0,x1:t.x1,y0:t.y0,y1:t.y1,n:1}); });
   const Z=tab.filter(t=>t.n>=3&&t.x1-t.x0>120&&t.y1-t.y0>18).map(t=>({k:"tableau",x0:t.x0,x1:t.x1,y0:t.y0,y1:t.y1}));
@@ -28383,20 +28627,37 @@ async function blocs11(doc,n){ const c=LECT.cache=LECT.cache||{}; if(c[n]) retur
   const B0=Z.map(z=>({k:z.k,p:n,x0:Math.max(0,z.x0-4),x1:Math.min(Wp,z.x1+4),y0:Math.max(0,z.y0-3),y1:Math.min(H,z.y1+3)}));
   const L=q.L.filter(l=>!(/^[-– ]*\d{1,4}[-– ]*$/.test(l.s)&&(l.y>H-90||l.y<60))&&!Z.some(z=>l.y>z.y0-1&&l.y<z.y1+3&&l.x1>z.x0&&l.x0<z.x1));
   const math=l=>l.it.some(i=>MATH11.test(nomPolice11(g,i.f)));
-  /* exposants et indices (2e, cm³, CO₂) : remis dans leur ligne */
-  for(let i=L.length-1;i>=0;i--){ const l=L[i]; if(l.h>11||l.x1-l.x0>90||math(l)) continue; const o=L.filter(o=>o!==l&&o.h>l.h*1.25&&Math.abs(o.y-l.y)<9&&l.x0>o.x0-2&&l.x0<o.x1+30&&(o.x1-o.x0>40||!L.some(z=>z!==o&&z!==l&&z.h>=o.h&&Math.abs(z.y-l.y)<9&&z.x1-z.x0>40))).sort((a,b)=>Math.abs(a.y-l.y)-Math.abs(b.y-l.y))[0]; if(!o) continue; l.it.forEach(x=>{ x.sup=l.y<o.y?1:2; o.it.push(x); }); o.it.sort((a,b)=>a.x-b.x); L.splice(i,1); }
-  /* fraction dans une phrase : seule la fraction reste une image, à sa place */
-  for(let i=0;i<L.length;i++){ const o=L[i]; if(o.x1-o.x0<110) continue; const z=L.filter(l=>l!==o&&Math.abs(l.y-o.y)<14&&l.x1-l.x0<46&&math(l)); if(z.length<2) continue; z.sort((a,b)=>a.x0-b.x0); const G=[]; z.forEach(l=>{ const g0=G[G.length-1]; if(g0&&l.x0<g0.x1+3){ g0.x0=Math.min(g0.x0,l.x0); g0.x1=Math.max(g0.x1,l.x1); g0.y0=Math.min(g0.y0,l.y-l.h); g0.y1=Math.max(g0.y1,l.y); g0.n++; } else G.push({x0:l.x0,x1:l.x1,y0:l.y-l.h,y1:l.y,n:1}); });
-    if(G.some(x=>x.n<2)) continue; G.forEach(x=>o.it.push({x:x.x0,w:x.x1-x.x0,s:"",h:10,im:{p:n,x0:x.x0-.8,x1:x.x1+.4,y0:x.y0-1,y1:x.y1+2.5}})); o.it.sort((a,b)=>a.x-b.x); z.forEach(l=>L.splice(L.indexOf(l),1)); i=L.indexOf(o); }
+  /* 574 (essai 12) : une formule dans une phrase reste une petite image du cours, à sa place ; la phrase reste du texte.
+     Morceau « à dessiner » : lettres que le PDF ne sait pas nommer, ou petits morceaux au-dessus et au-dessous de la ligne (fraction, flèche). */
+  const poids={}; L.forEach(l=>l.it.forEach(i=>{ const h=Math.round(i.h); poids[h]=(poids[h]||0)+i.s.length; })); const corps=Number(Object.keys(poids).sort((a,b)=>poids[b]-poids[a])[0])||12, S=[];
+  const puceIl=(l,i)=>l.it[0]===i&&/^[\u0001-\u001f]$/.test(i.s.trim())&&l.it.length>1&&l.it[1].x-i.x-i.w>4;   /* puce illisible en début de ligne */
+  L.forEach(l=>{ if(l.it.length&&puceIl(l,l.it[0])) l.it[0].s="•"; l.it.forEach(i=>{ i.nul=illisible11(i.s); }); });
+  const bon=l=>l.it.reduce((a,i)=>a+(i.nul?0:i.s.replace(/\s/g,"").length),0), porte=l=>l.h>=corps*.85&&(l.x1-l.x0>110||bon(l)>=2)&&bon(l)>0;
+  for(let i=L.length-1;i>=0;i--){ const l=L[i]; if(porte(l)) continue; const seul=!L.some(o=>o!==l&&porte(o)&&Math.abs(o.y-l.y)<corps*1.25); if(seul) continue;
+    /* les morceaux d'une petite ligne, chacun à sa place */ const M=[]; l.it.forEach(x=>{ if(!x.s.trim()) return; const d=M[M.length-1]; if(d&&x.x-(d[d.length-1].x+d[d.length-1].w)<Math.max(2,x.h*.35)) d.push(x); else M.push([x]); }); const reste=[];
+    M.forEach(m=>{ const x0=m[0].x, x1=m[m.length-1].x+m[m.length-1].w, o=L.filter(o=>o!==l&&porte(o)&&Math.abs(o.y-l.y)<corps*1.25&&x0>o.x0-6&&x0<o.x1+corps*3).sort((a,b)=>Math.abs(a.y-l.y)-Math.abs(b.y-l.y))[0]; if(o&&x1-x0<160) S.push({it:m,x0:x0,x1:x1,y0:l.y-m.reduce((a,z)=>Math.max(a,z.h),0),y1:l.y+1.5,y:l.y,h:l.h,o:o,nul:m.some(z=>z.nul)}); else reste.push(...m); });
+    if(!reste.length) L.splice(i,1); else if(reste.length<l.it.filter(x=>x.s.trim()).length){ l.it=reste; l.x0=reste[0].x; l.x1=reste[reste.length-1].x+reste[reste.length-1].w; } }
+  L.filter(porte).forEach(o=>{ const P=S.filter(z=>z.o===o), G=[]; o.it.forEach(i=>{ if(i.nul&&i.s.trim()) P.push({x0:i.x,x1:i.x+i.w,y0:o.y-o.h,y1:o.y+2.5,y:o.y,h:i.h,nul:true,dans:true}); });
+    P.forEach(z=>{ z.des=z.nul||P.some(q=>q!==z&&!q.dans&&!z.dans&&(q.y-o.y)*(z.y-o.y)<0&&Math.abs(q.y-z.y)>corps*.6&&q.x0<z.x1+1&&q.x1>z.x0-1); });
+    P.filter(z=>!z.des).forEach(z=>z.it.forEach(x=>{ x.sup=z.y<o.y?1:2; o.it.push(x); }));   /* exposants et indices : remis dans leur ligne */
+    P.filter(z=>z.des).sort((a,b)=>a.x0-b.x0).forEach(z=>{ const g=G[G.length-1]; if(g&&z.x0<g.x1+3){ g.x1=Math.max(g.x1,z.x1); g.y0=Math.min(g.y0,z.y0); g.y1=Math.max(g.y1,z.y1); } else G.push({x0:z.x0,x1:z.x1,y0:z.y0,y1:z.y1}); });
+    /* signe seul entre deux formules : la même image */
+    G.forEach(g=>{ o.it=o.it.filter(i=>{ const m=i.x+i.w/2; return !(i.w<=g.x1-g.x0+2&&m>g.x0-.5&&m<g.x1+.5); }); });
+    G.forEach(g=>o.it.push({x:g.x0,w:g.x1-g.x0,s:"",h:10,im:{p:n,base:o.y,x0:g.x0-.8,x1:g.x1+.8,y0:Math.min(g.y0,o.y-corps*.8)-1,y1:Math.max(g.y1,o.y+corps*.2)+1}}));
+    o.it.sort((a,b)=>a.x-b.x); let s="", fin=null; o.it.forEach(i=>{ if(!i.im&&!i.sup&&fin!==null&&i.x-fin>i.h*.25&&!/\s$/.test(s)&&!/^\s/.test(i.s)) i.s=" "+i.s; if(i.im&&fin!==null&&i.x-fin>1.5) i.esp=true; s+=i.im?"":i.s; fin=i.x+i.w; }); o.s=s.replace(/\s+/g," ").trim(); if(o.it.length){ o.x0=Math.min(o.x0,o.it[0].x); o.x1=Math.max(o.x1,o.it[o.it.length-1].x+o.it[o.it.length-1].w); } o.fo=G.length; });
+  for(let i=L.length-1;i>=0;i--) if(!L[i].it.length) L.splice(i,1);
   const droite=L.map(l=>l.x1).sort((a,b)=>a-b)[Math.floor(L.length*.93)]||Wp*.8, mot1=l=>(l.x1-l.x0)/Math.max(1,l.s.length)*(l.s.split(" ")[0].length+1), inter=(()=>{ const D=[]; for(let i=1;i<L.length;i++){ const d=L[i].y-L[i-1].y; if(d>8&&d<34) D.push(d); } D.sort((a,b)=>a-b); return D[Math.floor(D.length*.3)]||17; })();
-  let c0=null; L.forEach(function(l){ const sp=l.it.map(i=>({s:i.s,b:!!i.b,sup:i.sup||0,im:i.im||null})), pres=L.some(o=>o!==l&&Math.abs(o.y-l.y)<13), plein=l.x1, mk=B.marqueCp(B.netCp(l.s)), gras=l.g>.6;
+  const sansGras=!L.some(l=>l.g>.6&&B.marqueCp(B.netCp(l.s))); let c0=null; L.forEach(function(l){ const sp=l.it.map(i=>({s:(i.im&&i.esp?" ":"")+i.s,b:!!i.b,sup:i.sup||0,im:i.im||null})), pres=l.it.every(i=>!i.im)&&(illisible11(l.s)||L.some(o=>o!==l&&Math.abs(o.y-l.y)<Math.min(13,corps*.95)&&o.x0<l.x1&&o.x1>l.x0)), plein=l.x1, mk=B.marqueCp(B.netCp(l.s)), gras=l.g>.6;
     if(pres){ if(c0&&c0.k==="formule"&&l.y-c0.fin<16){ c0.y1=Math.max(c0.y1,l.y+6); c0.y0=Math.min(c0.y0,l.y-l.h-2); c0.x1=Math.max(c0.x1,l.x1+4); c0.x0=Math.min(c0.x0,l.x0-4); c0.fin=l.y; return; } c0={k:"formule",p:n,x0:l.x0-4,x1:l.x1+4,y0:l.y-l.h-3,y1:l.y+6,fin:l.y}; B0.push(c0); return; }
-    const tt=gras&&!!mk&&l.s.length<200, puce=/^([-−–•➢✓❖*✰▪►●○◦‣]|→|\uF0B7|\uF0A7|\uF0D8|\uF0FC)/.test(l.s), fr=l.it.some(i=>i.im);
+    const tt=!!mk&&l.s.length<200&&(gras||(sansGras&&B.titreLibreCp(mk.t))),   /* 582 : cours aux titres sans gras */ puce=/^([-−–•➢✓❖*✰▪►●○◦‣]|→|\uF0B7|\uF0A7|\uF0D8|\uF0FC)/.test(l.s), fr=l.it.some(i=>i.im);
     if(c0&&c0.k==="texte"&&!tt&&!mk&&!puce&&!(l.it[0].b&&/^[^:]{3,32}\s?:/.test(l.s)&&/[.…;!?]$/.test(txt11(c0)))&&c0.plein+mot1(l)>droite-6&&l.y-c0.fin<(fr||c0.fr?inter*1.9:inter*1.35)){ c0.sp.push({s:" "}); c0.sp.push.apply(c0.sp,sp); c0.fin=l.y; c0.y1=l.y+4; c0.plein=plein; c0.fr=c0.fr||fr; return; }
     if(c0&&c0.k==="titre"&&gras&&!mk&&!puce&&c0.plein+mot1(l)>droite-6&&l.y-c0.fin<inter*1.6){ c0.sp.push({s:" "}); c0.sp.push.apply(c0.sp,sp); c0.fin=l.y; c0.y1=l.y+4; c0.plein=plein; return; }
     c0={k:tt?"titre":"texte",g:mk&&mk.g,p:n,x0:l.x0,x1:l.x1,y0:l.y-l.h,y1:l.y+4,fin:l.y,sp:sp,plein:plein,puce:puce,fr:fr,gras:gras}; B0.push(c0); });
   return c[n]={B:B0.sort((a,b)=>a.y0-b.y0),g:g,H:H,W:Wp}; }
 function nomPolice11(g,f){ try{ const x=g.commonObjs.get(f); return x&&x.name||""; }catch(e){ return ""; } }
+/* lettres que le PDF ne sait pas nommer (codes de commande, écritures sans rapport avec un cours) : elles se dessinent, elles ne s'écrivent pas. L'arabe est gardé. */
+const ILLIS11=/[\u0001-\u0008\u000E-\u001F\u0700-\u1CFF\u2800-\u28FF\u2E80-\uD7FF\uE000-\uEFFF\uF100-\uF8FF\uFFFD]/;
+function illisible11(s){ return ILLIS11.test(s); }
 const txt11=b=>(b.sp||[]).map(x=>x.s).join("").replace(/\s+/g," ").trim();
 /* la leçon, du titre où elle commence au titre suivant ; un écran par sous-titre, par schéma, par tableau */
 async function ecrans11(doc,o){ const X=[]; let e=null, titre="", n=0; const nouv=(p,suite)=>{ e={p:p,b:[],l:0,titre:titre,suite:!!suite}; X.push(e); };
@@ -28417,7 +28678,7 @@ async function ecrans11(doc,o){ const X=[]; let e=null, titre="", n=0; const nou
   return {E:R,formules:nF>=4&&nF>nT*.15}; }
 async function image11(b,larg,max){ const q=await blocs11(LECT.doc,b.p), r=Math.min(3,window.devicePixelRatio||1), w=b.x1-b.x0, h=b.y1-b.y0; let s=larg/w; if(max&&h*s>max) s=max/h; const k=document.createElement("canvas"); k.width=Math.max(1,Math.round(w*s*r)); k.height=Math.max(1,Math.round(h*s*r)); k.style.width=Math.round(w*s)+"px"; k.style.height=Math.round(h*s)+"px";
   await q.g.render({canvasContext:k.getContext("2d"),viewport:q.g.getViewport({scale:s*r}),transform:[1,0,0,1,-b.x0*s*r,-b.y0*s*r]}).promise; return k; }
-function sp11(b){ let h=""; b.sp.forEach((x,i)=>{ if(x.im){ h+='<span class="lc-fr" data-i="'+i+'"></span>'; return; } const t=esc(x.s); h+=x.sup?(x.sup===1?'<sup>'+t+'</sup>':'<sub>'+t+'</sub>'):x.b?'<b>'+t+'</b>':t; }); return h.replace(/<\/b><b>/g,"").replace(/\s+/g," "); }
+function sp11(b){ let h=""; b.sp.forEach((x,i)=>{ if(x.im){ h+=(x.s?" ":"")+'<span class="lc-fr" data-i="'+i+'"></span>'; return; } const t=esc(x.s); h+=x.sup?(x.sup===1?'<sup>'+t+'</sup>':'<sub>'+t+'</sub>'):x.b?'<b>'+t+'</b>':t; }); return h.replace(/<\/b><b>/g,"").replace(/\s+/g," "); }
 const TAILLES11=[16,18,20,23,26,30];
 function taille11(){ let t=2; try{ const v=Number(localStorage.getItem("burk_lect_t")); if(v>=0&&v<TAILLES11.length&&localStorage.getItem("burk_lect_t")!==null) t=v; }catch(e){} return LECT.t11===undefined?(LECT.t11=t):LECT.t11; }
 /* dessiner l'écran */
@@ -28427,14 +28688,14 @@ async function dessinerEcran(){ const C=$("pdfvC"), o=LECT.o, e=LECT.ec[LECT.i];
     else { z=document.createElement(b.k==="formule"?"div":"button"); z.className="lc-im"; if(b.k!=="formule"){ z.type="button"; z.setAttribute("aria-label",(b.k==="figure"?"Schéma":"Tableau")+" : toucher pour agrandir"); z.onclick=()=>agrandir11(b); } att.push([z,b,b.k]); } d.appendChild(z); });
   C.innerHTML=""; C.appendChild(d); C.scrollTop=0; window.__lcEcran=LECT.i; window.__lcPret=false;
   const lg=Math.max(200,C.clientWidth-28), px=TAILLES11[taille11()];
-  for(const [z,b,k] of att){ let c; try{ c=await image11(b,k==="fr"?(b.x1-b.x0)*px/12.5:k==="formule"?Math.min(lg,(b.x1-b.x0)*px/12.5):Math.min(lg,820),k==="fr"||k==="formule"?0:Math.max(220,C.clientHeight-90)); }catch(x){ continue; } if(jeton!==LECT.jet) return; c.setAttribute("role","img"); c.setAttribute("aria-label",k==="fr"?"fraction (image du cours)":k==="formule"?"formule (image du cours)":k==="figure"?"schéma du cours":"tableau du cours"); z.appendChild(c); if(k==="figure"||k==="tableau"){ const s=document.createElement("small"); s.textContent="Touchez pour agrandir"; z.appendChild(s); } }
+  for(const [z,b,k] of att){ let c; try{ c=await image11(b,k==="fr"?Math.min(lg,(b.x1-b.x0)*px/12.5):k==="formule"?Math.min(Math.max(lg,(b.x1-b.x0)*1.25),(b.x1-b.x0)*px/12.5):Math.min(lg,820),k==="fr"||k==="formule"?0:Math.max(220,C.clientHeight-90)); }catch(x){ continue; } if(jeton!==LECT.jet) return; if(k==="fr"&&b.base) c.style.verticalAlign=-((b.y1-b.base)*parseFloat(c.style.height)/(b.y1-b.y0)).toFixed(1)+"px"; c.setAttribute("role","img"); c.setAttribute("aria-label",k==="fr"?"fraction (image du cours)":k==="formule"?"formule (image du cours)":k==="figure"?"schéma du cours":"tableau du cours"); z.appendChild(c); if(k==="figure"||k==="tableau"){ const s=document.createElement("small"); s.textContent="Touchez pour agrandir"; z.appendChild(s); } }
   window.__lcPret=true; }
 /* 564.8 : le schéma ou le tableau prend tout l'écran ; couché s'il est plus large que haut */
 async function agrandir11(b){ const V=$("pdfV"); if(!V||$("lcG")) return; const d=document.createElement("div"); d.id="lcG"; d.className="lc-g"; d.setAttribute("role","dialog"); d.setAttribute("aria-label","Schéma agrandi"); d.innerHTML='<div class="lc-gi"></div><button type="button" class="btn sec" data-lv="gfermer">Fermer</button>'; V.appendChild(d);
   const W=innerWidth, H=innerHeight, w=b.x1-b.x0, h=b.y1-b.y0, tour=W<H&&w>h*1.05, lw=(tour?H:W)-24, lh=(tour?W:H)-24; const c=await image11(b,lw,lh); if(!$("lcG")) return; if(tour) d.classList.add("tour"); d.querySelector(".lc-gi").appendChild(c); d.querySelector("button").focus(); }
 /* ---- brancher sur le lecteur (mode « dispenser » seulement) ---- */
 const enTexte11=()=>LECT.o&&LECT.o.mode==="dispenser"&&LECT.vue==="texte"&&LECT.ec&&LECT.ec.length;
-ouvrirLecteur=(f=>async function(o){ LECT.vue="page"; LECT.ec=null; LECT.i=0; LECT.cache={}; LECT.gras={}; LECT.sansTexte=false; if(o.mode!=="dispenser") return f(o);
+ouvrirLecteur=(f=>async function(o){ LECT.vue="page"; LECT.ec=null; LECT.i=0; LECT.cache={}; LECT.bords={}; LECT.gras={}; LECT.sansTexte=false; if(o.mode!=="dispenser") return f(o);
   await f(o); if(!LECT.doc||LECT.o!==o) return; const veut=o.vue||(o.h?"texte":"page"); if(veut!=="texte"){ majBarre(); return; } await passerTexte11(!o.vue); })(ouvrirLecteur);
 async function passerTexte11(auto){ const o=LECT.o; if(!LECT.ec){ const C=$("pdfvC"); if(C) C.classList.add("lc-att"); let r; try{ r=await ecrans11(LECT.doc,o); }catch(e){ console.error(e); r={E:[]}; } if(LECT.o!==o||!LECT.doc) return; if(C) C.classList.remove("lc-att");
     LECT.ec=r.E; const lettres=r.E.reduce((a,x)=>a+x.l,0); if(!r.E.length||(lettres<40&&!r.E.some(x=>x.im))){ LECT.ec=[]; LECT.sansTexte=true; LECT.vue="page"; majBarre(); return; }
@@ -29824,7 +30085,7 @@ function structure9(){
     ["Année",[["Classes","admClasses",A.admClasses,"Créer, renommer, régime"],["Calendrier et jours fériés","admCal",A.admCal,"Trimestres, congés, fermetures"],["Programme du trimestre","admProgT",A.admProgT,"Compositions, arrêt des notes, conseil"],["Passage et archives","psg",voitArchives(),"Année suivante, années passées"]]],
     ["Identité",[["Fiche, logo, signature","admEtab",A.admEtab,"Nom, type, chef, images"]]],
     ["Personnes et appareils",[["Comptes, intérim et droits","admUtil",A.admUtil,"Codes, profils, qui fait quoi"],["Téléphones des enseignants","admTel",A.admTel,"Installer, renvoyer, journal"],["Progressions","admProg",A.admProg,"Avance ou retard dans le programme"],["Postes de l'administration","admPostes",A.admPostes,"Autres ordinateurs"],["Ce poste","admPoste2",A.admPoste2,"Envoyer les saisies, recevoir"]]],
-    ["Sécurité",[["Sauvegarde","admSauv",A.admSauv,"Enregistrer, reprendre"],["Remise à zéro","admNett",A.admNett,"Retirer des élèves, recommencer"],["Vérifier un QR code","admAuth",A.admAuth,"Bulletins et cartes"]]],
+    ["Sécurité",[["Sauvegarde","admSauv",A.admSauv,"Enregistrer, reprendre"],["Remise à zéro","admNett",A.admNett,"Retirer des élèves, recommencer"],["QR code et authenticité","admAuth",A.admAuth,"Bulletins et cartes"]]],
     ["Options",[["Licence","admLic",A.admLic,"Code, date de fin"],["Modules utilisés","admModules",A.admModules,"Avec ou sans la caisse"],["Estimation du risque (IA)","admIA",A.admIA,"Modèle, arrêter l'affichage"],["Données pour l'étude","etude",peutPsg()&&!enArchive(),"Fichier anonyme"]]]]};
   const R={}; Object.keys(S).forEach(m=>{ const g=S[m].map(x=>[x[0],x[1].filter(y=>y[2]).map(y=>[y[0],y[1],y[3]])]).filter(x=>x[1].length); if(g.length) R[m]=g; });
   if(S2.moi.profil==="enseignant"&&!(S2.moi.extras||[]).length) ["Emplois du temps","Secrétariat","Établissement"].forEach(m=>delete R[m]);
@@ -30000,6 +30261,188 @@ RENDUS_ADM.secr=()=>vueSecr(); RENDUS_ADM.secrActes=()=>vueSecrActes();
 /* étape 3 : le rappel « personne à prévenir » est dans la page des cartes, sans fenêtre de plus */
 choixSansPrevenir=()=>Promise.resolve("imprimer");
 RENDUS_ADM.admCartes=(f=>function(){ return f.apply(this,arguments).replace(/( sans personne à prévenir<\/b>)/,(x,a)=>a+' (ligne pointillée sur la carte, à remplir à la main)'); })(RENDUS_ADM.admCartes);
+/* ======================================================================
+   Burkindi 2.0.0 essai 12 — ui_admin9zzz_x12a_cours.js : 569 chrono · 574 lettres perdues · 575 agrandir le cours seul · 577 imprimer la progression
+   ====================================================================== */
+/* ---- 569 : le temps qui reste, en minutes, sur le téléphone de l'enseignant seulement (rien n'est envoyé) ---- */
+const LEC55=55;
+function chCle12(){ const o=LECT.o; return o?o.ck+"|"+o.lid:""; }
+function chLire12(){ try{ return JSON.parse(localStorage.getItem("burk_chrono")||"null"); }catch(e){ return null; } }
+function chGarder12(x){ try{ localStorage.setItem("burk_chrono",JSON.stringify(x)); }catch(e){} }
+function chMasque12(v){ if(v===undefined){ try{ return localStorage.getItem("burk_chrono_masque")==="1"; }catch(e){ return !!LECT.chM; } } LECT.chM=v; try{ localStorage.setItem("burk_chrono_masque",v?"1":"0"); }catch(e){} }
+function chDepart12(){ const o=LECT.o, now=Date.now(), g=chLire12(); /* le même cours rouvert dans l'heure continue son temps */ if(g&&g.k===chCle12()&&g.fin>now&&g.fin-now<=LEC55*6e4){ LECT.ch={fin:g.fin}; return; }
+  let fin=now+LEC55*6e4; if(o.fin&&o.fin.getTime()>now) fin=Math.min(fin,o.fin.getTime()); LECT.ch={fin:fin}; chGarder12({k:chCle12(),fin:fin}); }
+majTemps=function(){ const o=LECT.o, z=$("pdfvR"); if(!o||!z) return; if(o.mode!=="dispenser"){ z.textContent=""; return; } if(!LECT.ch) chDepart12();
+  const m=Math.ceil((LECT.ch.fin-Date.now())/6e4), fini=m<=0, j=!fini&&m<=5, cache=chMasque12();
+  z.innerHTML='<button type="button" class="ch12'+(fini?' f':j?' j':'')+'" data-ch="menu" aria-label="'+(fini?'Temps du cours fini':'Il reste '+m+' minutes de cours')+(cache?', temps masqué':'')+'">'+(cache?'⏱':fini?'Fini':m+' min')+'</button>';
+  if(fini&&!LECT.finDemandee&&!$("voile").classList.contains("on")){ LECT.finDemandee=true; demanderFinCours(); } };
+ouvrirLecteur=(f=>async function(o){ LECT.ch=null; vueFixe12(true); try{ await f(o); }finally{ if(!LECT.doc) vueFixe12(false); } if(LECT.doc&&LECT.o===o&&o.mode==="dispenser"&&!LECT.tic) LECT.tic=setInterval(majTemps,15000); if(LECT.doc) pincer12(); })(ouvrirLecteur);
+fermerLecteur=(f=>async function(){ LECT.ch=null; vueFixe12(false); return f.apply(this,arguments); })(fermerLecteur);
+document.addEventListener("click",function(ev){ const b=ev.target.closest&&ev.target.closest("[data-ch]"); if(!b||!LECT.o) return; ev.stopImmediatePropagation(); const m=Math.max(0,Math.ceil((LECT.ch.fin-Date.now())/6e4)), h=new Date(LECT.ch.fin), c=chMasque12();
+  if(c){ chMasque12(false); majTemps(); return; }
+  ouvrirFenetre("Temps du cours",'<p>'+(m?'Il reste <b>'+m+' min</b> : fin à '+String(h.getHours()).padStart(2,"0")+'h'+String(h.getMinutes()).padStart(2,"0")+'.':'Le temps est fini.')+'</p><p class="aide">Une fois masqué, touchez ⏱ pour le revoir. Le temps reste sur ce téléphone : il n\'est pas envoyé.</p>',
+    [{t:"Masquer",f:()=>{ chMasque12(true); fermerFenetre(); majTemps(); }},{t:"Remettre à 55 min",sec:true,f:()=>{ LECT.ch={fin:Date.now()+LEC55*6e4}; LECT.finDemandee=false; chGarder12({k:chCle12(),fin:LECT.ch.fin}); fermerFenetre(); majTemps(); }},{t:"Fermer",sec:true,f:fermerFenetre}]); },true);
+
+/* ---- 575 : pendant la lecture, l'écran ne s'agrandit plus en entier ; deux doigts agrandissent le cours seul ---- */
+let metaVue12=null;
+function vueFixe12(oui){ const m=document.querySelector('meta[name="viewport"]'); if(!m) return; if(oui){ if(metaVue12===null) metaVue12=m.getAttribute("content"); m.setAttribute("content",metaVue12.replace(/,?\s*maximum-scale=[^,]*/,"")+", maximum-scale=1"); } else if(metaVue12!==null){ m.setAttribute("content",metaVue12); metaVue12=null; } }
+function pincer12(){ const V=$("pdfV"); if(!V||V.dataset.pince) return; V.dataset.pince="1"; let d0=0; const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  V.addEventListener("touchstart",e=>{ if(e.touches.length===2) d0=dist(e); },{passive:true});
+  V.addEventListener("touchmove",e=>{ if(e.touches.length!==2) return; if(e.cancelable) e.preventDefault(); if(!d0) return; const r=dist(e)/d0; if(r>1.22||r<.82){ d0=dist(e); agrandirPince12(r>1); } },{passive:false});
+  V.addEventListener("touchend",e=>{ if(e.touches.length<2) d0=0; },{passive:true}); }
+function agrandirPince12(plus){ const g=$("lcG"); if(g){ const c=g.querySelector("canvas"); if(c){ const w=parseFloat(c.style.width), h=parseFloat(c.style.height), k=plus?1.3:1/1.3, b=Number(c.dataset.w0||(c.dataset.w0=w)); if(w*k>=b*.98&&w*k<=b*4){ c.style.width=w*k+"px"; c.style.height=h*k+"px"; } } return; }
+  const b=document.querySelector('#pdfvB [data-lv="'+(plus?"plus":"moins")+'"]'); if(b&&!b.disabled) b.click(); }
+
+/* ---- 574 : prévenir quand le PDF a des lettres que rien ne nomme (souvent des carrés vides) ---- */
+lireTitres11=(f=>async function(doc,avance,arret){ let n=0; const g0=doc.getPage.bind(doc), vus={}; const D=new Proxy(doc,{get:(t,k)=>k==="getPage"?async i=>{ const p=await g0(i); if(!vus[i]){ vus[i]=1; try{ const tc=await p.getTextContent(); tc.items.forEach((x,j)=>{ if(/[\u0001-\u0008\u000E-\u001F]/.test(x.str)&&!(x.str.trim().length===1&&tc.items[j+1]&&tc.items[j+1].transform&&Math.abs(tc.items[j+1].transform[5]-x.transform[5])<2&&tc.items[j+1].transform[4]-x.transform[4]>x.width+6)) n+=x.str.replace(/[^\u0001-\u0008\u000E-\u001F]/g,"").length; }); }catch(e){} } return p; }:typeof t[k]==="function"?t[k].bind(t):t[k]}); const r=await f(D,avance,arret); if(r) r.perdues=n; LECT.perdues12=n; return r; })(lireTitres11);
+ensProgVue=(f=>function(E){ const h=f.apply(this,arguments), n=ensS.progEd&&LECT.perdues12, i=h.indexOf('id="pc_n"'); if(!(n>=25)||i<0) return h; const k=h.lastIndexOf("<p",i)>0?h.indexOf(">",h.indexOf('id="pcVue"')):-1;
+  return k<0?h:h.slice(0,k+1)+'<div class="prudence" id="pcPerdues"><b>Ce PDF a perdu des lettres</b> (formules, vecteurs) : elles peuvent sortir en carrés vides, même dans « Page du cours ». Ouvrez le cours d\'origine dans Word, puis « Enregistrer sous » › PDF, et joignez le nouveau fichier.</div>'+h.slice(k+1); })(ensProgVue);
+
+/* ---- 577 : la progression sur papier, en PDF ou en Word ---- */
+function nomProg12(P,ext){ return "Burkindi_progression_"+(P.x.nom+"_"+P.x.classe+"_"+P.prof).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"_")+"."+ext; }
+function progPapier12(ck){ return B.lignesProgression(ensE(),ck,ensAujTxt()); }
+function imprimerProg12(P){ $("pageRegle").textContent="@page{size:A4 portrait;margin:12mm 11mm}"; $("zone-impression").innerHTML='<div class="bfeuille por flot">'+B.progressionHTML(P)+'</div>'; setTimeout(()=>window.print(),60); }
+ENS_A.pgImpr=b=>{ const P=progPapier12(b.dataset.ck); if(!P) return;
+  ouvrirFenetre("Imprimer la progression",'<p><b>'+esc(P.x.classe)+' — '+esc(P.x.nom)+'</b> · '+P.lecons+' leçons, '+P.faites+' faite(s)</p><p class="aide">Avec les dates prévues, ce qui est déjà fait et la place des signatures. Pour un PDF : « Imprimer ou PDF », puis choisissez « Enregistrer au format PDF ».</p>',
+    [{t:"Voir",sec:true,f:()=>{ fermerFenetre(); voirFeuilles12("Progression "+P.x.classe,'<div class="bfeuille por flot">'+B.progressionHTML(P)+'</div>',[{t:"Imprimer",f:()=>imprimerProg12(P)}]); }},{t:"Imprimer ou PDF",f:()=>{ fermerFenetre(); imprimerProg12(P); }},{t:"Word",sec:true,f:()=>{ fermerFenetre(); telecharger(B.progressionDocx(P),B.MIME_DOCX,nomProg12(P,"docx")); }},{t:"Annuler",sec:true,f:fermerFenetre}]); };
+ensProgDetail=(f=>function(E){ const h=f.apply(this,arguments); return ensS.progCk&&/data-ea="pgRet"/.test(h)?h.replace(/(<button type="button" class="btn mini sec" data-ea="pgRet">[^<]*<\/button>)/,'$1<button type="button" class="btn mini sec" data-ea="pgImpr" data-ck="'+esc(ensS.progCk)+'">Imprimer (PDF, Word)</button>'):h; })(ensProgDetail);
+/* ======================================================================
+   Burkindi 2.0.0 essai 12 — ui_admin9zzz_x12b_tel.js : le téléphone de l'enseignant (maquette 579-580 validée le 29/12/2026, Q201 a)
+   579 en-tête fixe et court · 580 les notes d'abord, boutons, onglet « Mes cours » · 578 boutons grisés lisibles
+   ====================================================================== */
+const mod12=(h,f)=>{ const t=document.createElement("template"); t.innerHTML=h; f(t.content,s=>t.content.querySelector(s),s=>[...t.content.querySelectorAll(s)]); return t.innerHTML; };
+const ICO12={cours:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>',
+  app:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',stat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>',dates:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>'};
+const TITRES12={acc:"",edt:"Mon emploi du temps",cours:"Mes cours",notes:"Mes notes",suivi:"À suivre",apprec:"Appréciations",stats:"Statistiques"};
+/* 579 : une seule ligne, toujours en haut ; le bonjour et la date restent sur l'accueil ; le thème passe dans « ⋯ » */
+ensBande=(f=>function(E){ const v=ensS.v||"acc", tt=TITRES12[v]||"", sombre=document.documentElement.classList.contains("sombre");
+  return mod12(f.apply(this,arguments),(T,q)=>{ const l=q(".e2-l1"), et=q(".e2-et, .e2-sel"), th=q('.e2-ic[data-ea=theme]'), per=q(".e2-per"), bj=q(".e2-bj"), dt=q(".e2-dt"), menu=q(".e2-menu"); if(th) th.remove();
+    if(et){ const b=document.createElement("span"); b.className="e2-t12"; et.before(b); if(tt&&et.classList.contains("e2-et")) b.innerHTML='<b>'+esc(tt)+'</b>'; b.appendChild(et); if(!tt||!et.classList.contains("e2-et")){ const p=document.createElement("small"); p.textContent=tt||B.libTrim(ensPeriode(E,new Date()).t); b.appendChild(p); } }
+    [per,bj,dt].forEach(x=>{ if(x) x.remove(); }); const ba=q(".e2-bande"); ba.innerHTML=""; ba.appendChild(l);
+    if(menu) menu.insertAdjacentHTML("afterbegin",'<button type="button" data-ea="theme">'+(sombre?"Thème clair":"Thème sombre")+'</button>');
+    if(v==="acc"){ const z=document.createElement("div"); z.className="e2-sal12"; if(bj) z.appendChild(bj); if(dt) z.appendChild(dt); if(per) z.appendChild(per); T.appendChild(z); } }); })(ensBande);
+/* 580 : cinq onglets */
+ensCadre2=function(E,contenu,bas){
+  const n=B.ensNbEnAttente(E), badge=x=>x==="suivi"&&ensClocheN(E)?'<em class="e2-badge">'+ensClocheN(E)+'</em>':x==="notes"&&n&&!ensSrvToutEnvoye(E)?'<em class="e2-badge" id="e2Badge">'+n+'</em>':'';
+  const actif=ensS.v==="apprec"||ensS.v==="stats"?"acc":ensS.v||"acc";
+  barre(false); $("vue").innerHTML='<div class="ens2 t12">'+ensBande(E)+'<div class="e2-corps">'+contenu+'</div></div>'+(bas||"")
+    +'<nav class="nv-bas ens-bas" aria-label="Menu">'+[["acc","Accueil",ICO.acc],["edt","Mon EDT",ICO.bul],["cours","Mes cours",ICO12.cours],["notes","Mes notes",ICO.notes]].concat(ensASuivre(E)?[["suivi","À suivre",ICO.el]]:[]).map(x=>'<button type="button" class="'+(actif===x[0]?'on':'')+'" data-e="'+x[0]+'"'+(actif===x[0]?' aria-current="page"':'')+'>'+x[2]+'<span>'+x[1]+'</span>'+badge(x[0])+'</button>').join("")+'</nav>';
+  document.querySelectorAll("#vue [data-e]").forEach(b=>b.onclick=ev=>{ if(ev) ev.stopPropagation(); ensS.v=b.dataset.e; ensS.menu=false; if(b.dataset.e==="notes") ensS.vn="liste"; if(b.dataset.e==="cours"){ ensS.progCk=null; ensS.progEd=null; } ensRendre(); });
+  if(ensS.v==="acc") brancherAnnivX(annivCleE(E),ensRendre);
+  document.querySelectorAll("#vue [data-ea]").forEach(b=>{ const f=ENS_A[b.dataset.ea]; if(f) b[(b.tagName==="INPUT"||b.tagName==="SELECT")?"onchange":"onclick"]=e=>f(b,e); });
+  document.querySelectorAll("#vue [data-ecl]").forEach(b=>{ const f=()=>ensVersSaisie(E,b.dataset.ecl,b.dataset.edisc); b.onclick=ev=>{ if(ev&&ev.target&&ev.target.closest&&ev.target.closest("[data-ea]")) return; f(); }; b.onkeydown=e=>{ if(e.key==="Enter"&&e.target===b) f(); }; });
+  window.scrollTo(0,0);
+};
+/* « Mes cours » : la progression a son onglet ; elle quitte « Mon EDT » */
+ensRendre0=(f=>function(){ const E=ensE(); if(E&&ensS.v==="edt"&&ensS.edtV==="prog"){ ensS.edtV="jour"; ensS.v="cours"; } if(E&&ensS.v==="cours"){ if(ensS.t0!==ensS.i){ ensS.t0=ensS.i; ensS.t=ensPeriode(E,new Date()).t; } return ensCadre2(E,'<div class="e2-c12">'+ensProgVue(E)+'</div>'); } return f.apply(this,arguments); })(ensRendre0);
+ensEdt2=(f=>function(){ return f.apply(this,arguments).replace(/<button type="button" class="[^"]*" data-ea="edtV" data-v="prog"[^>]*>Progression<\/button>/,"").replace('<h2 class="e2-t">Mon emploi du temps</h2>',""); })(ensEdt2);
+ensProgVue=(f=>function(E){ const liste=!ensS.progEd&&!ensS.progCk, h=f.apply(this,arguments); if(!liste) return h;
+  return mod12(h,(T,q,Q)=>{ Q(".e2-pg[data-ck]").forEach(c=>{ const ck=c.dataset.ck, x=B.ensPairesProg(E).find(y=>y.ck===ck), s=x&&B.ensProgDe(E,x.cle); if(!x) return;
+      if(!s){ const b=c.querySelector("[data-ea=pgEd]"); if(b){ b.textContent="Préparer ma progression"; b.className="btn plein"; } return; }
+      const d=B.ensLeconADispenser(E,ck), L=B.leconsProg(s), a=(E.avanc||{})[ck], k=a&&a.fini?L.length:L.findIndex(y=>a&&y.lid===a.lid)+1, pl=ensPlan(E,x), pro=pl&&pl.cours&&pl.cours[0], bar=c.querySelector(".barre-actions"), det=c.querySelector("[data-ea=pgDet]");
+      const l=document.createElement("div"); l.className="aide e2-ou12"; l.innerHTML=(a&&a.fini?"Progression terminée":"Leçon <b>"+k+"</b> sur "+L.length)+(pro?" · prochain cours : "+esc(B.libCours(pro)):""); c.querySelector("div").before(l);
+      if(bar&&det){ bar.classList.add("e2-b12"); det.textContent="Progression"; det.className="btn sec"; if(d&&d.pret) det.insertAdjacentHTML("beforebegin",'<button type="button" class="btn plein" data-ea="pgDisp" data-ck="'+esc(ck)+'">Dispenser</button>'); bar.insertAdjacentHTML("beforeend",'<button type="button" class="btn sec" data-ea="pgImpr" data-ck="'+esc(ck)+'">Imprimer</button>'); } });
+    Q('.barre-actions > [data-ea=pgEd]').forEach(b=>{ if(!b.closest(".e2-pg")&&b.dataset.cle&&!B.ensProgDe(E,b.dataset.cle)){ b.remove(); return; } b.textContent=b.textContent.replace(/^Ma progression /,"Modifier : "); }); }); })(ensProgVue);
+/* l'accueil : mes notes, le cours du moment, trois boutons, ma journée */
+ensAccueil2=(f=>function(E){ const h=f.apply(this,arguments), n=B.ensNbEnAttente(E), t=ensS.t, st=ensEtatNotes(E,t), P=E.paquet, pe=ensPeriode(E,new Date()), finS=P.fins&&P.fins[t]?new Date(P.fins[t]):null, ferme=!!(finS&&new Date()>finS);
+  ensS.dates12=""; const L=[]; P.classes.forEach(cl=>cl.mats.forEach(m=>{ const x=ensEtatPaire(E,cl,m,t); if(x.el>x.notes) L.push([cl.code,x.el-x.notes]); })); const reste=st.el-st.notes, s=z=>z>1?"s":"";
+  const notes='<section class="e2-n12" id="n12"><div class="e2-lb">MES NOTES · '+esc(B.libTrim(t).toUpperCase())+'</div><div class="e2-cl">'+st.notes+' élève'+s(st.notes)+' noté'+s(st.notes)+' sur '+st.el+'</div><div class="e2-sl">'+(ferme?'Saisie fermée pour ce trimestre.':!st.el?'Aucun élève dans votre fichier.':!reste?'Toutes vos notes sont saisies.':L.length===1?esc(L[0][0])+' : il reste '+reste+' élève'+s(reste)+' à noter.':'Il reste '+reste+' élève'+s(reste)+' à noter : '+esc(L.slice(0,3).map(x=>x[0]).join(", "))+(L.length>3?'…':'')+'.')+'</div>'
+    +'<div class="e2-b12"><button type="button" class="btn plein" data-e="notes">'+(ferme?'Voir mes notes':'Saisir les notes')+'</button><button type="button" class="btn sec e2-env" data-ea="envoyer"'+(n?'':' disabled')+'>'+(n?(ensSrvToutEnvoye(E)?'Renvoyer':'Envoyer')+' <em>'+n+'</em>':'Rien à envoyer')+'</button></div>'+(n&&ensSrvToutEnvoye(E)?'<p class="e2-pd">'+n+' envoyée(s) par le serveur.</p>':'')+ensDetailEnvoi11(E,n)+(!n&&E.dernierEnvoi?'<p class="e2-pd">Dernier envoi : '+esc(B.dateTxt(new Date(E.dernierEnvoi)))+'.</p>':'')+'</section>';
+  return mod12(h,(T,q,Q)=>{ const G=[], dates=q("#ensDates"), stat=q(".st-carte"), ap=Q(".ap-carte"), env=q(".e2-not .e2-env"); if(env) env.closest(".e2-not").remove();
+    if(ap.length){ const A=B.ensApprecListe(E).filter(g=>g.t===ensApT(E,g.cid)), r=A.reduce((a,g)=>a+g.el.filter(y=>!B.ensApprecTxt(E,y.eid,g.t)).length,0); G.push(["app","Appréciations",A.length>1?A.length+" classes":A[0].code,"ap12",r]); }
+    if(stat) G.push(["stat","Statistiques",P.classes.length+" classe"+s(P.classes.length),"stOuvrir",0]);
+    if(dates){ const l=dates.querySelector(".e2-dates div"), nv=dates.querySelectorAll(".nv").length; let lib="du trimestre"; if(l){ const m=(l.textContent.match(/\b(\d\d\/\d\d)/)||[])[1]; lib=(/conseil/i.test(l.textContent)?"conseil ":/compo/i.test(l.textContent)?"compo. ":"")+(m||""); } ensS.dates12=dates.outerHTML.replace(/id="ensDates"/,'id="ensDatesF"'); G.push(["dates","Dates",lib,"dates12",nv]); }
+    [dates,stat].concat(ap).forEach(x=>{ if(x) x.remove(); });
+    /* « Dispenser le cours » sur le cours du moment ou le prochain */
+    const now=q(".e2-now"); if(now&&now.dataset.ecl){ const x=B.ensPairesProg(E).find(y=>y.cid===now.dataset.ecl&&(y.code===now.dataset.edisc||B.discBase(y.code)===B.discBase(now.dataset.edisc))), d=x&&B.ensLeconADispenser(E,x.ck), hr=(now.textContent.match(/(\d\dh\d\d)–(\d\dh\d\d)/)||[]); if(d&&d.pret) now.insertAdjacentHTML("beforeend",'<button type="button" class="btn plein e2-d12" data-ea="pgDisp" data-ck="'+esc(x.ck)+'"'+(hr[2]?' data-f="'+hr[2]+'" data-min="'+(B.minDeHm(hr[2])-B.minDeHm(hr[1]))+'"':'')+'>Dispenser le cours</button>'); }
+    const tuiles=G.length?'<div class="e2-g12">'+G.map(g=>'<button type="button" data-ea="'+g[3]+'">'+ICO12[g[0]]+(g[4]?'<em>'+g[4]+'</em>':'')+'<b>'+g[1]+'</b><span>'+esc(g[2])+'</span></button>').join("")+'</div>':'';
+    const ici=q(".e2-now, .e2-vide"), apres=q(".e2-next"); if(ici){ ici.insertAdjacentHTML("beforebegin",notes); (apres&&apres.previousElementSibling===ici?apres:ici).insertAdjacentHTML("afterend",tuiles); } else T.prepend(...(()=>{ const z=document.createElement("template"); z.innerHTML=notes+tuiles; return [...z.content.children]; })()); }); })(ensAccueil2);
+/* les dates nouvelles ne sont « vues » que lorsque la fenêtre des dates s'ouvre */
+window.dates12Tuile=true;
+ENS_A.dates12=()=>{ ouvrirFenetre("Dates du trimestre",'<div class="e2-dw12">'+(ensS.dates12||"")+'</div>',[{t:"Fermer",f:()=>{ const E=ensE(); fermerFenetre(); if(E&&B.ensVoirDates(E,B.dateTxt(new Date()))){ ensEnregistrer(); if(ensS.v==="acc") ensRendre(); } }}]); };
+ENS_A.ap12=()=>{ const E=ensE(), A=B.ensApprecListe(E).filter(g=>g.t===ensApT(E,g.cid)); if(A.length===1) return ENS_A.apOuvrir({dataset:{c:A[0].cid,t:A[0].t}});
+  ouvrirFenetre("Appréciations du conseil",'<p>Choisissez la classe :</p>'+A.map((g,i)=>{ const n=g.el.filter(y=>B.ensApprecTxt(E,y.eid,g.t)).length; return '<button type="button" class="btn sec e2-ch12" data-i="'+i+'">'+esc(g.code)+' · '+n+' / '+g.el.length+' validée(s)</button>'; }).join("")); document.querySelectorAll("#fcorps .e2-ch12").forEach(b=>b.onclick=()=>{ fermerFenetre(); const g=A[Number(b.dataset.i)]; ENS_A.apOuvrir({dataset:{c:g.cid,t:g.t}}); }); };
+ENS_A.theme=(f=>function(){ ensS.menu=false; return f.apply(this,arguments); })(ENS_A.theme);   /* le menu « ⋯ » se ferme après le choix du thème */
+/* ======================================================================
+   Burkindi 2.0.0 essai 12 — ui_admin9zzz_x12c_conseil.js
+   570 « Autre formulation » · 571 voir et imprimer les rapports des PP · 573 le QR sortira-t-il ? · 576 fiches des codes
+   ====================================================================== */
+/* ---- 570 : proposer, puis « Autre formulation » (le texte écrit ou corrigé à la main n'est jamais remplacé sans accord) ---- */
+const varPP12={};
+function propositionPP12(cid,t){ const v=varPP12[cid+"|"+t]||0; return B.analysePP(S2.M,cid,t,{v:v}); }
+function sansRetouche12(txt,cid,t){ txt=String(txt||"").trim(); if(!txt) return true; for(let v=0;v<=(varPP12[cid+"|"+t]||0)+1;v++) if(B.analysePP(S2.M,cid,t,{v:v}).txt.trim()===txt) return true; return false; }
+ACT.cProposer=async b=>{ const M=S2.M, t=trimC(), k=cCl+"|"+t, cs=B.conseilClasseDe(M,cCl,t), avant=String(cs.analyse||"").trim();
+  if(!B.analysePP(M,cCl,t).txt){ ouvrirFenetre("Analyse","<p>Aucun résultat calculable pour cette classe et ce trimestre.</p>"); return; }
+  if(avant&&!sansRetouche12(avant,cCl,t)&&!await confirmer("Remplacer le texte ?","Ce texte a été écrit ou corrigé à la main. Le remplacer par une proposition de Burkindi ?","Remplacer")) return;
+  let a=propositionPP12(cCl,t); if(avant) for(let i=0;i<12&&(i===0||a.txt.trim()===avant);i++){ varPP12[k]=(varPP12[k]||0)+1; a=propositionPP12(cCl,t); }
+  const ch={analyse:a.txt}; if(!(cs.pistes||[]).length) ch.pistes=a.pistes; if(rapport(ch)) rendre(); };
+vueConseilRapport=(f=>function(){ const h=f.apply(this,arguments), c=S2.M.classes[cCl]; if(!c) return h; const cs=B.conseilClasseDe(S2.M,c.id,trimC());
+  return String(cs.analyse||"").trim()?h.replace(/✦ Proposer l'analyse de la [^<]*(<\/button>)/,'↻ Autre formulation$1'):h; })(vueConseilRapport);
+const varPV12={};
+ACT.cPropPV=(f=>async function(b){ if(b.dataset.k!=="synthese") return f(b); const M=S2.M, t=trimC(), av=String(B.conseilEtabDe(M,t).synthese||"").trim(); let v=varPV12[t]||0, z=B.synthesePV(M,t,{v:v});
+  if(!z){ return f(b); } let mien=!av; for(let i=0;i<=v+1&&!mien;i++) mien=B.synthesePV(M,t,{v:i}).trim()===av;
+  if(!mien&&!await confirmer("Remplacer le texte ?","Ce texte a été écrit ou corrigé à la main. Le remplacer par une proposition de Burkindi ?","Remplacer")) return;
+  if(av) for(let i=0;i<12&&(i===0||z.trim()===av);i++){ v++; z=B.synthesePV(M,t,{v:v}); } varPV12[t]=v; if(seance({synthese:z})) rendre(); })(ACT.cPropPV);
+
+/* ---- 571 : rapports des professeurs principaux : filtrer, voir, imprimer un ou tous ---- */
+let filtreR12="tous";
+vueConseilRapports=(f=>function(){ if(!peutConseil()) return f.apply(this,arguments);
+  const M=S2.M, t=trimC(), E=B.etatConseil(M,t), L=E.lignes, pr=L.filter(x=>x.pret&&x.rapport==="pret"), re=L.filter(x=>!(x.pret&&x.rapport==="pret")), V=filtreR12==="prets"?pr:filtreR12==="reste"?re:pr.concat(re), fige=!!B.arreteDe(M,t);
+  const puce=(k,lib,n)=>'<button type="button" class="'+(filtreR12===k?'on':'')+'" data-a="r12Filtre" data-k="'+k+'" aria-pressed="'+(filtreR12===k)+'">'+lib+' ('+n+')</button>';
+  let h='<h1>Rapports des professeurs principaux</h1>'+segmTrim()+bandeArrete(t)+'<p class="sous">Un rapport par classe. Les résultats se calculent seuls ; le professeur principal écrit son analyse et ses propositions, sur son téléphone ou ici.</p>';
+  if(pr.length&&peutImpR12()) h+='<div class="barre-actions"><button type="button" class="btn sec r12-tout" data-a="r12Tout">Imprimer tous les rapports prêts ('+pr.length+')</button></div>';
+  h+='<div class="edt-chips r12-f" role="group" aria-label="Filtrer">'+puce("tous","Tous",L.length)+puce("prets","Prêts",pr.length)+puce("reste","À finir",re.length)+'</div>';
+  if(!V.length) h+='<div class="info">'+(filtreR12==="prets"?"Aucun rapport n'est encore marqué prêt.":"Tous les rapports sont prêts.")+'</div>';
+  h+='<div class="r12-l">'+V.map(x=>{ const ok=x.pret&&x.rapport==="pret", b=(a,lib,pl)=>'<button type="button" class="btn'+(pl?'':' sec')+'" data-a="'+a+'" data-c="'+esc(x.cid)+'"'+(a==="cAller"?' data-v="conseilRapport"':'')+' data-aide6="">'+lib+'</button>';
+    return '<div class="r12-c"><div class="r12-h"><span><b>'+esc(x.code)+'</b><small>'+esc(x.pp||"Professeur principal non désigné")+' · '+x.classes+' classé(s)</small></span>'+(x.pret?tagRapport(x.rapport):'<span class="tag a">Coefficients</span>')+'</div><div class="r12-b">'
+      +(ok?b("r12Voir","Voir",true)+(peutImpR12()?b("cImpRapport","Imprimer"):b("cAller","Ouvrir")):x.classes&&x.pret&&x.rapport==="cours"?b("cAller","Continuer",true)+b("r12Voir","Voir"):b("cAller",fige||!x.pret||!x.classes?"Ouvrir":"Rédiger"))+'</div></div>'; }).join("")+'</div>';
+  return cadreConseil("conseilRapports",h); })(vueConseilRapports);
+function peutImpR12(){ return true; }
+ACT.r12Filtre=b=>{ filtreR12=b.dataset.k; rendre(); };
+ACT.r12Prets=()=>{ filtreR12="prets"; aller("conseilRapports"); };
+ACT.r12Tout=()=>{ const M=S2.M, t=trimC(), L=B.etatConseil(M,t).lignes.filter(x=>x.pret&&x.rapport==="pret"); if(!L.length) return;
+  imprimerConseil(L.map((x,i)=>{ const h=B.rapportAImprimer(M,x.cid,t); return i?h.replace(/<div class="bfeuille por flot(?: saut)?">/,'<div class="bfeuille por flot saut">'):h; }).join("")); };
+/* le rapport tel qu'il sera imprimé, à lire à l'écran */
+function voirFeuilles12(titre,html,boutons){ stylesMiroir(); const a=document.getElementById("vf12"); if(a) a.remove(); const d=document.createElement("div"); d.id="vf12"; d.className="vf12"; d.setAttribute("role","dialog"); d.setAttribute("aria-label",titre);
+  d.innerHTML='<div class="vf12-h"><b>'+esc(titre)+'</b><button type="button" class="vf12-x" data-vf="fermer" aria-label="Fermer">✕</button></div><div class="vf12-c"><div class="vf12-z"><div class="b2-feuilles">'+html+'</div></div></div><div class="vf12-b"><button type="button" class="btn sec vf12-k" data-vf="moins" aria-label="Plus petit">−</button><button type="button" class="btn sec vf12-k" data-vf="plus" aria-label="Plus grand">+</button>'+boutons.map((x,i)=>'<button type="button" class="btn'+(x.sec?' sec':' plein')+'" data-vf="b'+i+'">'+esc(x.t)+'</button>').join("")+'</div>';
+  document.body.appendChild(d); document.body.classList.add("vf12-on"); let k=1; const C=d.querySelector(".vf12-c"), Z=d.querySelector(".vf12-z"), regler=()=>{ Z.style.zoom=Math.min(1.1,(C.clientWidth-16)/764)*k; }; regler();
+  const fermer=()=>{ d.remove(); document.body.classList.remove("vf12-on"); document.removeEventListener("keydown",esc12); }, esc12=e=>{ if(e.key==="Escape") fermer(); }; document.addEventListener("keydown",esc12);
+  d.onclick=e=>{ const b=e.target.closest("[data-vf]"); if(!b) return; const x=b.dataset.vf; if(x==="fermer") fermer(); else if(x==="plus"){ k=Math.min(4,k*1.35); regler(); } else if(x==="moins"){ k=Math.max(1,k/1.35); regler(); } else { const f=boutons[Number(x.slice(1))]; fermer(); f.f(); } }; d.querySelector("[data-vf=fermer]").focus(); }
+ACT.r12Voir=b=>{ const M=S2.M, t=trimC(), id=b.dataset.c, c=M.classes[id]; if(!c) return; let h=B.rapportAImprimer(M,id,t); if(vueCote()) h=B.versSemestres(h);
+  voirFeuilles12("Rapport de la "+c.code,h,[{t:B.arreteDe(M,t)?"Ouvrir":"Modifier",sec:true,f:()=>{ cCl=id; aller("conseilRapport"); }},{t:"Imprimer",f:()=>imprimerConseil(B.rapportAImprimer(M,id,t))}]); };
+/* la case « n / n rapports prêts » de l'accueil du conseil s'ouvre */
+vueConseil=(f=>function(){ return f.apply(this,arguments).replace(/<div class="nv-k"><b>([^<]*)<\/b><span>rapports prêts<\/span><\/div>/,'<button type="button" class="nv-k r12-k" data-a="r12Prets"><b>$1</b><span>rapports prêts <em>Voir ›</em></span></button>'); })(vueConseil);
+
+/* ---- 573 : le QR code sortira-t-il ? dit avant d'imprimer, avec le bouton pour le mettre en place ---- */
+function certOk12(){ return B.certValable2(S2.M.authenticite||null); }
+function liste12(L){ return L.map(x=>'<div class="q12-l '+(x[0]?'ok':'no')+'"><i aria-hidden="true">'+(x[0]?'✓':'✗')+'</i><span>'+(x[0]?'':'<span class="q12-m">Il manque : </span>')+x[1]+'</span></div>').join(""); }
+function boutonQR12(){ return peutG("authenticite.gerer")?'<button type="button" class="btn" data-a="aAller" data-v="admAuth">Mettre en place le QR</button>':'<p>Le chef d\'établissement le met en place : Établissement › QR code et authenticité.</p>'; }
+function blocQRBul12(){ return certOk12()?'<div class="q12 ok" id="q12Bul"><b>Bulletins : QR prêt</b><p>Chaque bulletin portera son QR code d\'authenticité.</p></div>':'<div class="q12" id="q12Bul"><b>Bulletins : pas de QR code</b><p>Il manque le certificat de l\'établissement. Les bulletins sortiront sans QR.</p>'+boutonQR12()+'</div>'; }
+function etatCartes12(){ const M=S2.M, a=M.authenticite||{}, chef=["chef","censeur"].indexOf(ctx().profil)>=0, L=[[B.peutLireQR(ctx()),"Impression par le chef ou le censeur, au poste principal"],[certOk12(),"Certificat de l'établissement"],[!!a.lecture,"Clé de lecture"],[!!(M.etab||{}).carteVerso,"Verso coché"]]; return {L:L,ok:L.every(x=>x[0]),seulVerso:L.every((x,i)=>x[0]||i===3)&&!L[3][0],chef:chef}; }
+function blocQRCartes12(){ const e=etatCartes12(); if(e.ok) return '<div class="q12 ok" id="q12Car"><b>Cartes : QR prêt</b>'+liste12([[true,"Certificat et clé de lecture en place"],[true,"Verso coché"]])+'<p>Chaque verso portera le QR de l\'élève.</p></div>';
+  return '<div class="q12" id="q12Car"><b>Cartes : pas de QR code</b>'+liste12(e.L)+(e.seulVerso&&peutG("cartes.regler")?'<button type="button" class="btn" data-a="q12Verso">Cocher le verso</button>':(!e.L[1][0]||!e.L[2][0])?boutonQR12():'')+'</div>'; }
+ACT.q12Verso=()=>fin(B.reglerCartes(S2.M,S2.J,ctx(),{carteVerso:true}));
+/* quand la clé de lecture arrive et que le certificat est là, le verso se coche tout seul (le chef peut le décocher) */
+function versoAuto12(avant){ const a=S2.M.authenticite||{}; if(avant||!a.lecture||!certOk12()||(S2.M.etab||{}).carteVerso||!peutG("cartes.regler")) return; const r=B.reglerCartes(S2.M,S2.J,ctx(),{carteVerso:true}); if(r&&r.ok) apresGeste(); }
+poserLic=(f=>async function(){ const a=S2.M.authenticite||{}, av=!!(a.lecture&&certOk12()); const r=await f.apply(this,arguments); versoAuto12(av); return r; })(poserLic);
+ACT.aVerEtabOk=(f=>async function(b){ const a=S2.M.authenticite||{}, av=!!(a.lecture&&certOk12()); const r=await f(b); versoAuto12(av); if(!av&&(S2.M.etab||{}).carteVerso) rendre(); return r; })(ACT.aVerEtabOk);
+/* les écrans : Bulletins, Cartes, Authenticité, fiche de l'élève, duplicatas */
+const RX_BUL12=/<p class="aide">(?:QR code d'authenticité imprimé[^<]*|Pas de QR code[^<]*)<\/p>/;
+vueBulletins=(f=>function(){ return f.apply(this,arguments).replace(RX_BUL12,()=>blocQRBul12()); })(vueBulletins);
+RENDUS_ADM.admCartes=(f=>function(){ const h=f.apply(this,arguments); return h.replace(/(<h2>Imprimer<\/h2>)<div class="(?:info|prudence)">[^<]*<\/div>/,(m,a)=>a+blocQRCartes12()); })(RENDUS_ADM.admCartes);
+RENDUS_ADM.admAuth=(f=>function(){ const h=f.apply(this,arguments), e=etatCartes12(), b=certOk12(), manque=e.L.filter((x,i)=>!x[0]&&i>0).map(x=>x[1].charAt(0).toLowerCase()+x[1].slice(1)), a=S2.M.authenticite||{};
+  const z='<div class="q12'+(b&&e.ok?' ok':'')+'" id="q12Auth"><b>Où sort le QR code ?</b>'+liste12([[b,b?'<b>Bulletins</b> : oui, certificat en place':'<b>bulletins</b>, le certificat de l\'établissement'],[e.ok,e.ok?'<b>Cartes</b> : oui, au verso':'<b>cartes</b>, '+(manque.length?esc(manque.join(", ")):"l'impression par le chef ou le censeur, au poste principal")]])
+    +(!a.pub?'<p>Remplissez d\'abord le nom et le code de l\'établissement (Fiche de l\'établissement).</p>':!b?'<p>Touchez « Voir la demande », envoyez-la à l\'auteur, puis collez sa réponse complète dans l\'écran Licence.</p>':!a.lecture?'<p>Demandez la clé de lecture avec « Préparer la demande », plus bas.</p>':'')+(e.seulVerso&&peutG("cartes.regler")?'<button type="button" class="btn" data-a="q12Verso">Cocher le verso des cartes</button>':'')+'</div>';
+  return h.replace("<h1>Authenticité des bulletins et des cartes</h1>","<h1>QR code et authenticité</h1>").replace(/<div class="(?:info|prudence)">(?:Certificat <b>|Clé de l'établissement créée|Pas encore de clé)[\s\S]*?<\/div>/,m=>z+(b?'<p class="sous">Certificat <b>'+esc(a.certInfo.ref)+'</b>.</p>':'')); })(RENDUS_ADM.admAuth);
+const avisQR12=()=>certOk12()?'':'<div class="prudence" id="q12Avis">Sans QR code : l\'établissement n\'a pas encore de certificat.</div>';
+dialogueBulletinFiche=(f=>function(){ f.apply(this,arguments); if($("fb_t")) $("fcorps").insertAdjacentHTML("beforeend",avisQR12()); })(dialogueBulletinFiche);
+dialogueDupliArch=(f=>function(){ f.apply(this,arguments); if($("da_t")) $("da_msg").insertAdjacentHTML("beforebegin",avisQR12()); })(dialogueDupliArch);
+
+/* ---- 576 : fiches des codes, deux par page, entières ---- */
+const paires12=F=>{ let h=""; for(let i=0;i<F.length;i+=2) h+='<div class="fc12'+(i?' saut':'')+'">'+F[i]+(F[i+1]||"")+'</div>'; return h; };
+ACT.e5Codes=()=>{ const M=S2.M, c=ctx(), F=[]; Object.keys(M.personnes||{}).map(k=>M.personnes[k]).filter(p=>B.peutEnseignerP(p)&&B.etatPersonne(M,p.id,c)!=="parti").sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).forEach(p=>{ if(!B.posteEnsDe(M,p.id)) return; const r=B.codePosteEns(M,c,p.id); if(r.ok) F.push(ficheCodeHTML(p.nom,r.code,M.etab.nom||"","ens")); });
+  if(!F.length){ ouvrirFenetre("Codes des postes enseignants",'<p>Aucun poste enseignant installé : préparez d\'abord les paquets.</p>'); return; }
+  imprimerDoc(paires12(F)); };
 
 /* --- boutons fixes --------------------------------------------------- */
 document.addEventListener("DOMContentLoaded",function(){
